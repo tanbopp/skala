@@ -3086,8 +3086,16 @@
 
       if (el.tagName === 'INPUT') {
         el.addEventListener('blur', () => {
-          if (el.value === '') {
-            el.value = el.min || '1';
+          const minVal = el.min !== '' ? parseFloat(el.min) : 0;
+          const maxVal = el.max !== '' ? parseFloat(el.max) : Infinity;
+          let num = parseFloat(el.value);
+          if (isNaN(num)) num = minVal;
+          num = Math.min(maxVal, Math.max(minVal, num));
+          el.value = String(num);
+          if (el === modalPeopleInput) {
+            peopleInput.value = modalPeopleInput.value;
+          } else if (el === peopleInput) {
+            modalPeopleInput.value = peopleInput.value;
           }
           updateSimulation(false);
         });
