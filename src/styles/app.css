@@ -727,6 +727,14 @@
       justify-content: center;
     }
 
+    .icon-action-btn svg {
+      transition: transform 0.14s ease;
+    }
+
+    .icon-action-btn:hover svg {
+      transform: scale(1.08);
+    }
+
     .axis-gizmo {
       width: 60px;
       height: 60px;
