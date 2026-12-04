@@ -450,6 +450,31 @@
       display: inline-block;
     }
 
+    .toast-banner {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translate(-50%, -8px);
+      background: #ffffff;
+      color: #1a1a1a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.28rem 0.85rem;
+      border-style: solid;
+      border-color: #1a1a1a;
+      border-width: 1.8px 2.2px 2px 1.6px;
+      border-radius: 18px 10px 20px 12px / 11px 18px 10px 19px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast-banner.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     /* Kanvas 3D Utama */
     #canvas-container {
       width: 100%;
@@ -971,6 +996,7 @@
     </div>
     <div id="groupLegendBar" class="group-legend-bar"></div>
   </header>
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
 
   <!-- Modal Pengaturan Mode Orang -->
   <div id="personModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="personModalTitle">
@@ -2962,6 +2988,15 @@
       if (e.target === scenarioModal) scenarioModal.classList.remove('open');
     });
 
+    const toastBanner = document.getElementById('toastBanner');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastBanner.textContent = msg;
+      toastBanner.classList.add('visible');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastBanner.classList.remove('visible'), 1800);
+    }
+
     document.getElementById('shareLinkBtn').addEventListener('click', () => {
       try {
         const encoded = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(buildStatePayload())))));
@@ -2969,6 +3004,7 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(location.href);
         }
+        showToast('Link skenario disalin!');
       } catch (_) {}
     });
 
