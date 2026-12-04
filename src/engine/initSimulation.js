@@ -1948,6 +1948,19 @@ export function initSimulation() {
       requestRender();
     });
 
+    [peopleInput, modalPeopleInput].forEach((inp) => {
+      inp.addEventListener('wheel', (e) => {
+        if (inp.disabled) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 1 : -1;
+        const cur = parseInt(inp.value, 10) || 1;
+        const next = Math.min(MAKS_ORANG, Math.max(1, cur + delta));
+        peopleInput.value = next;
+        modalPeopleInput.value = next;
+        updateSimulation(false);
+      }, { passive: false });
+    });
+
     document.getElementById('peopleDecBtn').addEventListener('click', () => {
       if (peopleInput.disabled) return;
       const val = Math.max(1, (parseInt(peopleInput.value, 10) || 1) - 1);
