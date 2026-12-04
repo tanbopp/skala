@@ -1099,6 +1099,15 @@
           <label for="boxCountInput">Jumlah</label>
           <input type="number" id="boxCountInput" value="10" min="1" max="2000" step="1" inputmode="numeric">
         </div>
+        <div class="input-group">
+          <label for="boxColorSelect">Warna</label>
+          <select id="boxColorSelect">
+            <option value="white" selected>Putih Klasik</option>
+            <option value="kraft">Kraft Kardus</option>
+            <option value="blue">Biru Arsip</option>
+            <option value="gray">Abu Minimalis</option>
+          </select>
+        </div>
         <div class="input-group full-row" style="flex-direction:column; align-items:flex-start; gap:0.25rem;">
           <label>Preset Ukuran Box</label>
           <div class="room-presets">
@@ -1315,6 +1324,7 @@
     const boxHeightInput = document.getElementById('boxHeightInput');
     const boxGapInput = document.getElementById('boxGapInput');
     const boxCountInput = document.getElementById('boxCountInput');
+    const boxColorSelect = document.getElementById('boxColorSelect');
     const roomModeSelect = document.getElementById('roomModeSelect');
     const customRoomControls = document.getElementById('customRoomControls');
     const roomLengthInput = document.getElementById('roomLengthInput');
@@ -2581,6 +2591,8 @@
           ${isOverload ? '<span class="overload-badge">Overload</span>' : ''}
         `;
       } else {
+        const boxColorMap = { white: 0xf3f4f6, kraft: 0xe6ccb2, blue: 0xdbeafe, gray: 0xd4d4d8 };
+        defaultBoxFillColor.setHex(boxColorMap[boxColorSelect.value] || 0xf3f4f6);
         distributeBoxes(count, currentBoxDims.l, currentBoxDims.w, currentBoxDims.h, roomL, roomW, roomH, currentBoxDims.gap);
         const boxLCm = Math.round(currentBoxDims.l * 100);
         const boxWCm = Math.round(currentBoxDims.w * 100);
@@ -2971,6 +2983,7 @@
       boxHeightInput,
       boxGapInput,
       boxCountInput,
+      boxColorSelect,
       roomModeSelect,
       roomLengthInput,
       roomWidthInput,
