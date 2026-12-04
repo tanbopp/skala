@@ -1021,6 +1021,10 @@
           </button>
         </div>
         <div class="input-group full-row">
+          <label for="personSearchInput">Cari Nama</label>
+          <input type="text" id="personSearchInput" class="group-name-input" placeholder="Ketik untuk sorot...">
+        </div>
+        <div class="input-group full-row">
           <label for="groupModeToggle">Kelompok Warna (Maks. 6)</label>
           <button type="button" id="groupModeToggle" class="sketch-toggle" role="switch" aria-checked="false" aria-label="Aktifkan kelompok warna">
             <span class="sketch-toggle-knob"></span>
@@ -3088,6 +3092,33 @@
       });
       renderPersonLabels();
       saveStateToStorage();
+      requestRender();
+    });
+
+    const personSearchInput = document.getElementById('personSearchInput');
+    personSearchInput.addEventListener('input', () => {
+      const q = personSearchInput.value.trim().toLowerCase();
+      if (!q || currentMode !== 'person') {
+        applyHighlightState(-1, false);
+        requestRender();
+        return;
+      }
+      const count = peopleMesh.count;
+      let anyMatch = false;
+      for (let i = 0; i < count; i++) {
+        const assign = personAssignments.get(i);
+        const name = assign && assign.name ? assign.name.toLowerCase() : '';
+        const match = name.includes(q);
+        if (match) anyMatch = true;
+        targetPersonColors[i].copy(match ? getPersonColor(i) : dimmedPersonColor);
+      }
+      targetRoomColor.copy(anyMatch ? dimmedRoomColor : defaultRoomColor);
+      colorTransitionActive = true;
+      personLabelNodes.forEach((el, idx) => {
+        const assign = personAssignments.get(idx);
+        const name = assign && assign.name ? assign.name.toLowerCase() : '';
+        el.classList.toggle('dimmed', !name.includes(q));
+      });
       requestRender();
     });
 
