@@ -919,6 +919,14 @@
           </select>
         </div>
         <div class="input-group full-row">
+          <label for="personFormationSelect">Formasi</label>
+          <select id="personFormationSelect">
+            <option value="natural" selected>Acak Natural</option>
+            <option value="grid">Rapi (Grid)</option>
+            <option value="circle">Melingkar</option>
+          </select>
+        </div>
+        <div class="input-group full-row">
           <label for="namingModeToggle">Penamaan Orang (Klik di 3D)</label>
           <button type="button" id="namingModeToggle" class="sketch-toggle" role="switch" aria-checked="false" aria-label="Aktifkan penamaan orang">
             <span class="sketch-toggle-knob"></span>
@@ -1141,6 +1149,7 @@
     const modalPeopleInput = document.getElementById('modalPeopleInput');
     const personHeightInput = document.getElementById('personHeightInput');
     const personRandomSelect = document.getElementById('personRandomSelect');
+    const personFormationSelect = document.getElementById('personFormationSelect');
     const boxControls = document.getElementById('boxControls');
     const openBoxModalBtn = document.getElementById('openBoxModalBtn');
     const boxModal = document.getElementById('boxModal');
@@ -1987,15 +1996,32 @@
         return (seed - 1) / 2147483646;
       }
 
+      const formation = personFormationSelect ? personFormationSelect.value : 'natural';
+      const maxRadiusX = usableL * 0.48;
+      const maxRadiusZ = usableW * 0.48;
+
       for (let i = 0; i < count; i++) {
         const col = i % cols;
         const row = Math.floor(i / cols);
 
-        const jitterX = (pseudoRandom() - 0.5) * cellW * 0.55;
-        const jitterZ = (pseudoRandom() - 0.5) * cellD * 0.55;
-
-        const x = -usableL / 2 + (col + 0.5) * cellW + jitterX;
-        const z = -usableW / 2 + (row + 0.5) * cellD + jitterZ;
+        let x, z;
+        if (formation === 'circle') {
+          if (count === 1) {
+            x = 0;
+            z = 0;
+          } else {
+            const angle = i * 2.39996323;
+            const frac = Math.sqrt((i + 0.5) / count);
+            x = Math.cos(angle) * maxRadiusX * frac;
+            z = Math.sin(angle) * maxRadiusZ * frac;
+          }
+        } else {
+          const jitterFactor = formation === 'grid' ? 0 : 0.55;
+          const jitterX = (pseudoRandom() - 0.5) * cellW * jitterFactor;
+          const jitterZ = (pseudoRandom() - 0.5) * cellD * jitterFactor;
+          x = -usableL / 2 + (col + 0.5) * cellW + jitterX;
+          z = -usableW / 2 + (row + 0.5) * cellD + jitterZ;
+        }
 
         let hMeters = currentPersonBaseHeight;
         if (currentPersonRandom) {
@@ -2528,6 +2554,7 @@
           people: peopleInput.value,
           personHeight: personHeightInput.value,
           personRandom: personRandomSelect.value,
+          personFormation: personFormationSelect.value,
           roomMode: roomModeSelect.value,
           roomL: roomLengthInput.value,
           roomW: roomWidthInput.value,
@@ -2555,6 +2582,7 @@
         }
         if (data.personHeight) personHeightInput.value = data.personHeight;
         if (data.personRandom) personRandomSelect.value = data.personRandom;
+        if (data.personFormation) personFormationSelect.value = data.personFormation;
         if (data.roomMode) roomModeSelect.value = data.roomMode;
         if (data.roomL) roomLengthInput.value = data.roomL;
         if (data.roomW) roomWidthInput.value = data.roomW;
@@ -2578,7 +2606,7 @@
           personAssignments.clear();
           data.assignments.forEach(([k, v]) => personAssignments.set(k, v));
         }
-        [modeSelect, personRandomSelect, roomModeSelect, groupCountModeSelect].forEach((sel) => {
+        [modeSelect, personRandomSelect, personFormationSelect, roomModeSelect, groupCountModeSelect].forEach((sel) => {
           sel.dispatchEvent(new Event('change'));
         });
       } catch (_) {}
@@ -2590,6 +2618,7 @@
       modalPeopleInput,
       personHeightInput,
       personRandomSelect,
+      personFormationSelect,
       boxLengthInput,
       boxWidthInput,
       boxHeightInput,
