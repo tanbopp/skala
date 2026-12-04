@@ -933,6 +933,12 @@
           </button>
         </div>
         <div class="input-group full-row">
+          <label for="spacingRingsToggle">Lingkar Jarak (1 m)</label>
+          <button type="button" id="spacingRingsToggle" class="sketch-toggle" role="switch" aria-checked="false" aria-label="Tampilkan lingkar jarak aman 1 meter">
+            <span class="sketch-toggle-knob"></span>
+          </button>
+        </div>
+        <div class="input-group full-row">
           <label for="groupModeToggle">Kelompok Warna (Maks. 6)</label>
           <button type="button" id="groupModeToggle" class="sketch-toggle" role="switch" aria-checked="false" aria-label="Aktifkan kelompok warna">
             <span class="sketch-toggle-knob"></span>
@@ -1469,6 +1475,36 @@
     let doorLinesObj = null;
     let windowLinesObj = null;
     let archVisible = true;
+    let spacingRingsEnabled = false;
+    const spacingRingsMat = new THREE.LineBasicMaterial({ color: 0x9ca3af, transparent: true, opacity: 0.65 });
+    const spacingRingsLines = new THREE.LineSegments(new THREE.BufferGeometry(), spacingRingsMat);
+    spacingRingsLines.visible = false;
+    scene.add(spacingRingsLines);
+
+    function rebuildSpacingRings() {
+      if (!spacingRingsEnabled || currentMode !== 'person' || personPositions.length === 0) {
+        spacingRingsLines.visible = false;
+        return;
+      }
+      const segs = 24;
+      const radius = 0.5;
+      const pts = [];
+      for (let i = 0; i < personPositions.length; i++) {
+        const p = personPositions[i];
+        if (!p) continue;
+        for (let s = 0; s < segs; s++) {
+          const a1 = (s / segs) * Math.PI * 2;
+          const a2 = ((s + 1) / segs) * Math.PI * 2;
+          pts.push(
+            new THREE.Vector3(p.x + Math.cos(a1) * radius, 0.008, p.z + Math.sin(a1) * radius),
+            new THREE.Vector3(p.x + Math.cos(a2) * radius, 0.008, p.z + Math.sin(a2) * radius)
+          );
+        }
+      }
+      spacingRingsLines.geometry.dispose();
+      spacingRingsLines.geometry = new THREE.BufferGeometry().setFromPoints(pts);
+      spacingRingsLines.visible = true;
+    }
 
     // Status animasi fade transisi warna
     const defaultPersonColor = new THREE.Color(0x000000);
@@ -2042,6 +2078,7 @@
 
       peopleMesh.instanceMatrix.needsUpdate = true;
       applyHighlightState(-1, true);
+      rebuildSpacingRings();
     }
 
     function distributeBoxes(count, boxL, boxW, boxH, roomL, roomW, roomH, boxGap = 0.08) {
@@ -2050,6 +2087,7 @@
       refPersonMesh.visible = true;
       boxMesh.visible = true;
       boxEdgesGroup.visible = true;
+      spacingRingsLines.visible = false;
       peopleMesh.count = 0;
       boxMesh.count = count;
 
@@ -2561,6 +2599,7 @@
           roomH: roomHeightInput.value,
           gridVisible,
           archVisible,
+          spacingRingsEnabled,
           groupModeEnabled,
           groupCountMode: groupCountModeSelect.value,
           personGroups,
@@ -2589,6 +2628,7 @@
         if (data.roomH) roomHeightInput.value = data.roomH;
         if (typeof data.gridVisible === 'boolean') setGridVisible(data.gridVisible);
         if (typeof data.archVisible === 'boolean') setArchVisible(data.archVisible);
+        if (typeof data.spacingRingsEnabled === 'boolean') setSpacingRingsEnabled(data.spacingRingsEnabled);
         if (typeof data.groupModeEnabled === 'boolean') {
           groupModeEnabled = data.groupModeEnabled;
           groupModeToggle.classList.toggle('active', groupModeEnabled);
@@ -2771,6 +2811,19 @@
       syncGroupAndPeopleCounts();
       updateSimulation(false);
     });
+    const spacingRingsToggle = document.getElementById('spacingRingsToggle');
+    function setSpacingRingsEnabled(val) {
+      spacingRingsEnabled = Boolean(val);
+      spacingRingsToggle.classList.toggle('active', spacingRingsEnabled);
+      spacingRingsToggle.setAttribute('aria-checked', String(spacingRingsEnabled));
+      rebuildSpacingRings();
+    }
+    spacingRingsToggle.addEventListener('click', () => {
+      setSpacingRingsEnabled(!spacingRingsEnabled);
+      saveStateToStorage();
+      requestRender();
+    });
+
     const namingModeToggle = document.getElementById('namingModeToggle');
     let namingModeEnabled = false;
     namingModeToggle.addEventListener('click', () => {
