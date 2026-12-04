@@ -1593,6 +1593,7 @@
     let doorMat = null;
     let windowMat = null;
     let overloadMesh = null;
+    let targetOverloadOpacity = 0;
     let gridLines1m = null;
     let gridLines5m = null;
     let gridVisible = true;
@@ -2318,9 +2319,16 @@
         updateAxisGizmo();
       }
 
+      if (overloadMesh) {
+        const curOp = overloadMesh.material.opacity;
+        const nextOp = curOp + (targetOverloadOpacity - curOp) * 0.14;
+        overloadMesh.material.opacity = Math.abs(targetOverloadOpacity - nextOp) < 0.004 ? targetOverloadOpacity : nextOp;
+        overloadMesh.visible = overloadMesh.material.opacity > 0.004;
+      }
+
       renderer.render(scene, camera);
 
-      if (dampingChanged || colorAnimating || camAnimActive) {
+      if (dampingChanged || colorAnimating || camAnimActive || (overloadMesh && Math.abs(targetOverloadOpacity - overloadMesh.material.opacity) > 0.004)) {
         requestRender();
       }
     }
@@ -2534,7 +2542,7 @@
         distributePeople(count, roomL, roomW);
         const density = count / floorArea;
         const isOverload = density > 3;
-        if (overloadMesh) overloadMesh.visible = isOverload;
+        targetOverloadOpacity = isOverload ? 0.24 : 0;
         statsBar.innerHTML = `
           <span>${count.toLocaleString('id-ID')} orang</span>
           <span class="sep">·</span>
@@ -2552,7 +2560,7 @@
         const totalBoxVol = boxVolEach * count;
         const volRatio = (totalBoxVol / roomVolume) * 100;
         const isOverload = volRatio > 100;
-        if (overloadMesh) overloadMesh.visible = isOverload;
+        targetOverloadOpacity = isOverload ? 0.24 : 0;
         statsBar.innerHTML = `
           <span>${count.toLocaleString('id-ID')} box (${boxLCm.toLocaleString('id-ID')}×${boxWCm.toLocaleString('id-ID')}×${boxHCm.toLocaleString('id-ID')} cm)</span>
           <span class="sep">·</span>
