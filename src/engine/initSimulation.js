@@ -1861,6 +1861,9 @@ export function initSimulation() {
         setGridVisible(!gridVisible);
         saveStateToStorage();
         requestRender();
+      } else if (e.key === 'm' || e.key === 'M') {
+        modeSelect.value = modeSelect.value === 'person' ? 'box' : 'person';
+        modeSelect.dispatchEvent(new Event('change', { bubbles: true }));
       } else if (e.key === '?') {
         helpModal.classList.toggle('open');
       }
