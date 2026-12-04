@@ -1117,6 +1117,7 @@
             <button type="button" class="room-preset-btn box-preset-btn" data-l="100" data-w="100" data-h="100">Kubus 100×100×100</button>
           </div>
         </div>
+        <div id="boxCapacitySummary" class="full-row" style="font-size:0.78rem; color:#525252; border-top:1px solid #ececec; padding-top:0.5rem;"></div>
       </div>
       <div class="modal-footer">
         <button type="button" id="saveBoxModalBtn" class="action-btn">Selesai</button>
@@ -2264,6 +2265,11 @@
       const maxRows = Math.max(1, Math.floor((usableW + gap) / stepZ));
       const maxLayers = Math.max(1, Math.floor((roomH + gap) / stepY));
       const perLayer = maxCols * maxRows;
+      const maxFit = perLayer * maxLayers;
+      const boxCapEl = document.getElementById('boxCapacitySummary');
+      if (boxCapEl) {
+        boxCapEl.textContent = `Kapasitas muat ruangan: ±${maxFit.toLocaleString('id-ID')} box (${maxCols}×${maxRows}×${maxLayers} susun)`;
+      }
 
       for (let i = 0; i < count; i++) {
         const layer = Math.floor(i / perLayer);
