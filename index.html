@@ -1047,6 +1047,12 @@
             <input type="number" id="roomHeightInput" value="3" min="0.5" max="50" step="0.1" inputmode="decimal">
           </div>
         </div>
+        <div class="input-group full-row">
+          <label for="gridVisibleToggle">Grid Lantai (1m / 5m)</label>
+          <button type="button" id="gridVisibleToggle" class="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan grid lantai">
+            <span class="sketch-toggle-knob"></span>
+          </button>
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" id="saveRoomModalBtn" class="action-btn">Selesai</button>
@@ -1441,6 +1447,9 @@
     let doorMat = null;
     let windowMat = null;
     let overloadMesh = null;
+    let gridLines1m = null;
+    let gridLines5m = null;
+    let gridVisible = true;
 
     // Status animasi fade transisi warna
     const defaultPersonColor = new THREE.Color(0x000000);
@@ -1818,16 +1827,22 @@
         targetArr.push(new THREE.Vector3(-halfL, 0, posZ), new THREE.Vector3(halfL, 0, posZ));
       }
 
+      gridLines1m = null;
+      gridLines5m = null;
       if (gridPoints1m.length > 0) {
         const g1 = new THREE.BufferGeometry().setFromPoints(gridPoints1m);
         const m1 = new THREE.LineBasicMaterial({ color: 0xefefef });
-        roomGroup.add(new THREE.LineSegments(g1, m1));
+        gridLines1m = new THREE.LineSegments(g1, m1);
+        gridLines1m.visible = gridVisible;
+        roomGroup.add(gridLines1m);
       }
 
       if (gridPoints5m.length > 0) {
         const g5 = new THREE.BufferGeometry().setFromPoints(gridPoints5m);
         const m5 = new THREE.LineBasicMaterial({ color: 0xdcdcdc });
-        roomGroup.add(new THREE.LineSegments(g5, m5));
+        gridLines5m = new THREE.LineSegments(g5, m5);
+        gridLines5m.visible = gridVisible;
+        roomGroup.add(gridLines5m);
       }
 
       // Garis kerangka kubus ruangan (lantai, tiang sudut, langit-langit)
@@ -2459,6 +2474,20 @@
       link.click();
     });
 
+    const gridVisibleToggle = document.getElementById('gridVisibleToggle');
+    function setGridVisible(val) {
+      gridVisible = Boolean(val);
+      gridVisibleToggle.classList.toggle('active', gridVisible);
+      gridVisibleToggle.setAttribute('aria-checked', String(gridVisible));
+      if (gridLines1m) gridLines1m.visible = gridVisible;
+      if (gridLines5m) gridLines5m.visible = gridVisible;
+    }
+    gridVisibleToggle.addEventListener('click', () => {
+      setGridVisible(!gridVisible);
+      saveStateToStorage();
+      requestRender();
+    });
+
     function saveStateToStorage() {
       try {
         const data = {
@@ -2470,6 +2499,7 @@
           roomL: roomLengthInput.value,
           roomW: roomWidthInput.value,
           roomH: roomHeightInput.value,
+          gridVisible,
           groupModeEnabled,
           groupCountMode: groupCountModeSelect.value,
           personGroups,
@@ -2495,6 +2525,7 @@
         if (data.roomL) roomLengthInput.value = data.roomL;
         if (data.roomW) roomWidthInput.value = data.roomW;
         if (data.roomH) roomHeightInput.value = data.roomH;
+        if (typeof data.gridVisible === 'boolean') setGridVisible(data.gridVisible);
         if (typeof data.groupModeEnabled === 'boolean') {
           groupModeEnabled = data.groupModeEnabled;
           groupModeToggle.classList.toggle('active', groupModeEnabled);
