@@ -24,6 +24,25 @@
       user-select: text;
     }
 
+    /* Scrollbar minimalis untuk modal & daftar kelompok */
+    .modal-card::-webkit-scrollbar,
+    .group-list::-webkit-scrollbar {
+      width: 5px;
+    }
+    .modal-card::-webkit-scrollbar-track,
+    .group-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .modal-card::-webkit-scrollbar-thumb,
+    .group-list::-webkit-scrollbar-thumb {
+      background: #d4d4d4;
+      border-radius: 9999px;
+    }
+    .modal-card::-webkit-scrollbar-thumb:hover,
+    .group-list::-webkit-scrollbar-thumb:hover {
+      background: #a3a3a3;
+    }
+
     body {
       font-family: 'Playpen Sans', cursive, sans-serif;
       background-color: #fafafa;
