@@ -2791,10 +2791,14 @@
       });
     }
 
+    let saveStorageTimer = null;
     function saveStateToStorage() {
-      try {
-        localStorage.setItem('gyouya_sim_state_v1', JSON.stringify(buildStatePayload()));
-      } catch (_) {}
+      if (saveStorageTimer) clearTimeout(saveStorageTimer);
+      saveStorageTimer = setTimeout(() => {
+        try {
+          localStorage.setItem('gyouya_sim_state_v1', JSON.stringify(buildStatePayload()));
+        } catch (_) {}
+      }, 250);
     }
 
     (function loadStateFromStorage() {
