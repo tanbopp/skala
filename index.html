@@ -1103,6 +1103,7 @@
         <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
           <button type="button" id="exportJsonBtn" class="action-btn">Export JSON</button>
           <button type="button" id="importJsonBtn" class="action-btn">Import JSON</button>
+          <button type="button" id="resetAllBtn" class="room-preset-btn" style="color:#b91c1c; border-color:#dc2626;">Reset Default</button>
           <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;">
         </div>
       </div>
@@ -2742,6 +2743,46 @@
       };
       reader.readAsText(file);
       importJsonFile.value = '';
+    });
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      try { localStorage.removeItem('gyouya_sim_state_v1'); } catch (_) {}
+      modeSelect.value = 'person';
+      peopleInput.value = '25';
+      modalPeopleInput.value = '25';
+      personHeightInput.value = '158';
+      personRandomSelect.value = 'no';
+      personFormationSelect.value = 'natural';
+      roomModeSelect.value = 'auto';
+      roomLengthInput.value = '6';
+      roomWidthInput.value = '6';
+      roomHeightInput.value = '3';
+      boxLengthInput.value = '100';
+      boxWidthInput.value = '100';
+      boxHeightInput.value = '100';
+      boxGapInput.value = '8';
+      boxCountInput.value = '10';
+      setGridVisible(true);
+      setArchVisible(true);
+      setSpacingRingsEnabled(false);
+      namingModeEnabled = false;
+      namingModeToggle.classList.remove('active');
+      namingModeToggle.setAttribute('aria-checked', 'false');
+      groupModeEnabled = false;
+      groupModeToggle.classList.remove('active');
+      groupModeToggle.setAttribute('aria-checked', 'false');
+      groupSectionEl.classList.add('hidden-group');
+      groupCountModeSelect.value = 'static';
+      personGroups.length = 0;
+      personGroups.push({ id: 1, name: 'Umum', color: '#111111', count: 0 });
+      nextGroupId = 2;
+      personAssignments.clear();
+      renderGroupList();
+      [modeSelect, personRandomSelect, personFormationSelect, roomModeSelect, groupCountModeSelect].forEach((sel) => {
+        sel.dispatchEvent(new Event('change'));
+      });
+      updateSimulation(true);
+      scenarioModal.classList.remove('open');
     });
 
     const allInputs = [
