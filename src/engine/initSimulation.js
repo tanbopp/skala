@@ -1754,6 +1754,25 @@ export function initSimulation() {
       scenarioModal.classList.remove('open');
     });
 
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      const offset = camera.position.clone().sub(controls.target).multiplyScalar(0.8);
+      if (offset.length() >= controls.minDistance) {
+        camAnimTargetLook.copy(controls.target);
+        camAnimTargetPos.copy(controls.target).add(offset);
+        camAnimActive = true;
+        requestRender();
+      }
+    });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      const offset = camera.position.clone().sub(controls.target).multiplyScalar(1.25);
+      if (offset.length() <= controls.maxDistance) {
+        camAnimTargetLook.copy(controls.target);
+        camAnimTargetPos.copy(controls.target).add(offset);
+        camAnimActive = true;
+        requestRender();
+      }
+    });
+
     const helpModal = document.getElementById('helpModal');
     const helpBtn = document.getElementById('helpBtn');
     const closeHelpModalBtn = document.getElementById('closeHelpModalBtn');

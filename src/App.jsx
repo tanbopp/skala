@@ -320,8 +320,10 @@ export default function App() {
     <div id="inlineNameBox" className="inline-name-box">
       <input type="text" id="inlineNameInput" placeholder="Ketik nama..." />
     </div>
-    <div className="canvas-help-action">
+    <div className="canvas-help-action" style={{ display: "flex", gap: "0.4rem", alignItems: "center" }}>
       <button type="button" id="helpBtn" className="action-btn icon-action-btn" title="Bantuan & Pintasan Keyboard (?)" aria-label="Bantuan">?</button>
+      <button type="button" id="zoomInBtn" className="action-btn icon-action-btn" title="Perbesar" aria-label="Perbesar">+</button>
+      <button type="button" id="zoomOutBtn" className="action-btn icon-action-btn" title="Perkecil" aria-label="Perkecil">−</button>
     </div>
     <div className="canvas-quick-actions">
       <button type="button" id="autoRotateBtn" className="action-btn icon-action-btn" title="Putar Otomatis" aria-label="Putar Otomatis">
