@@ -599,10 +599,11 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem 0.75rem;
-      padding: 0.2rem 0.75rem 0.4rem;
+      padding: 0.25rem 0.75rem 0.45rem;
       font-size: 0.78rem;
       font-weight: 600;
       color: #1a1a1a;
+      transition: opacity 0.18s ease;
     }
 
     .group-legend-bar.visible {
