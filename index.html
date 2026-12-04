@@ -2341,6 +2341,8 @@
     function fitCameraToRoom(roomL, roomW, roomH, immediate = false) {
       const maxSpan = Math.max(roomL, roomW, roomH);
       const dist = Math.max(8, maxSpan * 1.45);
+      controls.minDistance = Math.max(1.2, maxSpan * 0.25);
+      controls.maxDistance = Math.max(40, maxSpan * 5);
       controls.target.set(0, Math.min(roomH * 0.4, TINGGI_DINDING * 0.45), 0);
       if (typeof renderPersonLabels === 'function') {
         renderPersonLabels();
