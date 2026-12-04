@@ -2530,6 +2530,11 @@
       }
 
       clearMeasurement(true);
+      hoverCandidateId = -1;
+      if (hoverTimer) {
+        clearTimeout(hoverTimer);
+        hoverTimer = null;
+      }
 
       const sig = `${roomL}x${roomW}x${roomH}`;
       if (sig !== lastRoomSignature) {
