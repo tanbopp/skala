@@ -1291,6 +1291,10 @@ export function initSimulation() {
       }
 
       clearMeasurement(true);
+      if (typeof inlineNameBox !== 'undefined' && inlineNameBox.classList.contains('visible')) {
+        editingPersonIndex = -1;
+        inlineNameBox.classList.remove('visible');
+      }
       hoverCandidateId = -1;
       if (hoverTimer) {
         clearTimeout(hoverTimer);
