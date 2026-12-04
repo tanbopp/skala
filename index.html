@@ -1091,6 +1091,24 @@
     </div>
   </div>
 
+  <!-- Modal Skenario (Export / Import / Reset) -->
+  <div id="scenarioModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scenarioModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="scenarioModalTitle" class="modal-title">Skenario</span>
+        <button type="button" id="closeScenarioModalBtn" class="modal-close" aria-label="Tutup">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.75rem;">
+        <p style="font-size:0.82rem; color:#525252; line-height:1.45;">Simpan atau muat ulang seluruh pengaturan ruangan, kelompok warna, dan daftar nama.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+          <button type="button" id="exportJsonBtn" class="action-btn">Export JSON</button>
+          <button type="button" id="importJsonBtn" class="action-btn">Import JSON</button>
+          <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;">
+        </div>
+      </div>
+    </div>
+  </div>
+
   <main id="canvas-container">
     <div id="personLabelsLayer" class="person-labels-layer"></div>
     <div id="heightTooltip" class="height-tooltip">1.580 mm</div>
@@ -1098,6 +1116,14 @@
       <input type="text" id="inlineNameInput" placeholder="Ketik nama...">
     </div>
     <div class="canvas-quick-actions">
+      <button type="button" id="scenarioBtn" class="action-btn icon-action-btn" title="Skenario (Export / Import)" aria-label="Skenario">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="12" y1="18" x2="12" y2="12"/>
+          <line x1="9" y1="15" x2="15" y2="15"/>
+        </svg>
+      </button>
       <button type="button" id="exportPngBtn" class="action-btn icon-action-btn" title="Unduh PNG" aria-label="Unduh PNG">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -2604,27 +2630,69 @@
       requestRender();
     });
 
+    function buildStatePayload() {
+      return {
+        mode: modeSelect.value,
+        people: peopleInput.value,
+        personHeight: personHeightInput.value,
+        personRandom: personRandomSelect.value,
+        personFormation: personFormationSelect.value,
+        roomMode: roomModeSelect.value,
+        roomL: roomLengthInput.value,
+        roomW: roomWidthInput.value,
+        roomH: roomHeightInput.value,
+        gridVisible,
+        archVisible,
+        spacingRingsEnabled,
+        groupModeEnabled,
+        groupCountMode: groupCountModeSelect.value,
+        personGroups,
+        assignments: Array.from(personAssignments.entries())
+      };
+    }
+
+    function applyStatePayload(data) {
+      if (!data || typeof data !== 'object') return;
+      if (data.mode) modeSelect.value = data.mode;
+      if (data.people) {
+        peopleInput.value = data.people;
+        modalPeopleInput.value = data.people;
+      }
+      if (data.personHeight) personHeightInput.value = data.personHeight;
+      if (data.personRandom) personRandomSelect.value = data.personRandom;
+      if (data.personFormation) personFormationSelect.value = data.personFormation;
+      if (data.roomMode) roomModeSelect.value = data.roomMode;
+      if (data.roomL) roomLengthInput.value = data.roomL;
+      if (data.roomW) roomWidthInput.value = data.roomW;
+      if (data.roomH) roomHeightInput.value = data.roomH;
+      if (typeof data.gridVisible === 'boolean') setGridVisible(data.gridVisible);
+      if (typeof data.archVisible === 'boolean') setArchVisible(data.archVisible);
+      if (typeof data.spacingRingsEnabled === 'boolean') setSpacingRingsEnabled(data.spacingRingsEnabled);
+      if (typeof data.groupModeEnabled === 'boolean') {
+        groupModeEnabled = data.groupModeEnabled;
+        groupModeToggle.classList.toggle('active', groupModeEnabled);
+        groupModeToggle.setAttribute('aria-checked', String(groupModeEnabled));
+        groupSectionEl.classList.toggle('hidden-group', !groupModeEnabled);
+      }
+      if (data.groupCountMode) groupCountModeSelect.value = data.groupCountMode;
+      if (Array.isArray(data.personGroups) && data.personGroups.length > 0) {
+        personGroups.length = 0;
+        data.personGroups.slice(0, 6).forEach((g) => personGroups.push(g));
+        nextGroupId = Math.max(2, ...personGroups.map((g) => g.id + 1));
+        renderGroupList();
+      }
+      if (Array.isArray(data.assignments)) {
+        personAssignments.clear();
+        data.assignments.forEach(([k, v]) => personAssignments.set(k, v));
+      }
+      [modeSelect, personRandomSelect, personFormationSelect, roomModeSelect, groupCountModeSelect].forEach((sel) => {
+        sel.dispatchEvent(new Event('change'));
+      });
+    }
+
     function saveStateToStorage() {
       try {
-        const data = {
-          mode: modeSelect.value,
-          people: peopleInput.value,
-          personHeight: personHeightInput.value,
-          personRandom: personRandomSelect.value,
-          personFormation: personFormationSelect.value,
-          roomMode: roomModeSelect.value,
-          roomL: roomLengthInput.value,
-          roomW: roomWidthInput.value,
-          roomH: roomHeightInput.value,
-          gridVisible,
-          archVisible,
-          spacingRingsEnabled,
-          groupModeEnabled,
-          groupCountMode: groupCountModeSelect.value,
-          personGroups,
-          assignments: Array.from(personAssignments.entries())
-        };
-        localStorage.setItem('gyouya_sim_state_v1', JSON.stringify(data));
+        localStorage.setItem('gyouya_sim_state_v1', JSON.stringify(buildStatePayload()));
       } catch (_) {}
     }
 
@@ -2632,44 +2700,49 @@
       try {
         const raw = localStorage.getItem('gyouya_sim_state_v1');
         if (!raw) return;
-        const data = JSON.parse(raw);
-        if (data.mode) modeSelect.value = data.mode;
-        if (data.people) {
-          peopleInput.value = data.people;
-          modalPeopleInput.value = data.people;
-        }
-        if (data.personHeight) personHeightInput.value = data.personHeight;
-        if (data.personRandom) personRandomSelect.value = data.personRandom;
-        if (data.personFormation) personFormationSelect.value = data.personFormation;
-        if (data.roomMode) roomModeSelect.value = data.roomMode;
-        if (data.roomL) roomLengthInput.value = data.roomL;
-        if (data.roomW) roomWidthInput.value = data.roomW;
-        if (data.roomH) roomHeightInput.value = data.roomH;
-        if (typeof data.gridVisible === 'boolean') setGridVisible(data.gridVisible);
-        if (typeof data.archVisible === 'boolean') setArchVisible(data.archVisible);
-        if (typeof data.spacingRingsEnabled === 'boolean') setSpacingRingsEnabled(data.spacingRingsEnabled);
-        if (typeof data.groupModeEnabled === 'boolean') {
-          groupModeEnabled = data.groupModeEnabled;
-          groupModeToggle.classList.toggle('active', groupModeEnabled);
-          groupModeToggle.setAttribute('aria-checked', String(groupModeEnabled));
-          groupSectionEl.classList.toggle('hidden-group', !groupModeEnabled);
-        }
-        if (data.groupCountMode) groupCountModeSelect.value = data.groupCountMode;
-        if (Array.isArray(data.personGroups) && data.personGroups.length > 0) {
-          personGroups.length = 0;
-          data.personGroups.slice(0, 6).forEach((g) => personGroups.push(g));
-          nextGroupId = Math.max(2, ...personGroups.map((g) => g.id + 1));
-          renderGroupList();
-        }
-        if (Array.isArray(data.assignments)) {
-          personAssignments.clear();
-          data.assignments.forEach(([k, v]) => personAssignments.set(k, v));
-        }
-        [modeSelect, personRandomSelect, personFormationSelect, roomModeSelect, groupCountModeSelect].forEach((sel) => {
-          sel.dispatchEvent(new Event('change'));
-        });
+        applyStatePayload(JSON.parse(raw));
       } catch (_) {}
     })();
+
+    const scenarioModal = document.getElementById('scenarioModal');
+    const scenarioBtn = document.getElementById('scenarioBtn');
+    const closeScenarioModalBtn = document.getElementById('closeScenarioModalBtn');
+    const exportJsonBtn = document.getElementById('exportJsonBtn');
+    const importJsonBtn = document.getElementById('importJsonBtn');
+    const importJsonFile = document.getElementById('importJsonFile');
+
+    scenarioBtn.addEventListener('click', () => scenarioModal.classList.add('open'));
+    closeScenarioModalBtn.addEventListener('click', () => scenarioModal.classList.remove('open'));
+    scenarioModal.addEventListener('click', (e) => {
+      if (e.target === scenarioModal) scenarioModal.classList.remove('open');
+    });
+
+    exportJsonBtn.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(buildStatePayload(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'skenario-ruang.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    importJsonBtn.addEventListener('click', () => importJsonFile.click());
+    importJsonFile.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          applyStatePayload(parsed);
+          updateSimulation(true);
+          scenarioModal.classList.remove('open');
+        } catch (_) {}
+      };
+      reader.readAsText(file);
+      importJsonFile.value = '';
+    });
 
     const allInputs = [
       modeSelect,
