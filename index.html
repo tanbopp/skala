@@ -1002,6 +1002,13 @@
           </select>
         </div>
         <div class="input-group full-row">
+          <label for="personOrientSelect">Arah Hadap</label>
+          <select id="personOrientSelect">
+            <option value="front" selected>Menghadap Depan</option>
+            <option value="random">Bervariasi</option>
+          </select>
+        </div>
+        <div class="input-group full-row">
           <label for="namingModeToggle">Penamaan Orang (Klik di 3D)</label>
           <button type="button" id="namingModeToggle" class="sketch-toggle" role="switch" aria-checked="false" aria-label="Aktifkan penamaan orang">
             <span class="sketch-toggle-knob"></span>
@@ -1292,6 +1299,7 @@
     const personHeightInput = document.getElementById('personHeightInput');
     const personRandomSelect = document.getElementById('personRandomSelect');
     const personFormationSelect = document.getElementById('personFormationSelect');
+    const personOrientSelect = document.getElementById('personOrientSelect');
     const boxControls = document.getElementById('boxControls');
     const openBoxModalBtn = document.getElementById('openBoxModalBtn');
     const boxModal = document.getElementById('boxModal');
@@ -2207,8 +2215,9 @@
         personPositions.push({ x, y: 0, z });
         personHeights.push(hMeters);
 
+        const rotY = (personOrientSelect && personOrientSelect.value === 'random') ? (pseudoRandom() - 0.5) * 1.4 : 0;
         dummyObj.position.set(x, 0, z);
-        dummyObj.rotation.set(0, 0, 0);
+        dummyObj.rotation.set(0, rotY, 0);
         dummyObj.scale.set(scaleRatio, scaleRatio, scaleRatio);
         dummyObj.updateMatrix();
         peopleMesh.setMatrixAt(i, dummyObj.matrix);
@@ -2765,6 +2774,7 @@
         personHeight: personHeightInput.value,
         personRandom: personRandomSelect.value,
         personFormation: personFormationSelect.value,
+        personOrient: personOrientSelect.value,
         roomMode: roomModeSelect.value,
         roomL: roomLengthInput.value,
         roomW: roomWidthInput.value,
@@ -2790,6 +2800,7 @@
       if (data.personHeight) personHeightInput.value = data.personHeight;
       if (data.personRandom) personRandomSelect.value = data.personRandom;
       if (data.personFormation) personFormationSelect.value = data.personFormation;
+      if (data.personOrient) personOrientSelect.value = data.personOrient;
       if (data.roomMode) roomModeSelect.value = data.roomMode;
       if (data.roomL) roomLengthInput.value = data.roomL;
       if (data.roomW) roomWidthInput.value = data.roomW;
@@ -2815,7 +2826,7 @@
         personAssignments.clear();
         data.assignments.forEach(([k, v]) => personAssignments.set(k, v));
       }
-      [modeSelect, personRandomSelect, personFormationSelect, roomModeSelect, groupCountModeSelect].forEach((sel) => {
+      [modeSelect, personRandomSelect, personFormationSelect, personOrientSelect, roomModeSelect, groupCountModeSelect].forEach((sel) => {
         sel.dispatchEvent(new Event('change'));
       });
     }
@@ -2911,7 +2922,7 @@
       nextGroupId = 2;
       personAssignments.clear();
       renderGroupList();
-      [modeSelect, personRandomSelect, personFormationSelect, roomModeSelect, groupCountModeSelect].forEach((sel) => {
+      [modeSelect, personRandomSelect, personFormationSelect, personOrientSelect, roomModeSelect, groupCountModeSelect].forEach((sel) => {
         sel.dispatchEvent(new Event('change'));
       });
       updateSimulation(true);
@@ -2954,6 +2965,7 @@
       personHeightInput,
       personRandomSelect,
       personFormationSelect,
+      personOrientSelect,
       boxLengthInput,
       boxWidthInput,
       boxHeightInput,
