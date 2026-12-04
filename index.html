@@ -195,15 +195,19 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.25);
-      display: none;
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
       align-items: center;
       justify-content: center;
       padding: 1rem;
       z-index: 30;
+      transition: opacity 0.2s ease;
     }
 
     .modal-backdrop.open {
-      display: flex;
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .modal-card {
@@ -218,6 +222,12 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      transform: scale(0.95) rotate(-0.8deg);
+      transition: transform 0.22s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) rotate(0deg);
     }
 
     .modal-header {
