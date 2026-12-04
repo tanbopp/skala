@@ -2404,9 +2404,44 @@
 
     document.getElementById('exportPngBtn').addEventListener('click', () => {
       renderer.render(scene, camera);
+      const srcCanvas = renderer.domElement;
+      const out = document.createElement('canvas');
+      out.width = srcCanvas.width;
+      out.height = srcCanvas.height;
+      const ctx = out.getContext('2d');
+      ctx.fillStyle = '#fafafa';
+      ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(srcCanvas, 0, 0);
+
+      if (currentMode === 'person') {
+        const dpr = out.width / Math.max(1, srcCanvas.clientWidth);
+        ctx.font = `700 ${Math.round(13 * dpr)}px "Playpen Sans", cursive, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        const proj = new THREE.Vector3();
+        camera.updateMatrixWorld();
+        personLabelNodes.forEach((_, idx) => {
+          const pPos = personPositions[idx];
+          const assign = personAssignments.get(idx);
+          const name = assign && assign.name ? assign.name.trim() : '';
+          if (!pPos || !name) return;
+          const ph = personHeights[idx] || currentPersonBaseHeight;
+          proj.set(pPos.x, ph + 0.1, pPos.z).project(camera);
+          if (proj.z > 1) return;
+          const sx = (proj.x * 0.5 + 0.5) * out.width;
+          const sy = (-proj.y * 0.5 + 0.5) * out.height;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+          const tw = ctx.measureText(name).width + 10 * dpr;
+          const th = 16 * dpr;
+          ctx.fillRect(sx - tw / 2, sy - th, tw, th);
+          ctx.fillStyle = '#1a1a1a';
+          ctx.fillText(name, sx, sy - 2 * dpr);
+        });
+      }
+
       const link = document.createElement('a');
       link.download = 'simulasi-ruang.png';
-      link.href = renderer.domElement.toDataURL('image/png');
+      link.href = out.toDataURL('image/png');
       link.click();
     });
 
