@@ -361,18 +361,10 @@ export default function App() {
     <div id="inlineNameBox" className="inline-name-box">
       <input type="text" id="inlineNameInput" placeholder="Ketik nama..." />
     </div>
-    <div className="canvas-help-action" style={{ display: "flex", gap: "0.4rem", alignItems: "center" }}>
+    <div className="canvas-help-action">
       <button type="button" id="helpBtn" className="action-btn icon-action-btn" title="Bantuan & Pintasan Keyboard (?)" aria-label="Bantuan">?</button>
-      <button type="button" id="zoomInBtn" className="action-btn icon-action-btn" title="Perbesar" aria-label="Perbesar">+</button>
-      <button type="button" id="zoomOutBtn" className="action-btn icon-action-btn" title="Perkecil" aria-label="Perkecil">−</button>
     </div>
     <div className="canvas-quick-actions">
-      <button type="button" id="autoRotateBtn" className="action-btn icon-action-btn" title="Putar Otomatis" aria-label="Putar Otomatis">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/>
-          <polyline points="21 3 21 8 16 8"/>
-        </svg>
-      </button>
       <button type="button" id="scenarioBtn" className="action-btn icon-action-btn" title="Skenario (Export / Import)" aria-label="Skenario">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -386,14 +378,6 @@ export default function App() {
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
           <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-      </button>
-      <button type="button" id="fullscreenBtn" className="action-btn icon-action-btn" title="Layar Penuh" aria-label="Layar Penuh">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-          <polyline points="15 3 21 3 21 9"/>
-          <polyline points="9 21 3 21 3 15"/>
-          <line x1="21" y1="3" x2="14" y2="10"/>
-          <line x1="3" y1="21" x2="10" y2="14"/>
         </svg>
       </button>
       <svg id="axisGizmo" className="axis-gizmo" viewBox="-32 -32 64 64" title="Klik sumbu X/Y/Z atau tengah (Isometrik)">

@@ -1,4 +1,4 @@
-﻿import * as THREE from 'three';
+import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 export function initSimulation() {
@@ -1692,15 +1692,6 @@ export function initSimulation() {
       } catch (_) {}
     })();
 
-    const autoRotateBtn = document.getElementById('autoRotateBtn');
-    controls.autoRotateSpeed = 1.2;
-    autoRotateBtn.addEventListener('click', () => {
-      controls.autoRotate = !controls.autoRotate;
-      autoRotateBtn.style.background = controls.autoRotate ? '#1a1a1a' : '';
-      autoRotateBtn.style.color = controls.autoRotate ? '#ffffff' : '';
-      requestRender();
-    });
-
     const scenarioModal = document.getElementById('scenarioModal');
     const scenarioBtn = document.getElementById('scenarioBtn');
     const closeScenarioModalBtn = document.getElementById('closeScenarioModalBtn');
@@ -1808,33 +1799,6 @@ export function initSimulation() {
       });
       updateSimulation(true);
       scenarioModal.classList.remove('open');
-    });
-
-    document.getElementById('zoomInBtn').addEventListener('click', () => {
-      const offset = camera.position.clone().sub(controls.target).multiplyScalar(0.8);
-      if (offset.length() >= controls.minDistance) {
-        camAnimTargetLook.copy(controls.target);
-        camAnimTargetPos.copy(controls.target).add(offset);
-        camAnimActive = true;
-        requestRender();
-      }
-    });
-    document.getElementById('zoomOutBtn').addEventListener('click', () => {
-      const offset = camera.position.clone().sub(controls.target).multiplyScalar(1.25);
-      if (offset.length() <= controls.maxDistance) {
-        camAnimTargetLook.copy(controls.target);
-        camAnimTargetPos.copy(controls.target).add(offset);
-        camAnimActive = true;
-        requestRender();
-      }
-    });
-
-    document.getElementById('fullscreenBtn').addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
     });
 
     const helpModal = document.getElementById('helpModal');
