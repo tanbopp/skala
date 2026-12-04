@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="#ffffff" stroke="#1a1a1a" stroke-width="3.5"/>
-  <path d="M32 14L49 23.5V41.5L32 51L15 41.5V23.5L32 14Z" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M15 23.5L32 33L49 23.5" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M32 33V51" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Bingkai organik hand-drawn -->
+  <path d="M12 6.5C24 4.8 41 5.2 52.5 6.8C57.5 7.5 58.8 11.5 58.2 21C57.6 32 59.1 43.5 57.6 52C56.7 56.8 53 58.2 44 58C31.5 57.7 19.5 58.8 11.5 57.3C6.8 56.4 5.5 52.5 5.8 43C6.2 31 5.1 19 6.5 11.5C7.1 8.2 8.8 6.9 12 6.5Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Kubus ruangan hand-drawn -->
+  <path d="M31.5 13.5C37 16.4 43.5 20.1 48.5 23.2C48.8 29.5 48.3 36.2 48.6 42C43.2 45.1 37.1 48.7 31.8 51.3C26.2 48.5 20.5 45.2 15.2 42.1C15.5 35.8 15 29.2 15.4 23.1C20.8 19.8 26.2 16.5 31.5 13.5Z" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15.8 23.4C21.2 26.7 26.5 29.6 31.7 32.5C37.2 29.4 42.8 26.4 48.1 23.3" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31.7 32.5C31.9 38.8 31.5 45.1 31.8 51.1" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Siluet orang kecil & garis ukur skala di dalam kubus -->
+  <circle cx="24" cy="34.5" r="2.3" fill="#1a1a1a"/>
+  <path d="M24 37.5C24 40.2 23.8 42.5 24 44.5M21.5 39.5C23 39 25 39 26.5 39.5" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Garis ukur tinggi (tick) di sisi kanan -->
+  <path d="M40.5 31.5L40.3 43.5M38.5 31.6L42.3 31.4M38.5 43.4L42.3 43.6" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
 </svg>
