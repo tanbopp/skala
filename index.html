@@ -1247,6 +1247,12 @@
       <button type="button" id="helpBtn" class="action-btn icon-action-btn" title="Bantuan & Pintasan Keyboard (?)" aria-label="Bantuan">?</button>
     </div>
     <div class="canvas-quick-actions">
+      <button type="button" id="autoRotateBtn" class="action-btn icon-action-btn" title="Putar Otomatis" aria-label="Putar Otomatis">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/>
+          <polyline points="21 3 21 8 16 8"/>
+        </svg>
+      </button>
       <button type="button" id="scenarioBtn" class="action-btn icon-action-btn" title="Skenario (Export / Import)" aria-label="Skenario">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -2383,7 +2389,7 @@
 
       renderer.render(scene, camera);
 
-      if (dampingChanged || colorAnimating || camAnimActive || (overloadMesh && Math.abs(targetOverloadOpacity - overloadMesh.material.opacity) > 0.004)) {
+      if (dampingChanged || colorAnimating || camAnimActive || controls.autoRotate || (overloadMesh && Math.abs(targetOverloadOpacity - overloadMesh.material.opacity) > 0.004)) {
         requestRender();
       }
     }
@@ -2926,6 +2932,15 @@
         applyStatePayload(JSON.parse(raw));
       } catch (_) {}
     })();
+
+    const autoRotateBtn = document.getElementById('autoRotateBtn');
+    controls.autoRotateSpeed = 1.2;
+    autoRotateBtn.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      autoRotateBtn.style.background = controls.autoRotate ? '#1a1a1a' : '';
+      autoRotateBtn.style.color = controls.autoRotate ? '#ffffff' : '';
+      requestRender();
+    });
 
     const scenarioModal = document.getElementById('scenarioModal');
     const scenarioBtn = document.getElementById('scenarioBtn');
