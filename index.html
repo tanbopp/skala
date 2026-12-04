@@ -1059,6 +1059,7 @@
             <span class="sketch-toggle-knob"></span>
           </button>
         </div>
+        <div id="roomCapacitySummary" class="full-row" style="font-size:0.78rem; color:#525252; border-top:1px solid #ececec; padding-top:0.5rem;"></div>
       </div>
       <div class="modal-footer">
         <button type="button" id="saveRoomModalBtn" class="action-btn">Selesai</button>
@@ -2326,6 +2327,11 @@
       const roomLText = roomL.toLocaleString('id-ID', { maximumFractionDigits: 2 });
       const roomWText = roomW.toLocaleString('id-ID', { maximumFractionDigits: 2 });
       const roomHText = roomH.toLocaleString('id-ID', { maximumFractionDigits: 2 });
+      const roomCapEl = document.getElementById('roomCapacitySummary');
+      if (roomCapEl) {
+        const comfyCap = Math.max(1, Math.floor(floorArea * 2));
+        roomCapEl.textContent = `Luas: ${floorArea.toLocaleString('id-ID', { maximumFractionDigits: 2 })} m² · Volume: ${roomVolume.toLocaleString('id-ID', { maximumFractionDigits: 1 })} m³ · Kapasitas nyaman: ±${comfyCap.toLocaleString('id-ID')} orang`;
+      }
 
       clearMeasurement(true);
 
