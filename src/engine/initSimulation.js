@@ -75,6 +75,7 @@ export function initSimulation() {
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
+    controls.maxPolarAngle = Math.PI * 0.495;
     controls.dampingFactor = 0.08;
     controls.minPolarAngle = Math.PI / 5; // Batasi sudut atas agar tidak terlalu top-down (~36 derajat dari vertikal)
     controls.maxPolarAngle = Math.PI / 2 - 0.02; // Cegah kamera menembus ke bawah lantai
