@@ -962,4 +962,9 @@
         font-size: 0.78rem;
         gap: 0.25rem 0.55rem;
       }
+      .toast-banner {
+        top: 76px;
+        max-width: 90vw;
+        text-align: center;
+      }
     }
