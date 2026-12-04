@@ -1017,6 +1017,15 @@
           <label for="boxCountInput">Jumlah</label>
           <input type="number" id="boxCountInput" value="10" min="1" max="2000" step="1" inputmode="numeric">
         </div>
+        <div class="input-group full-row" style="flex-direction:column; align-items:flex-start; gap:0.25rem;">
+          <label>Preset Ukuran Box</label>
+          <div class="room-presets">
+            <button type="button" class="room-preset-btn box-preset-btn" data-l="40" data-w="30" data-h="30">Kardus 40×30×30</button>
+            <button type="button" class="room-preset-btn box-preset-btn" data-l="55" data-w="40" data-h="25">Koper 55×40×25</button>
+            <button type="button" class="room-preset-btn box-preset-btn" data-l="120" data-w="100" data-h="15">Palet 120×100×15</button>
+            <button type="button" class="room-preset-btn box-preset-btn" data-l="100" data-w="100" data-h="100">Kubus 100×100×100</button>
+          </div>
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" id="saveBoxModalBtn" class="action-btn">Selesai</button>
@@ -2449,7 +2458,7 @@
     }
 
     // Preset Ruangan, Kontrol Kamera Cepat, Export PNG, & Simpan Otomatis
-    document.querySelectorAll('.room-preset-btn').forEach((btn) => {
+    document.querySelectorAll('.room-preset-btn:not(.box-preset-btn)').forEach((btn) => {
       btn.addEventListener('click', () => {
         roomModeSelect.value = 'custom';
         roomModeSelect.dispatchEvent(new Event('change', { bubbles: true }));
@@ -2457,6 +2466,15 @@
         roomWidthInput.value = btn.dataset.w;
         roomHeightInput.value = btn.dataset.h;
         updateSimulation(true);
+      });
+    });
+
+    document.querySelectorAll('.box-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        boxLengthInput.value = btn.dataset.l;
+        boxWidthInput.value = btn.dataset.w;
+        boxHeightInput.value = btn.dataset.h;
+        updateSimulation(false);
       });
     });
 
