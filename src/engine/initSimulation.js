@@ -1367,7 +1367,16 @@ export function initSimulation() {
     }
 
     // Preset Ruangan, Kontrol Kamera Cepat, Export PNG, & Simpan Otomatis
-    document.querySelectorAll('.room-preset-btn:not(.box-preset-btn)').forEach((btn) => {
+    document.querySelectorAll('.height-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        personHeightInput.value = btn.dataset.h;
+        personRandomSelect.value = 'no';
+        personRandomSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        updateSimulation(false);
+      });
+    });
+
+    document.querySelectorAll('.room-preset-btn:not(.box-preset-btn):not(.height-preset-btn)').forEach((btn) => {
       btn.addEventListener('click', () => {
         roomModeSelect.value = 'custom';
         roomModeSelect.dispatchEvent(new Event('change', { bubbles: true }));
