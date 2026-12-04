@@ -952,7 +952,9 @@
       <div id="personControls" class="sub-controls">
         <div class="input-group">
           <label for="peopleInput">Jumlah</label>
-          <input type="number" id="peopleInput" value="25" min="1" max="2000" step="1" inputmode="numeric">
+          <button type="button" id="peopleDecBtn" class="room-preset-btn" style="padding:0.05rem 0.4rem;" aria-label="Kurangi 1">−</button>
+          <input type="number" id="peopleInput" value="25" min="1" max="2000" step="1" inputmode="numeric" style="width:46px; text-align:center;">
+          <button type="button" id="peopleIncBtn" class="room-preset-btn" style="padding:0.05rem 0.4rem;" aria-label="Tambah 1">+</button>
         </div>
         <button type="button" id="openPersonModalBtn" class="action-btn">Atur Orang</button>
       </div>
@@ -3093,6 +3095,21 @@
       renderPersonLabels();
       saveStateToStorage();
       requestRender();
+    });
+
+    document.getElementById('peopleDecBtn').addEventListener('click', () => {
+      if (peopleInput.disabled) return;
+      const val = Math.max(1, (parseInt(peopleInput.value, 10) || 1) - 1);
+      peopleInput.value = val;
+      modalPeopleInput.value = val;
+      updateSimulation(false);
+    });
+    document.getElementById('peopleIncBtn').addEventListener('click', () => {
+      if (peopleInput.disabled) return;
+      const val = Math.min(MAKS_ORANG, (parseInt(peopleInput.value, 10) || 1) + 1);
+      peopleInput.value = val;
+      modalPeopleInput.value = val;
+      updateSimulation(false);
     });
 
     const personSearchInput = document.getElementById('personSearchInput');
