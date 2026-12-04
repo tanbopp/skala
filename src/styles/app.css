@@ -1,4 +1,4 @@
-﻿    /* Reset dan gaya dasar minimalis */
+    /* Reset dan gaya dasar minimalis */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -49,6 +49,11 @@
       height: 100dvh;
       overflow: hidden;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    #root {
+      width: 100%;
+      height: 100%;
     }
 
     /* Header & Kontrol Atas */
