@@ -1158,6 +1158,10 @@
             <span class="sketch-toggle-knob"></span>
           </button>
         </div>
+        <div class="input-group full-row">
+          <label for="roomOpacitySlider">Opasitas Garis</label>
+          <input type="range" id="roomOpacitySlider" min="0.2" max="1" step="0.05" value="1" style="width:120px; accent-color:#1a1a1a; cursor:pointer;">
+        </div>
         <div id="roomCapacitySummary" class="full-row" style="font-size:0.78rem; color:#525252; border-top:1px solid #ececec; padding-top:0.5rem;"></div>
       </div>
       <div class="modal-footer">
@@ -1605,6 +1609,7 @@
     let gridLines1m = null;
     let gridLines5m = null;
     let gridVisible = true;
+    let roomLineOpacity = 1;
     let doorLinesObj = null;
     let windowLinesObj = null;
     let archVisible = true;
@@ -2038,7 +2043,7 @@
       const edgesGeom = new THREE.EdgesGeometry(boxGeom);
       boxGeom.dispose();
 
-      roomEdgesMat = new THREE.LineBasicMaterial({ color: currentRoomColor.getHex() });
+      roomEdgesMat = new THREE.LineBasicMaterial({ color: currentRoomColor.getHex(), transparent: true, opacity: roomLineOpacity });
       const roomEdges = new THREE.LineSegments(edgesGeom, roomEdgesMat);
       roomEdges.position.y = roomH / 2 + 0.002;
       roomEdges.renderOrder = 2;
@@ -2727,6 +2732,18 @@
       requestRender();
     });
 
+    const roomOpacitySlider = document.getElementById('roomOpacitySlider');
+    function setRoomLineOpacity(val) {
+      roomLineOpacity = Math.min(1, Math.max(0.2, parseFloat(val) || 1));
+      roomOpacitySlider.value = String(roomLineOpacity);
+      if (roomEdgesMat) roomEdgesMat.opacity = roomLineOpacity;
+    }
+    roomOpacitySlider.addEventListener('input', () => {
+      setRoomLineOpacity(roomOpacitySlider.value);
+      saveStateToStorage();
+      requestRender();
+    });
+
     const archVisibleToggle = document.getElementById('archVisibleToggle');
     function setArchVisible(val) {
       archVisible = Boolean(val);
@@ -2754,6 +2771,7 @@
         roomH: roomHeightInput.value,
         gridVisible,
         archVisible,
+        roomLineOpacity,
         spacingRingsEnabled,
         groupModeEnabled,
         groupCountMode: groupCountModeSelect.value,
@@ -2778,6 +2796,7 @@
       if (data.roomH) roomHeightInput.value = data.roomH;
       if (typeof data.gridVisible === 'boolean') setGridVisible(data.gridVisible);
       if (typeof data.archVisible === 'boolean') setArchVisible(data.archVisible);
+      if (typeof data.roomLineOpacity === 'number') setRoomLineOpacity(data.roomLineOpacity);
       if (typeof data.spacingRingsEnabled === 'boolean') setSpacingRingsEnabled(data.spacingRingsEnabled);
       if (typeof data.groupModeEnabled === 'boolean') {
         groupModeEnabled = data.groupModeEnabled;
