@@ -959,7 +959,8 @@
           <div id="groupList" class="group-list"></div>
         </div>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" id="clearNamesBtn" class="room-preset-btn" title="Hapus semua nama orang">Hapus Nama</button>
         <button type="button" id="savePersonModalBtn" class="action-btn">Selesai</button>
       </div>
     </div>
@@ -2753,6 +2754,18 @@
     // =========================================================================
     // MANAJEMEN KELOMPOK WARNA (MAKS 6) & NAMA PER ORANG
     // =========================================================================
+    document.getElementById('clearNamesBtn').addEventListener('click', () => {
+      personAssignments.forEach((val, key) => {
+        if (val && val.name) {
+          val.name = '';
+          if (!val.groupId) personAssignments.delete(key);
+        }
+      });
+      renderPersonLabels();
+      saveStateToStorage();
+      requestRender();
+    });
+
     const groupListEl = document.getElementById('groupList');
     const groupSectionEl = document.getElementById('groupSection');
     const addGroupBtn = document.getElementById('addGroupBtn');
