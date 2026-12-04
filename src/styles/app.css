@@ -500,6 +500,7 @@
       font-size: 0.85rem;
       font-weight: 500;
       color: #000000;
+      font-variant-numeric: tabular-nums;
     }
 
     .stats-bar span.sep {
