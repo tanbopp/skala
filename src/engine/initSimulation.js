@@ -1188,6 +1188,10 @@ export function initSimulation() {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+        if (typeof inlineNameBox !== 'undefined' && inlineNameBox.classList.contains('visible')) {
+          editingPersonIndex = -1;
+          inlineNameBox.classList.remove('visible');
+        }
       } else if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') {
         const openModal = e.target.closest('.modal-backdrop.open');
         if (openModal) {
