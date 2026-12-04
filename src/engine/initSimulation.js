@@ -1367,6 +1367,15 @@ export function initSimulation() {
     }
 
     // Preset Ruangan, Kontrol Kamera Cepat, Export PNG, & Simpan Otomatis
+    document.querySelectorAll('.people-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (peopleInput.disabled) return;
+        peopleInput.value = btn.dataset.n;
+        modalPeopleInput.value = btn.dataset.n;
+        updateSimulation(false);
+      });
+    });
+
     document.querySelectorAll('.height-preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         personHeightInput.value = btn.dataset.h;
@@ -1376,7 +1385,7 @@ export function initSimulation() {
       });
     });
 
-    document.querySelectorAll('.room-preset-btn:not(.box-preset-btn):not(.height-preset-btn)').forEach((btn) => {
+    document.querySelectorAll('.room-preset-btn:not(.box-preset-btn):not(.height-preset-btn):not(.people-preset-btn)').forEach((btn) => {
       btn.addEventListener('click', () => {
         roomModeSelect.value = 'custom';
         roomModeSelect.dispatchEvent(new Event('change', { bubbles: true }));

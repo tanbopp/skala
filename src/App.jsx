@@ -57,6 +57,15 @@ export default function App() {
           <label htmlFor="modalPeopleInput">Jumlah</label>
           <input type="number" id="modalPeopleInput" value="25" min="1" max="2000" step="1" inputmode="numeric" />
         </div>
+        <div className="input-group full-row" style={{ flexDirection: "column", alignItems: "flex-start", gap: "0.25rem" }}>
+          <label>Preset Jumlah</label>
+          <div className="room-presets">
+            <button type="button" className="room-preset-btn people-preset-btn" data-n="10">10</button>
+            <button type="button" className="room-preset-btn people-preset-btn" data-n="25">25</button>
+            <button type="button" className="room-preset-btn people-preset-btn" data-n="50">50</button>
+            <button type="button" className="room-preset-btn people-preset-btn" data-n="100">100</button>
+          </div>
+        </div>
         <div className="input-group">
           <label htmlFor="personHeightInput">Tinggi (cm)</label>
           <input type="number" id="personHeightInput" value="158" min="50" max="260" step="1" inputmode="numeric" />
