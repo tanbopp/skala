@@ -42,6 +42,15 @@ export function initSimulation() {
     const boxHeightInput = document.getElementById('boxHeightInput');
     const boxGapInput = document.getElementById('boxGapInput');
     const boxCountInput = document.getElementById('boxCountInput');
+    const boxStackToggle = document.getElementById('boxStackToggle');
+    let boxStackEnabled = true;
+    boxStackToggle.addEventListener('click', () => {
+      boxStackEnabled = !boxStackEnabled;
+      boxStackToggle.classList.toggle('active', boxStackEnabled);
+      boxStackToggle.setAttribute('aria-checked', String(boxStackEnabled));
+      updateSimulation(false);
+    });
+
     const boxColorSelect = document.getElementById('boxColorSelect');
     const roomModeSelect = document.getElementById('roomModeSelect');
     const customRoomControls = document.getElementById('customRoomControls');
@@ -992,8 +1001,8 @@ export function initSimulation() {
       }
 
       for (let i = 0; i < count; i++) {
-        const layer = Math.floor(i / perLayer);
-        const rem = i % perLayer;
+        const layer = boxStackEnabled ? Math.floor(i / perLayer) : 0;
+        const rem = boxStackEnabled ? (i % perLayer) : i;
         const row = Math.floor(rem / maxCols);
         const col = rem % maxCols;
 

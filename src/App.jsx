@@ -187,6 +187,12 @@ export default function App() {
             <option value="gray">Abu Minimalis</option>
           </select>
         </div>
+        <div className="input-group full-row">
+          <label htmlFor="boxStackToggle">Tumpuk ke Atas</label>
+          <button type="button" id="boxStackToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tumpuk box ke atas">
+            <span className="sketch-toggle-knob"></span>
+          </button>
+        </div>
         <div className="input-group full-row" style={{ flexDirection: "column", alignItems: "flex-start", gap: "0.25rem" }}>
           <label>Preset Ukuran Box</label>
           <div className="room-presets">
