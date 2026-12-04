@@ -2927,6 +2927,8 @@
       cachedCanvasRect = renderer.domElement.getBoundingClientRect();
     });
 
+    const _labelProjVec = new THREE.Vector3();
+
     function updatePersonLabelsPositions() {
       if (currentMode !== 'person' || personLabelNodes.size === 0) {
         personLabelsLayer.style.display = currentMode === 'person' ? 'block' : 'none';
@@ -2936,7 +2938,6 @@
       camera.updateMatrixWorld();
       const w = renderer.domElement.clientWidth;
       const h = renderer.domElement.clientHeight;
-      const tmpVec = new THREE.Vector3();
       personLabelNodes.forEach((el, idx) => {
         const pPos = personPositions[idx];
         if (!pPos) {
@@ -2944,14 +2945,14 @@
           return;
         }
         const ph = personHeights[idx] || currentPersonBaseHeight;
-        tmpVec.set(pPos.x, ph + 0.1, pPos.z).project(camera);
-        if (tmpVec.z > 1) {
+        _labelProjVec.set(pPos.x, ph + 0.1, pPos.z).project(camera);
+        if (_labelProjVec.z > 1) {
           el.style.display = 'none';
           return;
         }
         el.style.display = 'flex';
-        const sx = (tmpVec.x * 0.5 + 0.5) * w;
-        const sy = (-tmpVec.y * 0.5 + 0.5) * h;
+        const sx = (_labelProjVec.x * 0.5 + 0.5) * w;
+        const sy = (-_labelProjVec.y * 0.5 + 0.5) * h;
         el.style.transform = `translate3d(${sx}px, ${sy}px, 0) translate(-50%, -100%)`;
       });
     }
@@ -2965,11 +2966,10 @@
       const pPos = personPositions[editingPersonIndex];
       if (!pPos) return;
       const h = personHeights[editingPersonIndex] || currentPersonBaseHeight;
-      const worldPos = new THREE.Vector3(pPos.x, h + 0.14, pPos.z);
-      worldPos.project(camera);
-      const rect = renderer.domElement.getBoundingClientRect();
-      const screenX = (worldPos.x * 0.5 + 0.5) * rect.width + rect.left;
-      const screenY = (-worldPos.y * 0.5 + 0.5) * rect.height + rect.top;
+      _labelProjVec.set(pPos.x, h + 0.14, pPos.z).project(camera);
+      const rect = cachedCanvasRect;
+      const screenX = (_labelProjVec.x * 0.5 + 0.5) * rect.width + rect.left;
+      const screenY = (-_labelProjVec.y * 0.5 + 0.5) * rect.height + rect.top;
       inlineNameBox.style.left = `${screenX}px`;
       inlineNameBox.style.top = `${screenY}px`;
     }
