@@ -2209,6 +2209,18 @@ export function initSimulation() {
       syncPersonGroupSelect();
     }
 
+    document.getElementById('shuffleGroupColorsBtn').addEventListener('click', () => {
+      const pool = [...PRESET_GROUP_COLORS].sort(() => Math.random() - 0.5);
+      personGroups.forEach((g, idx) => {
+        g.color = pool[idx % pool.length];
+      });
+      renderGroupList();
+      applyHighlightState(activeMeasuredId, true);
+      renderGroupLegend();
+      saveStateToStorage();
+      requestRender();
+    });
+
     addGroupBtn.addEventListener('click', () => {
       if (personGroups.length >= 6) return;
       const usedColors = new Set(personGroups.map((g) => g.color));
