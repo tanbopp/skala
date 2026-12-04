@@ -1211,6 +1211,7 @@
         <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
           <button type="button" id="exportJsonBtn" class="action-btn">Export JSON</button>
           <button type="button" id="importJsonBtn" class="action-btn">Import JSON</button>
+          <button type="button" id="shareLinkBtn" class="action-btn">Salin Link</button>
           <button type="button" id="resetAllBtn" class="room-preset-btn" style="color:#b91c1c; border-color:#dc2626;">Reset Default</button>
           <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;">
         </div>
@@ -2927,6 +2928,12 @@
 
     (function loadStateFromStorage() {
       try {
+        if (location.hash && location.hash.startsWith('#s=')) {
+          const encoded = location.hash.slice(3);
+          const jsonStr = decodeURIComponent(escape(atob(decodeURIComponent(encoded))));
+          applyStatePayload(JSON.parse(jsonStr));
+          return;
+        }
         const raw = localStorage.getItem('gyouya_sim_state_v1');
         if (!raw) return;
         applyStatePayload(JSON.parse(raw));
@@ -2953,6 +2960,16 @@
     closeScenarioModalBtn.addEventListener('click', () => scenarioModal.classList.remove('open'));
     scenarioModal.addEventListener('click', (e) => {
       if (e.target === scenarioModal) scenarioModal.classList.remove('open');
+    });
+
+    document.getElementById('shareLinkBtn').addEventListener('click', () => {
+      try {
+        const encoded = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(buildStatePayload())))));
+        location.hash = 's=' + encoded;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(location.href);
+        }
+      } catch (_) {}
     });
 
     exportJsonBtn.addEventListener('click', () => {
