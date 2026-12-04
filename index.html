@@ -2159,15 +2159,14 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closePersonModal();
-        closeBoxModal();
-        closeRoomModal();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && boxModal.classList.contains('open')) {
-        closeBoxModal();
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+      } else if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') {
+        const openModal = e.target.closest('.modal-backdrop.open');
+        if (openModal) {
+          e.preventDefault();
+          updateSimulation(false);
+          openModal.classList.remove('open');
+        }
       }
     });
 
