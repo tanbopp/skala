@@ -501,6 +501,8 @@
       font-weight: 500;
       color: #000000;
       font-variant-numeric: tabular-nums;
+      pointer-events: auto;
+      cursor: pointer;
     }
 
     .stats-bar span.sep {

@@ -1693,6 +1693,15 @@ export function initSimulation() {
       if (e.target === scenarioModal) scenarioModal.classList.remove('open');
     });
 
+    statsBar.title = 'Klik untuk salin ringkasan';
+    statsBar.addEventListener('click', () => {
+      const txt = statsBar.innerText.replace(/\s+/g, ' ').trim();
+      if (txt && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt);
+        showToast('Ringkasan disalin!');
+      }
+    });
+
     const toastBanner = document.getElementById('toastBanner');
     let toastTimer = null;
     function showToast(msg) {
