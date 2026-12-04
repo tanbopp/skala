@@ -1053,6 +1053,12 @@
             <span class="sketch-toggle-knob"></span>
           </button>
         </div>
+        <div class="input-group full-row">
+          <label for="archVisibleToggle">Pintu &amp; Jendela</label>
+          <button type="button" id="archVisibleToggle" class="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan pintu dan jendela">
+            <span class="sketch-toggle-knob"></span>
+          </button>
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" id="saveRoomModalBtn" class="action-btn">Selesai</button>
@@ -1450,6 +1456,9 @@
     let gridLines1m = null;
     let gridLines5m = null;
     let gridVisible = true;
+    let doorLinesObj = null;
+    let windowLinesObj = null;
+    let archVisible = true;
 
     // Status animasi fade transisi warna
     const defaultPersonColor = new THREE.Color(0x000000);
@@ -1926,20 +1935,24 @@
         });
       }
 
+      doorLinesObj = null;
+      windowLinesObj = null;
       doorMat = new THREE.LineBasicMaterial({ color: currentRoomColor.getHex(), transparent: true, opacity: 1 });
       if (doorPoints.length > 0) {
         const doorGeom = new THREE.BufferGeometry().setFromPoints(doorPoints);
-        const doorLines = new THREE.LineSegments(doorGeom, doorMat);
-        doorLines.renderOrder = 2;
-        roomGroup.add(doorLines);
+        doorLinesObj = new THREE.LineSegments(doorGeom, doorMat);
+        doorLinesObj.renderOrder = 2;
+        doorLinesObj.visible = archVisible;
+        roomGroup.add(doorLinesObj);
       }
 
       windowMat = new THREE.LineBasicMaterial({ color: currentRoomColor.getHex(), transparent: true, opacity: 1 });
       if (windowPoints.length > 0) {
         const windowGeom = new THREE.BufferGeometry().setFromPoints(windowPoints);
-        const windowLines = new THREE.LineSegments(windowGeom, windowMat);
-        windowLines.renderOrder = 2;
-        roomGroup.add(windowLines);
+        windowLinesObj = new THREE.LineSegments(windowGeom, windowMat);
+        windowLinesObj.renderOrder = 2;
+        windowLinesObj.visible = archVisible;
+        roomGroup.add(windowLinesObj);
       }
     }
 
@@ -2488,6 +2501,20 @@
       requestRender();
     });
 
+    const archVisibleToggle = document.getElementById('archVisibleToggle');
+    function setArchVisible(val) {
+      archVisible = Boolean(val);
+      archVisibleToggle.classList.toggle('active', archVisible);
+      archVisibleToggle.setAttribute('aria-checked', String(archVisible));
+      if (doorLinesObj) doorLinesObj.visible = archVisible;
+      if (windowLinesObj) windowLinesObj.visible = archVisible;
+    }
+    archVisibleToggle.addEventListener('click', () => {
+      setArchVisible(!archVisible);
+      saveStateToStorage();
+      requestRender();
+    });
+
     function saveStateToStorage() {
       try {
         const data = {
@@ -2500,6 +2527,7 @@
           roomW: roomWidthInput.value,
           roomH: roomHeightInput.value,
           gridVisible,
+          archVisible,
           groupModeEnabled,
           groupCountMode: groupCountModeSelect.value,
           personGroups,
@@ -2526,6 +2554,7 @@
         if (data.roomW) roomWidthInput.value = data.roomW;
         if (data.roomH) roomHeightInput.value = data.roomH;
         if (typeof data.gridVisible === 'boolean') setGridVisible(data.gridVisible);
+        if (typeof data.archVisible === 'boolean') setArchVisible(data.archVisible);
         if (typeof data.groupModeEnabled === 'boolean') {
           groupModeEnabled = data.groupModeEnabled;
           groupModeToggle.classList.toggle('active', groupModeEnabled);
