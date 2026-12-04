@@ -627,6 +627,38 @@
       background: #f5f5f5;
     }
 
+    .canvas-help-action {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 20;
+    }
+
+    .shortcut-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: #404040;
+    }
+
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .kbd-key {
+      padding: 0.08rem 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      border: 1.5px solid #1a1a1a;
+      border-radius: 8px 6px 9px 7px;
+      background: #fafafa;
+    }
+
     .canvas-quick-actions {
       position: absolute;
       right: 12px;
@@ -850,6 +882,10 @@
         padding: 1.15rem 1.15rem;
         max-height: 86vh;
         overflow-y: auto;
+      }
+      .canvas-help-action {
+        left: 8px;
+        bottom: 64px;
       }
       .canvas-quick-actions {
         right: 8px;
@@ -1110,11 +1146,31 @@
     </div>
   </div>
 
+  <!-- Modal Bantuan & Pintasan Keyboard -->
+  <div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="helpModalTitle" class="modal-title">Pintasan &amp; Bantuan</span>
+        <button type="button" id="closeHelpModalBtn" class="modal-close" aria-label="Tutup">✕</button>
+      </div>
+      <div class="shortcut-list">
+        <div class="shortcut-row"><span>Sudut Isometrik / Reset Kamera</span><span><span class="kbd-key">1</span> / <span class="kbd-key">R</span></span></div>
+        <div class="shortcut-row"><span>Tampak Atas (Denah)</span><span class="kbd-key">2</span></div>
+        <div class="shortcut-row"><span>Tampak Depan / Samping</span><span><span class="kbd-key">3</span> / <span class="kbd-key">4</span></span></div>
+        <div class="shortcut-row"><span>Tampilkan / Sembunyikan Grid</span><span class="kbd-key">G</span></div>
+        <div class="shortcut-row"><span>Tutup Modal</span><span class="kbd-key">Esc</span></div>
+      </div>
+    </div>
+  </div>
+
   <main id="canvas-container">
     <div id="personLabelsLayer" class="person-labels-layer"></div>
     <div id="heightTooltip" class="height-tooltip">1.580 mm</div>
     <div id="inlineNameBox" class="inline-name-box">
       <input type="text" id="inlineNameInput" placeholder="Ketik nama...">
+    </div>
+    <div class="canvas-help-action">
+      <button type="button" id="helpBtn" class="action-btn icon-action-btn" title="Bantuan & Pintasan Keyboard (?)" aria-label="Bantuan">?</button>
     </div>
     <div class="canvas-quick-actions">
       <button type="button" id="scenarioBtn" class="action-btn icon-action-btn" title="Skenario (Export / Import)" aria-label="Skenario">
@@ -2783,6 +2839,35 @@
       });
       updateSimulation(true);
       scenarioModal.classList.remove('open');
+    });
+
+    const helpModal = document.getElementById('helpModal');
+    const helpBtn = document.getElementById('helpBtn');
+    const closeHelpModalBtn = document.getElementById('closeHelpModalBtn');
+    helpBtn.addEventListener('click', () => helpModal.classList.add('open'));
+    closeHelpModalBtn.addEventListener('click', () => helpModal.classList.remove('open'));
+    helpModal.addEventListener('click', (e) => {
+      if (e.target === helpModal) helpModal.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === '1' || e.key === 'r' || e.key === 'R') {
+        setCameraPreset('iso');
+      } else if (e.key === '2') {
+        setCameraPreset('y');
+      } else if (e.key === '3') {
+        setCameraPreset('z');
+      } else if (e.key === '4') {
+        setCameraPreset('x');
+      } else if (e.key === 'g' || e.key === 'G') {
+        setGridVisible(!gridVisible);
+        saveStateToStorage();
+        requestRender();
+      } else if (e.key === '?') {
+        helpModal.classList.toggle('open');
+      }
     });
 
     const allInputs = [
