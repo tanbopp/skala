@@ -2039,6 +2039,13 @@
     // RENDER LOOP (ON-DEMAND + DAMPING + ANIMASI FADE WARNA)
     // =========================================================================
     let renderRequested = false;
+    let camAnimActive = false;
+    const camAnimTargetPos = new THREE.Vector3();
+    const camAnimTargetLook = new THREE.Vector3();
+
+    controls.addEventListener('start', () => {
+      camAnimActive = false;
+    });
 
     function requestRender() {
       if (!renderRequested) {
@@ -2049,6 +2056,16 @@
 
     function renderLoop() {
       renderRequested = false;
+
+      if (camAnimActive) {
+        camera.position.lerp(camAnimTargetPos, 0.16);
+        controls.target.lerp(camAnimTargetLook, 0.16);
+        if (camera.position.distanceTo(camAnimTargetPos) < 0.02 && controls.target.distanceTo(camAnimTargetLook) < 0.02) {
+          camera.position.copy(camAnimTargetPos);
+          controls.target.copy(camAnimTargetLook);
+          camAnimActive = false;
+        }
+      }
 
       const dampingChanged = controls.update();
       const colorAnimating = updateColorTransitions();
@@ -2076,7 +2093,7 @@
 
       renderer.render(scene, camera);
 
-      if (dampingChanged || colorAnimating) {
+      if (dampingChanged || colorAnimating || camAnimActive) {
         requestRender();
       }
     }
@@ -2333,17 +2350,17 @@
     function setCameraPreset(mode) {
       const { l, w, h } = currentRoomDims;
       const dist = Math.max(l, w, h) * 1.45;
-      controls.target.set(0, h * 0.35, 0);
+      camAnimTargetLook.set(0, h * 0.35, 0);
       if (mode === 'y') {
-        camera.position.set(0, dist * 1.35, 0.01);
+        camAnimTargetPos.set(0, dist * 1.35, 0.01);
       } else if (mode === 'z') {
-        camera.position.set(0, h * 0.55, dist);
+        camAnimTargetPos.set(0, h * 0.55, dist);
       } else if (mode === 'x') {
-        camera.position.set(dist, h * 0.55, 0);
+        camAnimTargetPos.set(dist, h * 0.55, 0);
       } else {
-        camera.position.set(dist * 0.72, dist * 0.62, dist * 0.85);
+        camAnimTargetPos.set(dist * 0.72, dist * 0.62, dist * 0.85);
       }
-      controls.update();
+      camAnimActive = true;
       requestRender();
     }
 
