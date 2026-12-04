@@ -259,6 +259,14 @@ export default function App() {
           <input type="range" id="roomOpacitySlider" min="0.2" max="1" step="0.05" value="1" style={{ width: "120px", accentColor: "#1a1a1a", cursor: "pointer" }} />
         </div>
         <div className="input-group full-row">
+          <label htmlFor="roomFloorSelect">Warna Lantai</label>
+          <select id="roomFloorSelect">
+            <option value="white">Putih</option>
+            <option value="cream">Krem Kertas</option>
+            <option value="gray">Abu Terang</option>
+          </select>
+        </div>
+        <div className="input-group full-row">
           <label htmlFor="dimLabelsToggle">Label Ukuran Lantai</label>
           <button type="button" id="dimLabelsToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Tampilkan label ukuran lantai">
             <span className="sketch-toggle-knob"></span>

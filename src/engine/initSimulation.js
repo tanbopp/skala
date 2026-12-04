@@ -734,7 +734,9 @@ export function initSimulation() {
       // Lantai putih halus
       const floorGeom = new THREE.PlaneGeometry(roomL, roomW);
       floorGeom.rotateX(-Math.PI / 2);
-      const floorMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const floorColorMap = { white: 0xffffff, cream: 0xfbf7ef, gray: 0xf3f4f6 };
+      const floorColorHex = (typeof roomFloorSelect !== 'undefined' && floorColorMap[roomFloorSelect.value]) || 0xffffff;
+      const floorMat = new THREE.MeshBasicMaterial({ color: floorColorHex });
       const floorMesh = new THREE.Mesh(floorGeom, floorMat);
       floorMesh.position.y = -0.004;
       roomGroup.add(floorMesh);
@@ -1528,6 +1530,12 @@ export function initSimulation() {
       dimLabelsToggle.classList.toggle('active', dimLabelsEnabled);
       dimLabelsToggle.setAttribute('aria-checked', String(dimLabelsEnabled));
       updateRoomDimLabels();
+      requestRender();
+    });
+
+    const roomFloorSelect = document.getElementById('roomFloorSelect');
+    roomFloorSelect.addEventListener('change', () => {
+      buildRoom(currentRoomDims.l, currentRoomDims.w, currentRoomDims.h);
       requestRender();
     });
 
