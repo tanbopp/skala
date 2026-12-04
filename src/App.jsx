@@ -347,6 +347,14 @@ export default function App() {
           <line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
       </button>
+      <button type="button" id="fullscreenBtn" className="action-btn icon-action-btn" title="Layar Penuh" aria-label="Layar Penuh">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="15 3 21 3 21 9"/>
+          <polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/>
+          <line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
+      </button>
       <svg id="axisGizmo" className="axis-gizmo" viewBox="-32 -32 64 64" title="Klik sumbu X/Y/Z atau tengah (Isometrik)">
         <line id="axisLineX" x1="0" y1="0" x2="20" y2="0" stroke="#dc2626" strokeWidth="2.2" strokeLinecap="round"/>
         <line id="axisLineY" x1="0" y1="0" x2="0" y2="-20" stroke="#16a34a" strokeWidth="2.2" strokeLinecap="round"/>
