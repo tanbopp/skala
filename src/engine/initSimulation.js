@@ -42,6 +42,18 @@ export function initSimulation() {
     const boxHeightInput = document.getElementById('boxHeightInput');
     const boxGapInput = document.getElementById('boxGapInput');
     const boxCountInput = document.getElementById('boxCountInput');
+    const refPersonToggle = document.getElementById('refPersonToggle');
+    let refPersonVisible = true;
+    refPersonToggle.addEventListener('click', () => {
+      refPersonVisible = !refPersonVisible;
+      refPersonToggle.classList.toggle('active', refPersonVisible);
+      refPersonToggle.setAttribute('aria-checked', String(refPersonVisible));
+      if (currentMode === 'box') {
+        refPersonMesh.visible = refPersonVisible;
+        requestRender();
+      }
+    });
+
     const boxStackToggle = document.getElementById('boxStackToggle');
     let boxStackEnabled = true;
     boxStackToggle.addEventListener('click', () => {
@@ -971,7 +983,7 @@ export function initSimulation() {
     function distributeBoxes(count, boxL, boxW, boxH, roomL, roomW, roomH, boxGap = 0.08) {
       personPositions.length = 0;
       peopleMesh.visible = false;
-      refPersonMesh.visible = true;
+      refPersonMesh.visible = refPersonVisible;
       boxMesh.visible = true;
       boxEdgesGroup.visible = true;
       spacingRingsLines.visible = false;

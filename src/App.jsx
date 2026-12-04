@@ -213,6 +213,12 @@ export default function App() {
             <span className="sketch-toggle-knob"></span>
           </button>
         </div>
+        <div className="input-group full-row">
+          <label htmlFor="refPersonToggle">Orang Pembanding</label>
+          <button type="button" id="refPersonToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan orang pembanding">
+            <span className="sketch-toggle-knob"></span>
+          </button>
+        </div>
         <div className="input-group full-row" style={{ flexDirection: "column", alignItems: "flex-start", gap: "0.25rem" }}>
           <label>Preset Ukuran Box</label>
           <div className="room-presets">
