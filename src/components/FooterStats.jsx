@@ -8,7 +8,7 @@ export default function FooterStats() {
         <span className="sep">·</span>
         <span>1,00 orang/m²</span>
       </div>
-      <p className="scale-note">Tinggi orang mengacu rata-rata orang Indonesia ±1.580 mm.</p>
+      <p className="scale-note">Acuan tinggi rata-rata ±158 cm.</p>
     </footer>
   );
 }
