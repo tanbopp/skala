@@ -2156,6 +2156,10 @@ export function initSimulation() {
       } else if (e.key === 'h' || e.key === 'H') {
         const zen = document.body.classList.toggle('zen-mode');
         showToast(zen ? 'Mode Presentasi aktif (tekan H untuk kembali)' : 'Tampilan UI aktif');
+      } else if (e.key === 's' || e.key === 'S') {
+        setSpacingRingsEnabled(!spacingRingsEnabled);
+        saveStateToStorage();
+        showToast(spacingRingsEnabled ? 'Lingkar jarak 1 m aktif' : 'Lingkar jarak 1 m mati');
       } else if (e.key === '+' || e.key === '=' || e.key === '-') {
         const factor = e.key === '-' ? 1.15 : 0.85;
         const offset = camera.position.clone().sub(controls.target);
