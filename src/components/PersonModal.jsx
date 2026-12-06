@@ -36,7 +36,7 @@ export default function PersonModal() {
           <div className="input-group full-row">
             <label htmlFor="personRandomSelect">Variasi Tinggi</label>
             <select id="personRandomSelect" defaultValue="no">
-              <option value="no">Seragam (Tidak Acak)</option>
+              <option value="no">Seragam</option>
               <option value="yes">Acak (±12 cm)</option>
             </select>
           </div>
@@ -57,7 +57,7 @@ export default function PersonModal() {
           </div>
           <div className="modal-section-title">Interaksi &amp; Label</div>
           <div className="input-group full-row">
-            <label htmlFor="namingModeToggle">Penamaan Orang (Klik di 3D)</label>
+            <label htmlFor="namingModeToggle">Penamaan 3D</label>
             <button type="button" id="namingModeToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Aktifkan penamaan orang">
               <span className="sketch-toggle-knob"></span>
             </button>
@@ -75,7 +75,7 @@ export default function PersonModal() {
           </div>
           <div className="modal-section-title">Kelompok Warna</div>
           <div className="input-group full-row">
-            <label htmlFor="groupModeToggle">Kelompok Warna (Maks. 6)</label>
+            <label htmlFor="groupModeToggle">Kelompok Warna</label>
             <button type="button" id="groupModeToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Aktifkan kelompok warna">
               <span className="sketch-toggle-knob"></span>
             </button>

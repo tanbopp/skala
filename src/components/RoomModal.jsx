@@ -40,7 +40,7 @@ export default function RoomModal() {
           </div>
           <div className="modal-section-title">Tampilan &amp; Visual</div>
           <div className="input-group full-row">
-            <label htmlFor="gridVisibleToggle">Grid Lantai (1m / 5m)</label>
+            <label htmlFor="gridVisibleToggle">Grid Lantai</label>
             <button type="button" id="gridVisibleToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan grid lantai">
               <span className="sketch-toggle-knob"></span>
             </button>
