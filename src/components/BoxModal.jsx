@@ -62,7 +62,7 @@ export default function BoxModal() {
               <button type="button" className="room-preset-btn box-preset-btn" data-l="100" data-w="100" data-h="100">Kubus 100×100×100</button>
             </div>
           </div>
-          <div id="boxCapacitySummary" className="full-row" style={{ fontSize: "0.78rem", color: "#525252", borderTop: "1px solid #ececec", paddingTop: "0.5rem" }}></div>
+          <div id="boxCapacitySummary" className="full-row" aria-live="polite" style={{ fontSize: "0.78rem", color: "#525252", borderTop: "1px solid #ececec", paddingTop: "0.5rem" }}></div>
         </div>
         <div className="modal-footer">
           <button type="button" id="saveBoxModalBtn" className="action-btn">Selesai</button>
