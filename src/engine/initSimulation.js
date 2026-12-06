@@ -1423,6 +1423,17 @@ export function initSimulation() {
     if (resetCameraBtn) {
       resetCameraBtn.addEventListener('click', () => setCameraPreset('iso'));
     }
+    const toggleFullscreen = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    };
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    if (fullscreenBtn) {
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
+    }
 
     document.getElementById('exportPngBtn').addEventListener('click', () => {
       renderer.render(scene, camera);
@@ -1860,6 +1871,8 @@ export function initSimulation() {
       } else if (e.key === 'm' || e.key === 'M') {
         modeSelect.value = modeSelect.value === 'person' ? 'box' : 'person';
         modeSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
       } else if (e.key === '?') {
         helpModal.classList.toggle('open');
       }

@@ -12,6 +12,14 @@ export default function CanvasWorkspace() {
         <button type="button" id="helpBtn" className="action-btn icon-action-btn" title="Bantuan & Pintasan Keyboard (?)" aria-label="Bantuan">?</button>
       </div>
       <div className="canvas-quick-actions">
+        <button type="button" id="fullscreenBtn" className="action-btn icon-action-btn" title="Layar Penuh (F)" aria-label="Layar Penuh">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="15 3 21 3 21 9"/>
+            <polyline points="9 21 3 21 3 15"/>
+            <line x1="21" y1="3" x2="14" y2="10"/>
+            <line x1="3" y1="21" x2="10" y2="14"/>
+          </svg>
+        </button>
         <button type="button" id="resetCameraBtn" className="action-btn icon-action-btn" title="Reset Kamera (R)" aria-label="Reset Kamera">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="1 4 1 10 7 10"/>
