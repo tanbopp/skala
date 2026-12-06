@@ -2105,15 +2105,18 @@ export function initSimulation() {
     }
 
     document.getElementById('clearNamesBtn').addEventListener('click', () => {
+      let clearedCount = 0;
       personAssignments.forEach((val, key) => {
         if (val && val.name) {
           val.name = '';
+          clearedCount++;
           if (!val.groupId) personAssignments.delete(key);
         }
       });
       renderPersonLabels();
       saveStateToStorage();
       requestRender();
+      showToast(clearedCount > 0 ? 'Semua nama dihapus' : 'Belum ada nama untuk dihapus');
     });
 
     [peopleInput, modalPeopleInput].forEach((inp) => {
