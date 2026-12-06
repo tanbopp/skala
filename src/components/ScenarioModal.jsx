@@ -8,7 +8,7 @@ export default function ScenarioModal() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
           <p style={{ fontSize: "0.82rem", color: "#525252", lineHeight: "1.45" }}>Simpan atau muat ulang seluruh pengaturan ruangan, kelompok warna, dan daftar nama.</p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
+          <div className="scenario-actions">
             <button type="button" id="exportJsonBtn" className="action-btn">Export JSON</button>
             <button type="button" id="importJsonBtn" className="action-btn">Import JSON</button>
             <button type="button" id="shareLinkBtn" className="action-btn">Salin Link</button>

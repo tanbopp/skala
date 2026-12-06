@@ -1750,7 +1750,22 @@ export function initSimulation() {
       importJsonFile.value = '';
     });
 
-    document.getElementById('resetAllBtn').addEventListener('click', () => {
+    const resetAllBtn = document.getElementById('resetAllBtn');
+    let resetConfirmTimer = null;
+    resetAllBtn.addEventListener('click', () => {
+      if (resetAllBtn.dataset.confirm !== '1') {
+        resetAllBtn.dataset.confirm = '1';
+        resetAllBtn.textContent = 'Yakin Reset?';
+        if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          resetAllBtn.dataset.confirm = '0';
+          resetAllBtn.textContent = 'Reset Default';
+        }, 3000);
+        return;
+      }
+      if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+      resetAllBtn.dataset.confirm = '0';
+      resetAllBtn.textContent = 'Reset Default';
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       modeSelect.value = 'person';
       peopleInput.value = '25';
