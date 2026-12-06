@@ -1781,6 +1781,7 @@ export function initSimulation() {
         archVisible,
         roomLineOpacity,
         spacingRingsEnabled,
+        hoverMeasure: hoverMeasureEnabled,
         groupModeEnabled,
         groupCountMode: groupCountModeSelect.value,
         personGroups,
@@ -1843,6 +1844,14 @@ export function initSimulation() {
       if (typeof data.archVisible === 'boolean') setArchVisible(data.archVisible);
       if (typeof data.roomLineOpacity === 'number') setRoomLineOpacity(data.roomLineOpacity);
       if (typeof data.spacingRingsEnabled === 'boolean') setSpacingRingsEnabled(data.spacingRingsEnabled);
+      if (typeof data.hoverMeasure === 'boolean') {
+        hoverMeasureEnabled = data.hoverMeasure;
+        if (hoverMeasureToggle) {
+          hoverMeasureToggle.classList.toggle('active', hoverMeasureEnabled);
+          hoverMeasureToggle.setAttribute('aria-checked', String(hoverMeasureEnabled));
+        }
+        if (!hoverMeasureEnabled) clearMeasurement(true);
+      }
       if (typeof data.groupModeEnabled === 'boolean') {
         groupModeEnabled = data.groupModeEnabled;
         groupModeToggle.classList.toggle('active', groupModeEnabled);
@@ -2021,6 +2030,11 @@ export function initSimulation() {
       setGridVisible(true);
       setArchVisible(true);
       setSpacingRingsEnabled(false);
+      hoverMeasureEnabled = true;
+      if (hoverMeasureToggle) {
+        hoverMeasureToggle.classList.add('active');
+        hoverMeasureToggle.setAttribute('aria-checked', 'true');
+      }
       namingModeEnabled = false;
       namingModeToggle.classList.remove('active');
       namingModeToggle.setAttribute('aria-checked', 'false');
