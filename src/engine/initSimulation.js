@@ -970,7 +970,12 @@ export function initSimulation() {
       const maxFit = perLayer * maxLayers;
       const boxCapEl = document.getElementById('boxCapacitySummary');
       if (boxCapEl) {
-        boxCapEl.textContent = `Kapasitas muat ruangan: ±${maxFit.toLocaleString('id-ID')} box (${maxCols}×${maxRows}×${maxLayers} susun)`;
+        const totalBoxVol = count * boxL * boxW * boxH;
+        const roomVol = Math.max(0.001, roomL * roomW * roomH);
+        const fillPct = Math.min(999, (totalBoxVol / roomVol) * 100);
+        const volStr = totalBoxVol.toLocaleString('id-ID', { maximumFractionDigits: 2 });
+        const pctStr = fillPct.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+        boxCapEl.textContent = `Muat: ±${maxFit.toLocaleString('id-ID')} box (${maxCols}×${maxRows}×${maxLayers}) · Vol: ${volStr} m³ (${pctStr}% ruang)`;
       }
 
       for (let i = 0; i < count; i++) {
