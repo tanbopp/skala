@@ -1070,8 +1070,12 @@
       border-width: 2px 2.4px 2.2px 1.8px;
       border-radius: 22px 18px 24px 16px / 18px 22px 16px 24px;
       cursor: pointer;
-      transition: background-color 0.18s ease;
+      transition: background-color 0.18s ease, transform 0.12s ease;
       flex-shrink: 0;
+    }
+
+    .sketch-toggle:hover {
+      transform: scale(1.03);
     }
 
     .sketch-toggle-knob {
@@ -1082,7 +1086,7 @@
       height: 16px;
       background: #1a1a1a;
       border-radius: 55% 45% 52% 48% / 48% 54% 46% 52%;
-      transition: transform 0.18s ease, background-color 0.18s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1.25, 0.36, 1), background-color 0.18s ease;
     }
 
     .sketch-toggle.active {
