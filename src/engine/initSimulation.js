@@ -1915,6 +1915,8 @@ export function initSimulation() {
       setRoomLineOpacity(1);
       roomFloorSelect.value = 'white';
       useMetersUnit = true;
+      setAutoRotateEnabled(false);
+      layoutSeed = 0;
       floorShadowEnabled = false;
       if (floorShadowToggle) {
         floorShadowToggle.classList.remove('active');
