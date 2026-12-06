@@ -2196,6 +2196,7 @@ export function initSimulation() {
         }
         return;
       }
+      if (e.repeat && e.key !== '+' && e.key !== '=' && e.key !== '-') return;
       if (e.key === '1' || e.key === 'r' || e.key === 'R') {
         setCameraPreset('iso');
       } else if (e.key === '0') {
