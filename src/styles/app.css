@@ -930,6 +930,12 @@
       height: 60px;
       cursor: pointer;
       user-select: none;
+      opacity: 0.78;
+      transition: opacity 0.16s ease;
+    }
+
+    .axis-gizmo:hover {
+      opacity: 1;
     }
 
     .axis-gizmo text {
