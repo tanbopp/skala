@@ -20,14 +20,14 @@ export default function ScenarioModal() {
           </div>
           <div className="slot-section">
             <div className="slot-row">
-              <span>Slot Cepat 1</span>
+              <span>Slot Cepat 1 <span id="slotStatus1" className="slot-badge">Kosong</span></span>
               <div className="slot-btns">
                 <button type="button" className="room-preset-btn slot-save-btn" data-slot="1">Simpan</button>
                 <button type="button" className="room-preset-btn slot-load-btn" data-slot="1">Muat</button>
               </div>
             </div>
             <div className="slot-row">
-              <span>Slot Cepat 2</span>
+              <span>Slot Cepat 2 <span id="slotStatus2" className="slot-badge">Kosong</span></span>
               <div className="slot-btns">
                 <button type="button" className="room-preset-btn slot-save-btn" data-slot="2">Simpan</button>
                 <button type="button" className="room-preset-btn slot-load-btn" data-slot="2">Muat</button>

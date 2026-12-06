@@ -2043,11 +2043,24 @@ export function initSimulation() {
       showToast('Pengaturan direset ke default');
     });
 
+    function refreshSlotStatuses() {
+      ['1', '2'].forEach((slot) => {
+        const badge = document.getElementById(`slotStatus${slot}`);
+        if (!badge) return;
+        let hasData = false;
+        try { hasData = Boolean(localStorage.getItem(`skala_slot_${slot}`)); } catch (_) {}
+        badge.textContent = hasData ? 'Terisi' : 'Kosong';
+        badge.classList.toggle('filled', hasData);
+      });
+    }
+    refreshSlotStatuses();
+
     document.querySelectorAll('.slot-save-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const slot = btn.dataset.slot;
         try {
           localStorage.setItem(`skala_slot_${slot}`, JSON.stringify(buildStatePayload()));
+          refreshSlotStatuses();
           showToast(`Disimpan ke Slot ${slot}`);
         } catch (_) {
           showToast('Gagal menyimpan slot');
