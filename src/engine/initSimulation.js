@@ -1625,6 +1625,22 @@ export function initSimulation() {
       });
     }
 
+    const copyMdBtn = document.getElementById('copyMdBtn');
+    if (copyMdBtn) {
+      copyMdBtn.addEventListener('click', () => {
+        const { l, w, h } = currentRoomDims;
+        const statsText = statsBar.innerText.replace(/\s+/g, ' ').trim();
+        const md = [
+          `### Simulasi Skala (${currentMode === 'person' ? 'Orang' : 'Box'})`,
+          `- **Dimensi Ruangan**: ${l.toFixed(2)} × ${w.toFixed(2)} × ${h.toFixed(2)} m (${(l * w).toFixed(2)} m²)`,
+          `- **Ringkasan**: ${statsText}`
+        ].join('\n');
+        navigator.clipboard?.writeText(md)
+          .then(() => showToast('Ringkasan Markdown disalin!'))
+          .catch(() => showToast('Gagal menyalin Markdown'));
+      });
+    }
+
     const exportCsvBtn = document.getElementById('exportCsvBtn');
     if (exportCsvBtn) {
       exportCsvBtn.addEventListener('click', () => {
