@@ -58,11 +58,11 @@ export default function RoomModal() {
           </div>
           <div className="input-group full-row">
             <label htmlFor="roomOpacitySlider">Opasitas Garis</label>
-            <input type="range" id="roomOpacitySlider" min="0.2" max="1" step="0.05" defaultValue="1" style={{ width: "120px", accentColor: "#1a1a1a", cursor: "pointer" }} />
+            <input type="range" id="roomOpacitySlider" min="0.2" max="1" step="0.05" defaultValue="1" aria-label="Opasitas garis ruangan" style={{ width: "120px", accentColor: "#1a1a1a", cursor: "pointer" }} />
           </div>
           <div className="input-group full-row">
             <label htmlFor="roomFloorSelect">Warna Lantai</label>
-            <select id="roomFloorSelect" defaultValue="white">
+            <select id="roomFloorSelect" defaultValue="white" aria-label="Warna lantai ruangan">
               <option value="white">Putih</option>
               <option value="cream">Krem Kertas</option>
               <option value="gray">Abu Terang</option>
