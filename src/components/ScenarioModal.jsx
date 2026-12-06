@@ -1,7 +1,7 @@
 export default function ScenarioModal() {
   return (
     <div id="scenarioModal" className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scenarioModalTitle">
-      <div className="modal-card">
+      <div className="modal-card modal-card-sm">
         <div className="modal-header">
           <span id="scenarioModalTitle" className="modal-title">Skenario</span>
           <button type="button" id="closeScenarioModalBtn" className="modal-close" aria-label="Tutup">✕</button>

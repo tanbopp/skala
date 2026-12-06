@@ -1,7 +1,7 @@
 export default function HelpModal() {
   return (
     <div id="helpModal" className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
-      <div className="modal-card">
+      <div className="modal-card modal-card-sm">
         <div className="modal-header">
           <span id="helpModalTitle" className="modal-title">Pintasan &amp; Bantuan</span>
           <button type="button" id="closeHelpModalBtn" className="modal-close" aria-label="Tutup">✕</button>
