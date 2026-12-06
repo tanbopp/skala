@@ -113,6 +113,22 @@ export function initSimulation() {
     controls.maxDistance = 220;
     controls.addEventListener('start', () => container.classList.add('is-orbiting'));
     controls.addEventListener('end', () => container.classList.remove('is-orbiting'));
+    controls.autoRotateSpeed = 1.2;
+    const autoRotateToggle = document.getElementById('autoRotateToggle');
+    function setAutoRotateEnabled(val, notify = false) {
+      controls.autoRotate = Boolean(val);
+      if (autoRotateToggle) {
+        autoRotateToggle.classList.toggle('active', controls.autoRotate);
+        autoRotateToggle.setAttribute('aria-checked', String(controls.autoRotate));
+      }
+      if (controls.autoRotate) requestRender();
+      if (notify) showToast(controls.autoRotate ? 'Putar otomatis aktif' : 'Putar otomatis mati');
+    }
+    if (autoRotateToggle) {
+      autoRotateToggle.addEventListener('click', () => {
+        setAutoRotateEnabled(!controls.autoRotate, true);
+      });
+    }
 
     // =========================================================================
     // TEKSTUR SILUET ORANG 2D DARI SVG
@@ -1873,6 +1889,8 @@ export function initSimulation() {
         modeSelect.dispatchEvent(new Event('change', { bubbles: true }));
       } else if (e.key === 'f' || e.key === 'F') {
         toggleFullscreen();
+      } else if (e.key === 't' || e.key === 'T') {
+        setAutoRotateEnabled(!controls.autoRotate, true);
       } else if (e.key === '?') {
         helpModal.classList.toggle('open');
       }
