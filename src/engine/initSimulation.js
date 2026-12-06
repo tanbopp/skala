@@ -1372,6 +1372,17 @@ export function initSimulation() {
       });
     };
 
+    [peopleInput, modalPeopleInput].forEach((el) => {
+      el.addEventListener('input', () => setActivePreset('.people-preset-btn', null));
+    });
+    personHeightInput.addEventListener('input', () => setActivePreset('.height-preset-btn', null));
+    [roomLengthInput, roomWidthInput, roomHeightInput].forEach((el) => {
+      el.addEventListener('input', () => setActivePreset('.room-preset-btn[data-l]', null));
+    });
+    [boxLengthInput, boxWidthInput, boxHeightInput].forEach((el) => {
+      el.addEventListener('input', () => setActivePreset('.box-preset-btn', null));
+    });
+
     document.querySelectorAll('.people-preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (peopleInput.disabled) return;
