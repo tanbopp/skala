@@ -2842,6 +2842,24 @@ export function initSimulation() {
       syncPersonGroupSelect();
     }
 
+    const resetGroupsBtn = document.getElementById('resetGroupsBtn');
+    if (resetGroupsBtn) {
+      resetGroupsBtn.addEventListener('click', () => {
+        personGroups.length = 0;
+        personGroups.push({ id: 1, name: 'Umum', color: '#111111', count: 0 });
+        nextGroupId = 2;
+        personAssignments.forEach((val) => {
+          if (val) val.groupId = 1;
+        });
+        renderGroupList();
+        applyHighlightState(activeMeasuredId, true);
+        renderGroupLegend();
+        saveStateToStorage();
+        requestRender();
+        showToast('Kelompok direset ke default');
+      });
+    }
+
     document.getElementById('shuffleGroupColorsBtn').addEventListener('click', () => {
       const pool = [...PRESET_GROUP_COLORS].sort(() => Math.random() - 0.5);
       personGroups.forEach((g, idx) => {

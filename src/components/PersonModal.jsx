@@ -111,6 +111,7 @@ export default function PersonModal() {
             <div className="group-section-header">
               <label>Daftar Kelompok</label>
               <div style={{ display: "flex", gap: "0.4rem" }}>
+                <button type="button" id="resetGroupsBtn" className="room-preset-btn" title="Kembalikan ke 1 kelompok default">Reset</button>
                 <button type="button" id="shuffleGroupColorsBtn" className="room-preset-btn" title="Acak warna kelompok">Acak Warna</button>
                 <button type="button" id="addGroupBtn" className="action-btn">+ Kelompok</button>
               </div>
