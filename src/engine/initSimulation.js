@@ -1899,6 +1899,19 @@ export function initSimulation() {
       syncBoxCountValue((parseInt(boxQuickCountInput.value, 10) || 1) + 1);
     });
 
+    const clampPeopleOnBlur = (src, dst) => {
+      src.addEventListener('blur', () => {
+        const val = Math.max(1, Math.min(MAKS_ORANG, parseInt(src.value, 10) || 1));
+        src.value = val;
+        dst.value = val;
+        updateSimulation(false);
+      });
+    };
+    clampPeopleOnBlur(peopleInput, modalPeopleInput);
+    clampPeopleOnBlur(modalPeopleInput, peopleInput);
+    boxQuickCountInput.addEventListener('blur', () => syncBoxCountValue(boxQuickCountInput.value));
+    boxCountInput.addEventListener('blur', () => syncBoxCountValue(boxCountInput.value));
+
     const personSearchInput = document.getElementById('personSearchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     if (clearSearchBtn) {
