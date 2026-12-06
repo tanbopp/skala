@@ -2204,6 +2204,23 @@ export function initSimulation() {
       modalPeopleInput.value = peopleInput.value;
     });
 
+    [peopleInput, modalPeopleInput, boxQuickCountInput, boxCountInput].forEach((inp) => {
+      inp.addEventListener('keydown', (e) => {
+        if (!e.shiftKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+        e.preventDefault();
+        const delta = e.key === 'ArrowUp' ? 10 : -10;
+        const next = Math.max(1, Math.min(MAKS_ORANG, (parseInt(inp.value, 10) || 1) + delta));
+        if (inp === peopleInput || inp === modalPeopleInput) {
+          if (peopleInput.disabled) return;
+          peopleInput.value = next;
+          modalPeopleInput.value = next;
+          updateSimulation(false);
+        } else {
+          syncBoxCountValue(next);
+        }
+      });
+    });
+
     const personSearchInput = document.getElementById('personSearchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     if (clearSearchBtn) {
