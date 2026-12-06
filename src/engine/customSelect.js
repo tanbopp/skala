@@ -9,6 +9,7 @@ export function initCustomSelects() {
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'custom-select-trigger';
+    trigger.setAttribute('aria-expanded', 'false');
 
     const labelSpan = document.createElement('span');
     const arrowSpan = document.createElement('span');
@@ -42,6 +43,7 @@ export function initCustomSelects() {
         }
         syncUI();
         wrapper.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
       });
       menu.appendChild(item);
     });
@@ -49,8 +51,14 @@ export function initCustomSelects() {
     trigger.addEventListener('click', (e) => {
       e.stopPropagation();
       const willOpen = !wrapper.classList.contains('open');
-      instances.forEach((inst) => inst.classList.remove('open'));
-      if (willOpen) wrapper.classList.add('open');
+      instances.forEach((inst) => {
+        inst.classList.remove('open');
+        inst.querySelector('.custom-select-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        wrapper.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
     });
 
     select.addEventListener('change', syncUI);
@@ -65,19 +73,20 @@ export function initCustomSelects() {
     instances.push(wrapper);
   });
 
-  document.addEventListener('click', () => {
-    instances.forEach((inst) => inst.classList.remove('open'));
-  });
+  const closeAll = () => {
+    instances.forEach((inst) => {
+      inst.classList.remove('open');
+      inst.querySelector('.custom-select-trigger')?.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  document.addEventListener('click', closeAll);
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      instances.forEach((inst) => inst.classList.remove('open'));
-    }
+    if (e.key === 'Escape') closeAll();
   });
 
   document.querySelectorAll('.modal-card').forEach((card) => {
-    card.addEventListener('scroll', () => {
-      instances.forEach((inst) => inst.classList.remove('open'));
-    }, { passive: true });
+    card.addEventListener('scroll', closeAll, { passive: true });
   });
 }
