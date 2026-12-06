@@ -2475,6 +2475,13 @@ export function initSimulation() {
         personSearchInput.focus();
       });
     }
+    personSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && personSearchInput.value.trim().length > 0) {
+        e.stopPropagation();
+        personSearchInput.value = '';
+        personSearchInput.dispatchEvent(new Event('input'));
+      }
+    });
     personSearchInput.addEventListener('input', () => {
       const q = personSearchInput.value.trim().toLowerCase();
       if (clearSearchBtn) {
