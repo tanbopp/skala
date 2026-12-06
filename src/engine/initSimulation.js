@@ -36,6 +36,7 @@ export function initSimulation() {
     const personRandomSelect = document.getElementById('personRandomSelect');
     const personFormationSelect = document.getElementById('personFormationSelect');
     const personOrientSelect = document.getElementById('personOrientSelect');
+    const densityPresetSelect = document.getElementById('densityPresetSelect');
     const boxControls = document.getElementById('boxControls');
     const openBoxModalBtn = document.getElementById('openBoxModalBtn');
     const boxModal = document.getElementById('boxModal');
@@ -1246,7 +1247,8 @@ export function initSimulation() {
         roomH = parsePositiveFloat(roomHeightInput, 3, 0.5, 50);
       } else {
         if (currentMode === 'person') {
-          const requiredArea = Math.max(SISI_MINIMAL * SISI_MINIMAL, count * LUAS_PER_ORANG);
+          const areaPerPerson = densityPresetSelect ? (parseFloat(densityPresetSelect.value) || LUAS_PER_ORANG) : LUAS_PER_ORANG;
+          const requiredArea = Math.max(SISI_MINIMAL * SISI_MINIMAL, count * areaPerPerson);
           const side = Math.ceil(Math.sqrt(requiredArea));
           roomL = side;
           roomW = side;
@@ -1642,6 +1644,7 @@ export function initSimulation() {
         personRandom: personRandomSelect.value,
         personFormation: personFormationSelect.value,
         personOrient: personOrientSelect.value,
+        densityPreset: densityPresetSelect ? densityPresetSelect.value : '1.0',
         boxL: boxLengthInput.value,
         boxW: boxWidthInput.value,
         boxH: boxHeightInput.value,
@@ -1678,6 +1681,7 @@ export function initSimulation() {
       if (data.personRandom) personRandomSelect.value = data.personRandom;
       if (data.personFormation) personFormationSelect.value = data.personFormation;
       if (data.personOrient) personOrientSelect.value = data.personOrient;
+      if (data.densityPreset && densityPresetSelect) densityPresetSelect.value = data.densityPreset;
       if (data.boxL) boxLengthInput.value = data.boxL;
       if (data.boxW) boxWidthInput.value = data.boxW;
       if (data.boxH) boxHeightInput.value = data.boxH;
@@ -1729,8 +1733,8 @@ export function initSimulation() {
         personAssignments.clear();
         data.assignments.forEach(([k, v]) => personAssignments.set(k, v));
       }
-      [modeSelect, personRandomSelect, personFormationSelect, personOrientSelect, boxColorSelect, roomModeSelect, roomFloorSelect, groupCountModeSelect].forEach((sel) => {
-        sel.dispatchEvent(new Event('change'));
+      [modeSelect, personRandomSelect, personFormationSelect, personOrientSelect, densityPresetSelect, boxColorSelect, roomModeSelect, roomFloorSelect, groupCountModeSelect].forEach((sel) => {
+        if (sel) sel.dispatchEvent(new Event('change'));
       });
     }
 
@@ -1851,6 +1855,7 @@ export function initSimulation() {
       personRandomSelect.value = 'no';
       personFormationSelect.value = 'natural';
       personOrientSelect.value = 'front';
+      if (densityPresetSelect) densityPresetSelect.value = '1.0';
       roomModeSelect.value = 'auto';
       roomLengthInput.value = '6';
       roomWidthInput.value = '6';
@@ -1894,8 +1899,8 @@ export function initSimulation() {
       nextGroupId = 2;
       personAssignments.clear();
       renderGroupList();
-      [modeSelect, personRandomSelect, personFormationSelect, personOrientSelect, boxColorSelect, roomModeSelect, roomFloorSelect, groupCountModeSelect].forEach((sel) => {
-        sel.dispatchEvent(new Event('change'));
+      [modeSelect, personRandomSelect, personFormationSelect, personOrientSelect, densityPresetSelect, boxColorSelect, roomModeSelect, roomFloorSelect, groupCountModeSelect].forEach((sel) => {
+        if (sel) sel.dispatchEvent(new Event('change'));
       });
       updateSimulation(true);
       scenarioModal.classList.remove('open');
@@ -1963,6 +1968,7 @@ export function initSimulation() {
       personRandomSelect,
       personFormationSelect,
       personOrientSelect,
+      densityPresetSelect,
       boxLengthInput,
       boxWidthInput,
       boxHeightInput,

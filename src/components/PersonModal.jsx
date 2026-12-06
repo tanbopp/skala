@@ -55,6 +55,14 @@ export default function PersonModal() {
               <option value="random">Bervariasi</option>
             </select>
           </div>
+          <div className="input-group full-row">
+            <label htmlFor="densityPresetSelect">Kepadatan Ruangan</label>
+            <select id="densityPresetSelect" defaultValue="1.0">
+              <option value="2.0">Longgar (2 m²/org)</option>
+              <option value="1.0">Normal (1 m²/org)</option>
+              <option value="0.5">Padat (0,5 m²/org)</option>
+            </select>
+          </div>
           <div className="modal-section-title">Interaksi &amp; Label</div>
           <div className="input-group full-row">
             <label htmlFor="namingModeToggle">Penamaan 3D</label>
