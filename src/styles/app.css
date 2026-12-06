@@ -894,6 +894,7 @@
       border: 1.5px solid #1a1a1a;
       border-radius: 8px 6px 9px 7px;
       background: #fafafa;
+      box-shadow: 0 1.5px 0 #1a1a1a;
     }
 
     .canvas-quick-actions {
