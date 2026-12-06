@@ -1685,6 +1685,7 @@ export function initSimulation() {
         roomW: roomWidthInput.value,
         roomH: roomHeightInput.value,
         roomFloor: roomFloorSelect.value,
+        floorShadow: floorShadowEnabled,
         dimLabels: dimLabelsEnabled,
         gridVisible,
         archVisible,
@@ -1733,6 +1734,14 @@ export function initSimulation() {
       if (data.roomW) roomWidthInput.value = data.roomW;
       if (data.roomH) roomHeightInput.value = data.roomH;
       if (data.roomFloor) roomFloorSelect.value = data.roomFloor;
+      if (typeof data.floorShadow === 'boolean') {
+        floorShadowEnabled = data.floorShadow;
+        if (floorShadowToggle) {
+          floorShadowToggle.classList.toggle('active', floorShadowEnabled);
+          floorShadowToggle.setAttribute('aria-checked', String(floorShadowEnabled));
+        }
+        if (floorShadowMesh) floorShadowMesh.visible = floorShadowEnabled;
+      }
       if (typeof data.dimLabels === 'boolean') {
         dimLabelsEnabled = data.dimLabels;
         dimLabelsToggle.classList.toggle('active', dimLabelsEnabled);
@@ -1903,6 +1912,12 @@ export function initSimulation() {
       roomOpacitySlider.value = '1';
       setRoomLineOpacity(1);
       roomFloorSelect.value = 'white';
+      floorShadowEnabled = false;
+      if (floorShadowToggle) {
+        floorShadowToggle.classList.remove('active');
+        floorShadowToggle.setAttribute('aria-checked', 'false');
+      }
+      if (floorShadowMesh) floorShadowMesh.visible = false;
       dimLabelsEnabled = false;
       dimLabelsToggle.classList.remove('active');
       dimLabelsToggle.setAttribute('aria-checked', 'false');
