@@ -1,16 +1,25 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import {
+  LUAS_PER_ORANG,
+  SISI_MINIMAL,
+  TINGGI_DINDING,
+  TINGGI_ORANG,
+  RASIO_LEBAR_ORANG,
+  MAKS_ORANG,
+  STORAGE_KEY,
+  PRESET_GROUP_COLORS
+} from './constants.js';
+import {
+  escapeHtml,
+  parsePositiveFloat,
+  parseMmToMeters,
+  parseCmToMeters
+} from './utils.js';
+import { createPersonTexture } from './textures.js';
+import { initCustomSelects } from './customSelect.js';
 
 export function initSimulation() {
-    // =========================================================================
-    // KONSTANTA SKALA & KEPADATAN (Mudah disesuaikan)
-    // =========================================================================
-    const LUAS_PER_ORANG = 1.0;     // Acuan luas lantai per orang (1 m²/orang)
-    const SISI_MINIMAL = 5;         // Ukuran sisi ruangan minimal (5 meter)
-    const TINGGI_DINDING = 3.0;     // Tinggi langit-langit ruangan (3 meter)
-    const TINGGI_ORANG = 1.58;      // Tinggi rata-rata orang Indonesia dewasa (1,58 m)
-    const RASIO_LEBAR_ORANG = 0.34; // Proporsi lebar total siluet (bahu + lengan) terhadap tinggi
-    const MAKS_ORANG = 2000;        // Batas atas jumlah orang agar ringan di semua perangkat
 
     // =========================================================================
     // REFERENSI ELEMEN DOM
@@ -104,62 +113,11 @@ export function initSimulation() {
     controls.maxDistance = 220;
 
     // =========================================================================
-    // PEMBUATAN TEKSTUR SILUET ORANG 2D DARI SVG (IKON TOILET PRIA FLAT)
+    // TEKSTUR SILUET ORANG 2D DARI SVG
     // =========================================================================
-    function createPersonTexture() {
-      // Gunakan kanvas resolusi tinggi (288x808) agar tepi stroke 1.5px terlihat tajam & rapi.
-      // Di SVG: isi berwarna putih (#ffffff) dan garis tepi berwarna hitam (#000000) sementara
-      // agar shader dapat mendeteksi zona stroke (teksel gelap namun alpha tinggi) dan menggantinya
-      // menjadi stroke putih murni di atas warna instanceColor.
-      const svgString = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 62 166" width="288" height="808">
-          <g fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
-            <!-- Kepala bulat terpisah di atas -->
-            <circle cx="27" cy="14" r="12.5" />
-            <!-- Badan, bahu membulat, dua lengan lurus di samping, dan dua kaki lurus dengan celah tengah -->
-            <path d="
-              M 14 32
-              C 7 32, 4 36, 4 43
-              L 4 86
-              A 4.2 4.2 0 0 0 12.4 86
-              L 12.4 51
-              L 15.2 51
-              L 15.2 152
-              A 5.2 5.2 0 0 0 25.6 152
-              L 25.6 96
-              L 28.4 96
-              L 28.4 152
-              A 5.2 5.2 0 0 0 38.8 152
-              L 38.8 51
-              L 41.6 51
-              L 41.6 86
-              A 4.2 4.2 0 0 0 50 86
-              L 50 43
-              C 50 36, 47 32, 40 32
-              Z
-            " />
-          </g>
-        </svg>
-      `;
-
-      const canvas = document.createElement('canvas');
-      canvas.width = 288;
-      canvas.height = 808;
-      const ctx = canvas.getContext('2d');
-
-      const img = new Image();
-      const texture = new THREE.CanvasTexture(canvas);
-      img.onload = () => {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        texture.needsUpdate = true;
-        if (typeof requestRender === 'function') requestRender();
-      };
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
-      return texture;
-    }
-
-    const personTexture = createPersonTexture();
+    const personTexture = createPersonTexture(() => {
+      if (typeof requestRender === 'function') requestRender();
+    });
 
     // =========================================================================
     // GRUP OBJEK RUANGAN & INSTANCED MESH ORANG (BILLBOARD 2D)
@@ -416,14 +374,6 @@ export function initSimulation() {
     let targetMeasureOpacity = 0;
     let colorTransitionActive = false;
 
-    const PRESET_GROUP_COLORS = [
-      '#111111',
-      '#2563eb',
-      '#dc2626',
-      '#16a34a',
-      '#ea580c',
-      '#9333ea'
-    ];
     let nextGroupId = 2;
     const personGroups = [
       { id: 1, name: 'Umum', color: '#111111', count: 0 }
@@ -451,14 +401,6 @@ export function initSimulation() {
       if (!groupModeEnabled) return defaultPersonColor;
       const grp = getPersonGroup(index);
       return grp ? new THREE.Color(grp.color) : defaultPersonColor;
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
     }
 
     function applyHighlightState(selectedId, immediate = false) {
@@ -1231,22 +1173,6 @@ export function initSimulation() {
       }
     });
 
-    function parsePositiveFloat(el, fallback, minVal, maxVal) {
-      let val = parseFloat(el.value);
-      if (isNaN(val)) val = fallback;
-      if (val < minVal) val = minVal;
-      if (val > maxVal) val = maxVal;
-      return val;
-    }
-
-    function parseMmToMeters(el, fallbackMm, minMm, maxMm) {
-      return parsePositiveFloat(el, fallbackMm, minMm, maxMm) / 1000;
-    }
-
-    function parseCmToMeters(el, fallbackCm, minCm, maxCm) {
-      return parsePositiveFloat(el, fallbackCm, minCm, maxCm) / 100;
-    }
-
     function updateSimulation(immediateCamera = false) {
       syncControlVisibility();
       if (typeof syncGroupAndPeopleCounts === 'function') {
@@ -1694,7 +1620,7 @@ export function initSimulation() {
       if (saveStorageTimer) clearTimeout(saveStorageTimer);
       saveStorageTimer = setTimeout(() => {
         try {
-          localStorage.setItem('gyouya_sim_state_v1', JSON.stringify(buildStatePayload()));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStatePayload()));
         } catch (_) {}
       }, 250);
     }
@@ -1707,7 +1633,7 @@ export function initSimulation() {
           applyStatePayload(JSON.parse(jsonStr));
           return;
         }
-        const raw = localStorage.getItem('gyouya_sim_state_v1');
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         applyStatePayload(JSON.parse(raw));
       } catch (_) {}
@@ -1783,7 +1709,7 @@ export function initSimulation() {
     });
 
     document.getElementById('resetAllBtn').addEventListener('click', () => {
-      try { localStorage.removeItem('gyouya_sim_state_v1'); } catch (_) {}
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       modeSelect.value = 'person';
       peopleInput.value = '25';
       modalPeopleInput.value = '25';
@@ -1901,84 +1827,6 @@ export function initSimulation() {
       roomWidthInput,
       roomHeightInput
     ];
-
-    function initCustomSelects() {
-      const selects = document.querySelectorAll('select');
-      const instances = [];
-
-      selects.forEach((select) => {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'custom-select';
-
-        const trigger = document.createElement('button');
-        trigger.type = 'button';
-        trigger.className = 'custom-select-trigger';
-
-        const labelSpan = document.createElement('span');
-        const arrowSpan = document.createElement('span');
-        arrowSpan.className = 'custom-select-arrow';
-        arrowSpan.textContent = '▼';
-        trigger.appendChild(labelSpan);
-        trigger.appendChild(arrowSpan);
-
-        const menu = document.createElement('div');
-        menu.className = 'custom-select-menu';
-
-        const syncUI = () => {
-          const selectedOpt = select.options[select.selectedIndex];
-          labelSpan.textContent = selectedOpt ? selectedOpt.textContent : '';
-          menu.querySelectorAll('.custom-select-option').forEach((btn) => {
-            btn.classList.toggle('selected', btn.dataset.value === select.value);
-          });
-        };
-
-        Array.from(select.options).forEach((opt) => {
-          const item = document.createElement('button');
-          item.type = 'button';
-          item.className = 'custom-select-option';
-          item.dataset.value = opt.value;
-          item.textContent = opt.textContent;
-          item.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (select.value !== opt.value) {
-              select.value = opt.value;
-              select.dispatchEvent(new Event('change', { bubbles: true }));
-            }
-            syncUI();
-            wrapper.classList.remove('open');
-          });
-          menu.appendChild(item);
-        });
-
-        trigger.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const willOpen = !wrapper.classList.contains('open');
-          instances.forEach((inst) => inst.classList.remove('open'));
-          if (willOpen) wrapper.classList.add('open');
-        });
-
-        select.addEventListener('change', syncUI);
-
-        select.parentNode.insertBefore(wrapper, select);
-        wrapper.appendChild(select);
-        wrapper.appendChild(trigger);
-        wrapper.appendChild(menu);
-        select.classList.add('custom-select-native');
-
-        syncUI();
-        instances.push(wrapper);
-      });
-
-      document.addEventListener('click', () => {
-        instances.forEach((inst) => inst.classList.remove('open'));
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          instances.forEach((inst) => inst.classList.remove('open'));
-        }
-      });
-    }
 
     initCustomSelects();
 
