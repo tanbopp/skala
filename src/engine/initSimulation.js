@@ -2340,6 +2340,11 @@ export function initSimulation() {
           floorShadowToggle.click();
           showToast(floorShadowEnabled ? 'Bayangan lantai aktif' : 'Bayangan lantai mati');
         }
+      } else if (e.key === 'i' || e.key === 'I') {
+        if (hoverMeasureToggle) {
+          hoverMeasureToggle.click();
+          showToast(hoverMeasureEnabled ? 'Tooltip tinggi 3D aktif' : 'Tooltip tinggi 3D mati');
+        }
       } else if (e.key === 'c' || e.key === 'C') {
         if (currentMode === 'person' && groupModeToggle) {
           groupModeToggle.click();
