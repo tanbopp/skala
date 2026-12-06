@@ -537,6 +537,23 @@
       color: #166534;
     }
 
+    .last-saved-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      color: #737373;
+    }
+
+    .autosave-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #16a34a;
+      display: inline-block;
+    }
+
     /* Pesan Peringatan Lembut */
     .notice-banner {
       font-size: 0.75rem;
