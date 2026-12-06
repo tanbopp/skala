@@ -2330,6 +2330,11 @@ export function initSimulation() {
           boxStackToggle.click();
           showToast(boxStackEnabled ? 'Tumpuk box aktif' : 'Tumpuk box mati');
         }
+      } else if (e.key === 'v' || e.key === 'V') {
+        if (currentMode === 'box' && refPersonToggle) {
+          refPersonToggle.click();
+          showToast(refPersonVisible ? 'Orang pembanding tampil' : 'Orang pembanding disembunyikan');
+        }
       } else if (e.key === 'c' || e.key === 'C') {
         if (currentMode === 'person' && groupModeToggle) {
           groupModeToggle.click();
