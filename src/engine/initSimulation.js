@@ -2165,6 +2165,14 @@ export function initSimulation() {
         saveStateToStorage();
         requestRender();
         showToast(archVisible ? 'Pintu & jendela tampil' : 'Pintu & jendela disembunyikan');
+      } else if (e.key === 'l' || e.key === 'L') {
+        dimLabelsEnabled = !dimLabelsEnabled;
+        dimLabelsToggle.classList.toggle('active', dimLabelsEnabled);
+        dimLabelsToggle.setAttribute('aria-checked', String(dimLabelsEnabled));
+        updateRoomDimLabels();
+        saveStateToStorage();
+        requestRender();
+        showToast(dimLabelsEnabled ? 'Label ukuran lantai tampil' : 'Label ukuran lantai mati');
       } else if (e.key === '+' || e.key === '=' || e.key === '-') {
         const factor = e.key === '-' ? 1.15 : 0.85;
         const offset = camera.position.clone().sub(controls.target);

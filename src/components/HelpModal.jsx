@@ -23,6 +23,7 @@ export default function HelpModal() {
           <div className="shortcut-row"><span>Mode Presentasi (Sembunyikan UI)</span><span className="kbd-key">H</span></div>
           <div className="shortcut-row"><span>Lingkar Jarak 1 m</span><span className="kbd-key">S</span></div>
           <div className="shortcut-row"><span>Pintu &amp; Jendela</span><span className="kbd-key">D</span></div>
+          <div className="shortcut-row"><span>Label Ukuran Lantai</span><span className="kbd-key">L</span></div>
           <div className="shortcut-row"><span>Tutup Modal</span><span className="kbd-key">Esc</span></div>
         </div>
         <div style={{ borderTop: "1.5px dashed #d4d4d4", paddingTop: "0.8rem", marginTop: "0.2rem", fontSize: "0.78rem", color: "#525252", textAlign: "center" }}>
