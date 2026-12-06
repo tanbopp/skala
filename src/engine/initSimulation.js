@@ -2335,6 +2335,11 @@ export function initSimulation() {
           refPersonToggle.click();
           showToast(refPersonVisible ? 'Orang pembanding tampil' : 'Orang pembanding disembunyikan');
         }
+      } else if (e.key === 'w' || e.key === 'W') {
+        if (floorShadowToggle) {
+          floorShadowToggle.click();
+          showToast(floorShadowEnabled ? 'Bayangan lantai aktif' : 'Bayangan lantai mati');
+        }
       } else if (e.key === 'c' || e.key === 'C') {
         if (currentMode === 'person' && groupModeToggle) {
           groupModeToggle.click();
