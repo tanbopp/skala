@@ -77,6 +77,12 @@ export default function PersonModal() {
             </button>
           </div>
           <div className="input-group full-row">
+            <label htmlFor="hoverMeasureToggle">Tooltip Tinggi 3D</label>
+            <button type="button" id="hoverMeasureToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan tooltip tinggi saat hover">
+              <span className="sketch-toggle-knob"></span>
+            </button>
+          </div>
+          <div className="input-group full-row">
             <label htmlFor="personSearchInput">Cari Nama</label>
             <input type="text" id="personSearchInput" className="group-name-input" placeholder="Ketik untuk sorot..." />
             <button type="button" id="clearSearchBtn" className="search-clear-btn hidden-group" aria-label="Hapus pencarian" title="Hapus pencarian">✕</button>

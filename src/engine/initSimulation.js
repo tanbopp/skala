@@ -607,7 +607,22 @@ export function initSimulation() {
       heightTooltip.style.top = `${screenY}px`;
     }
 
+    const hoverMeasureToggle = document.getElementById('hoverMeasureToggle');
+    let hoverMeasureEnabled = true;
+    if (hoverMeasureToggle) {
+      hoverMeasureToggle.addEventListener('click', () => {
+        hoverMeasureEnabled = !hoverMeasureEnabled;
+        hoverMeasureToggle.classList.toggle('active', hoverMeasureEnabled);
+        hoverMeasureToggle.setAttribute('aria-checked', String(hoverMeasureEnabled));
+        if (!hoverMeasureEnabled) clearMeasurement(true);
+      });
+    }
+
     function checkHoverPerson(clientX, clientY) {
+      if (!hoverMeasureEnabled) {
+        clearMeasurement();
+        return;
+      }
       const rect = container.getBoundingClientRect();
       pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
       pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
