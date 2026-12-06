@@ -14,6 +14,7 @@ export default function ScenarioModal() {
             <button type="button" id="shareLinkBtn" className="action-btn">Salin Link</button>
             <button type="button" id="copyPngBtn" className="action-btn">Salin Gambar</button>
             <button type="button" id="exportTxtBtn" className="action-btn">Unduh Ringkasan</button>
+            <button type="button" id="exportCsvBtn" className="action-btn">Export CSV</button>
             <button type="button" id="resetAllBtn" className="room-preset-btn" style={{ color: "#b91c1c", borderColor: "#dc2626", gridColumn: "1 / -1" }}>Reset Default</button>
             <input type="file" id="importJsonFile" accept=".json,application/json" style={{ display: "none" }} />
           </div>

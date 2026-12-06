@@ -1603,6 +1603,35 @@ export function initSimulation() {
       });
     }
 
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+    if (exportCsvBtn) {
+      exportCsvBtn.addEventListener('click', () => {
+        const rows = ['Nomor,Nama,Kelompok,Tinggi_cm'];
+        const total = peopleMesh.count;
+        for (let i = 0; i < total; i++) {
+          const assign = personAssignments.get(i);
+          const name = assign && assign.name ? assign.name.trim() : '';
+          const grp = getPersonGroup(i);
+          const grpName = grp ? grp.name : 'Umum';
+          const hCm = Math.round((personHeights[i] || currentPersonBaseHeight) * 100);
+          if (name || groupModeEnabled) {
+            rows.push(`${i + 1},"${name.replace(/"/g, '""')}","${grpName.replace(/"/g, '""')}",${hCm}`);
+          }
+        }
+        if (rows.length === 1) {
+          showToast('Belum ada nama atau kelompok untuk diekspor');
+          return;
+        }
+        const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `skala-daftar-orang-${new Date().toISOString().slice(0, 10)}.csv`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+        showToast('Daftar orang CSV berhasil diekspor!');
+      });
+    }
+
     const copyPngBtn = document.getElementById('copyPngBtn');
     if (copyPngBtn) {
       copyPngBtn.addEventListener('click', () => {
