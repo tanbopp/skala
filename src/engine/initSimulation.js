@@ -1108,6 +1108,7 @@ export function initSimulation() {
     // KONTROL KAMERA, RESIZE & EVENT LISTENER
     // =========================================================================
     let lastRoomSignature = '';
+    let useMetersUnit = true;
 
     function fitCameraToRoom(roomL, roomW, roomH, immediate = false) {
       const maxSpan = Math.max(roomL, roomW, roomH);
@@ -1317,6 +1318,10 @@ export function initSimulation() {
         fitCameraToRoom(roomL, roomW, roomH, immediateCamera);
       }
 
+      const roomDimsText = useMetersUnit
+        ? `${roomLText} × ${roomWText} × ${roomHText} m`
+        : `${Math.round(roomL * 1000).toLocaleString('id-ID')} × ${Math.round(roomW * 1000).toLocaleString('id-ID')} × ${Math.round(roomH * 1000).toLocaleString('id-ID')} mm`;
+
       if (currentMode === 'person') {
         distributePeople(count, roomL, roomW);
         const density = count / floorArea;
@@ -1325,7 +1330,7 @@ export function initSimulation() {
         statsBar.innerHTML = `
           <span>${count.toLocaleString('id-ID')} orang</span>
           <span class="sep">·</span>
-          <span>${roomLText} × ${roomWText} × ${roomHText} m (${floorArea.toLocaleString('id-ID', { maximumFractionDigits: 2 })} m²)</span>
+          <span>${roomDimsText} (${floorArea.toLocaleString('id-ID', { maximumFractionDigits: 2 })} m²)</span>
           <span class="sep">·</span>
           <span>${density.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} orang/m²</span>
           ${isOverload ? '<span class="overload-badge">Overload</span>' : ''}
@@ -1968,6 +1973,10 @@ export function initSimulation() {
         toggleFullscreen();
       } else if (e.key === 't' || e.key === 'T') {
         setAutoRotateEnabled(!controls.autoRotate, true);
+      } else if (e.key === 'u' || e.key === 'U') {
+        useMetersUnit = !useMetersUnit;
+        updateSimulation(false);
+        showToast(useMetersUnit ? 'Satuan statistik: Meter (m)' : 'Satuan statistik: Milimeter (mm)');
       } else if (e.key === '+' || e.key === '=' || e.key === '-') {
         const factor = e.key === '-' ? 1.15 : 0.85;
         const offset = camera.position.clone().sub(controls.target);
