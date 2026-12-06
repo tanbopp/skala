@@ -2222,6 +2222,9 @@ export function initSimulation() {
         showToast(modeSelect.value === 'person' ? 'Mode: Orang' : 'Mode: Box');
       } else if (e.key === 'f' || e.key === 'F') {
         toggleFullscreen();
+      } else if (e.key === 'k' || e.key === 'K') {
+        closeAllModals();
+        scenarioModal.classList.add('open');
       } else if (e.key === 't' || e.key === 'T') {
         if (e.shiftKey) {
           const speeds = [0.6, 1.2, 2.4];
