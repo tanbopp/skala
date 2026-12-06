@@ -2263,6 +2263,13 @@ export function initSimulation() {
           groupModeToggle.click();
           showToast(groupModeEnabled ? 'Kelompok warna aktif' : 'Kelompok warna mati');
         }
+      } else if (e.code === 'Space' && tag !== 'BUTTON' && tag !== 'A') {
+        if (currentMode === 'person') {
+          e.preventDefault();
+          layoutSeed += 1;
+          updateSimulation(false);
+          showToast('Posisi diacak ulang');
+        }
       } else if (e.key === '+' || e.key === '=' || e.key === '-') {
         const factor = e.key === '-' ? 1.15 : 0.85;
         const offset = camera.position.clone().sub(controls.target);
