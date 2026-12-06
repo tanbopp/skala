@@ -1452,7 +1452,7 @@ export function initSimulation() {
       fullscreenBtn.addEventListener('click', toggleFullscreen);
     }
 
-    document.getElementById('exportPngBtn').addEventListener('click', () => {
+    function renderExportCanvas() {
       renderer.render(scene, camera);
       const srcCanvas = renderer.domElement;
       const out = document.createElement('canvas');
@@ -1488,13 +1488,33 @@ export function initSimulation() {
           ctx.fillText(name, sx, sy - 2 * dpr);
         });
       }
+      return out;
+    }
 
+    document.getElementById('exportPngBtn').addEventListener('click', () => {
+      const out = renderExportCanvas();
       const link = document.createElement('a');
       link.download = `skala-${currentMode}-${new Date().toISOString().slice(0, 10)}.png`;
       link.href = out.toDataURL('image/png');
       link.click();
       showToast('Gambar PNG berhasil diunduh!');
     });
+
+    const copyPngBtn = document.getElementById('copyPngBtn');
+    if (copyPngBtn) {
+      copyPngBtn.addEventListener('click', () => {
+        const out = renderExportCanvas();
+        out.toBlob((blob) => {
+          if (!blob || !navigator.clipboard || typeof ClipboardItem === 'undefined') {
+            showToast('Browser tidak mendukung salin gambar');
+            return;
+          }
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+            .then(() => showToast('Gambar 3D disalin ke clipboard!'))
+            .catch(() => showToast('Gagal menyalin gambar'));
+        }, 'image/png');
+      });
+    }
 
     const gridVisibleToggle = document.getElementById('gridVisibleToggle');
     function setGridVisible(val) {
