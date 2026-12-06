@@ -1201,10 +1201,14 @@ export function initSimulation() {
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const hadOpenModal = document.querySelectorAll('.modal-backdrop.open').length > 0;
         document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
         if (typeof inlineNameBox !== 'undefined' && inlineNameBox.classList.contains('visible')) {
           editingPersonIndex = -1;
           inlineNameBox.classList.remove('visible');
+        } else if (!hadOpenModal && document.body.classList.contains('zen-mode')) {
+          document.body.classList.remove('zen-mode');
+          showToast('Tampilan UI aktif');
         }
       } else if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') {
         const openModal = e.target.closest('.modal-backdrop.open');
