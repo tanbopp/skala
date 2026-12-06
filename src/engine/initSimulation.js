@@ -2142,9 +2142,11 @@ export function initSimulation() {
         setGridVisible(!gridVisible);
         saveStateToStorage();
         requestRender();
+        showToast(gridVisible ? 'Grid lantai tampil' : 'Grid lantai disembunyikan');
       } else if (e.key === 'm' || e.key === 'M') {
         modeSelect.value = modeSelect.value === 'person' ? 'box' : 'person';
         modeSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        showToast(modeSelect.value === 'person' ? 'Mode: Orang' : 'Mode: Box');
       } else if (e.key === 'f' || e.key === 'F') {
         toggleFullscreen();
       } else if (e.key === 't' || e.key === 'T') {
