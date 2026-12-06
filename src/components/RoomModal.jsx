@@ -78,6 +78,12 @@ export default function RoomModal() {
               <span className="sketch-toggle-knob"></span>
             </button>
           </div>
+          <div className="input-group full-row">
+            <label htmlFor="floorShadowToggle">Bayangan Lantai</label>
+            <button type="button" id="floorShadowToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Tampilkan bayangan lembut di bawah lantai">
+              <span className="sketch-toggle-knob"></span>
+            </button>
+          </div>
           <div id="roomCapacitySummary" className="full-row" style={{ fontSize: "0.78rem", color: "#525252", borderTop: "1px solid #ececec", paddingTop: "0.5rem" }}></div>
         </div>
         <div className="modal-footer">

@@ -702,6 +702,20 @@ export function initSimulation() {
     // =========================================================================
     // MENGGAMBAR WIREFRAME RUANGAN & GRID LANTAI (1M & 5M)
     // =========================================================================
+    const floorShadowToggle = document.getElementById('floorShadowToggle');
+    let floorShadowEnabled = false;
+    let floorShadowMesh = null;
+    if (floorShadowToggle) {
+      floorShadowToggle.addEventListener('click', () => {
+        floorShadowEnabled = !floorShadowEnabled;
+        floorShadowToggle.classList.toggle('active', floorShadowEnabled);
+        floorShadowToggle.setAttribute('aria-checked', String(floorShadowEnabled));
+        if (floorShadowMesh) floorShadowMesh.visible = floorShadowEnabled;
+        saveStateToStorage();
+        requestRender();
+      });
+    }
+
     function buildRoom(roomL, roomW, roomH) {
       while (roomGroup.children.length > 0) {
         const child = roomGroup.children[0];
@@ -722,6 +736,14 @@ export function initSimulation() {
       const floorMesh = new THREE.Mesh(floorGeom, floorMat);
       floorMesh.position.y = -0.004;
       roomGroup.add(floorMesh);
+
+      const shadowGeom = new THREE.PlaneGeometry(roomL + 0.45, roomW + 0.45);
+      shadowGeom.rotateX(-Math.PI / 2);
+      const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.06, depthWrite: false });
+      floorShadowMesh = new THREE.Mesh(shadowGeom, shadowMat);
+      floorShadowMesh.position.y = -0.012;
+      floorShadowMesh.visible = floorShadowEnabled;
+      roomGroup.add(floorShadowMesh);
 
       // Grid lantai bagian dalam (lewati batas tepi agar tidak berhimpitan dengan garis kerangka ruangan)
       const gridPoints1m = [];
