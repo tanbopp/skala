@@ -1254,6 +1254,7 @@ export function initSimulation() {
         if (count > MAKS_ORANG) {
           count = MAKS_ORANG;
           boxCountInput.value = MAKS_ORANG;
+          boxQuickCountInput.value = MAKS_ORANG;
           noticeBanner.classList.add('visible');
         } else {
           noticeBanner.classList.remove('visible');
