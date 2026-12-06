@@ -6,6 +6,9 @@ export default function HelpModal() {
           <span id="helpModalTitle" className="modal-title">Pintasan &amp; Bantuan</span>
           <button type="button" id="closeHelpModalBtn" className="modal-close" aria-label="Tutup">✕</button>
         </div>
+        <div style={{ fontSize: "0.78rem", color: "#525252", textAlign: "center", paddingBottom: "0.25rem" }}>
+          Seret: Putar · Scroll: Zoom · Klik kanan: Geser
+        </div>
         <div className="shortcut-list" style={{ gap: "0.6rem" }}>
           <div className="shortcut-row"><span>Sudut Isometrik / Reset Kamera</span><span><span className="kbd-key">1</span> / <span className="kbd-key">R</span></span></div>
           <div className="shortcut-row"><span>Tampak Atas (Denah)</span><span className="kbd-key">2</span></div>
