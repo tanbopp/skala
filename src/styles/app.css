@@ -276,6 +276,10 @@
       transition: transform 0.22s cubic-bezier(0.22, 1.25, 0.36, 1);
     }
 
+    .modal-card-sm {
+      max-width: 390px;
+    }
+
     .modal-backdrop.open .modal-card {
       transform: scale(1) rotate(0deg);
     }

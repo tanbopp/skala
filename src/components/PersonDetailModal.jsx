@@ -1,7 +1,7 @@
 export default function PersonDetailModal() {
   return (
     <div id="personDetailModal" className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="personDetailTitle">
-      <div className="modal-card">
+      <div className="modal-card modal-card-sm">
         <div className="modal-header">
           <span id="personDetailTitle" className="modal-title">Orang #1</span>
           <button type="button" id="closePersonDetailBtn" className="modal-close" aria-label="Tutup">✕</button>
