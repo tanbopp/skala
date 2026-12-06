@@ -2196,7 +2196,7 @@ export function initSimulation() {
         }
         return;
       }
-      if (e.repeat && e.key !== '+' && e.key !== '=' && e.key !== '-') return;
+      if (e.repeat && e.key !== '+' && e.key !== '=' && e.key !== '-' && !e.key.startsWith('Arrow')) return;
       if (e.key === '1' || e.key === 'r' || e.key === 'R') {
         setCameraPreset('iso');
       } else if (e.key === '0') {
@@ -2292,6 +2292,18 @@ export function initSimulation() {
         camAnimTargetLook.copy(controls.target);
         camAnimTargetPos.copy(controls.target).add(offset);
         camAnimActive = true;
+        requestRender();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const offset = camera.position.clone().sub(controls.target);
+        const spherical = new THREE.Spherical().setFromVector3(offset);
+        if (e.key === 'ArrowLeft') spherical.theta -= 0.12;
+        if (e.key === 'ArrowRight') spherical.theta += 0.12;
+        if (e.key === 'ArrowUp') spherical.phi = Math.max(controls.minPolarAngle, spherical.phi - 0.08);
+        if (e.key === 'ArrowDown') spherical.phi = Math.min(controls.maxPolarAngle, spherical.phi + 0.08);
+        offset.setFromSpherical(spherical);
+        camera.position.copy(controls.target).add(offset);
+        controls.update();
         requestRender();
       } else if (e.key === '?') {
         helpModal.classList.toggle('open');
