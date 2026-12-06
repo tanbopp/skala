@@ -272,6 +272,7 @@
       flex-direction: column;
       gap: 1.15rem;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+      will-change: opacity, transform;
       transform: scale(0.95) rotate(-0.8deg);
       transition: transform 0.22s cubic-bezier(0.22, 1.25, 0.36, 1);
     }
@@ -607,6 +608,7 @@
       opacity: 0;
       pointer-events: none;
       z-index: 50;
+      will-change: opacity, transform;
       transition: opacity 0.18s ease, transform 0.18s ease;
     }
 
