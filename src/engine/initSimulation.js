@@ -42,6 +42,7 @@ export function initSimulation() {
     const boxHeightInput = document.getElementById('boxHeightInput');
     const boxGapInput = document.getElementById('boxGapInput');
     const boxCountInput = document.getElementById('boxCountInput');
+    const boxQuickCountInput = document.getElementById('boxQuickCountInput');
     const refPersonToggle = document.getElementById('refPersonToggle');
     let refPersonVisible = true;
     refPersonToggle.addEventListener('click', () => {
@@ -1779,6 +1780,7 @@ export function initSimulation() {
       boxHeightInput.value = '100';
       boxGapInput.value = '8';
       boxCountInput.value = '10';
+      boxQuickCountInput.value = '10';
       boxColorSelect.value = 'white';
       boxStackEnabled = true;
       boxStackToggle.classList.add('active');
@@ -2000,6 +2002,32 @@ export function initSimulation() {
       peopleInput.value = val;
       modalPeopleInput.value = val;
       updateSimulation(false);
+    });
+
+    const syncBoxCountValue = (rawVal) => {
+      const val = Math.max(1, Math.min(MAKS_ORANG, parseInt(rawVal, 10) || 1));
+      boxCountInput.value = val;
+      boxQuickCountInput.value = val;
+      updateSimulation(false);
+    };
+    boxQuickCountInput.addEventListener('input', () => {
+      boxCountInput.value = boxQuickCountInput.value;
+      updateSimulation(false);
+    });
+    boxQuickCountInput.addEventListener('change', () => syncBoxCountValue(boxQuickCountInput.value));
+    boxCountInput.addEventListener('input', () => {
+      boxQuickCountInput.value = boxCountInput.value;
+    });
+    boxQuickCountInput.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 1 : -1;
+      syncBoxCountValue((parseInt(boxQuickCountInput.value, 10) || 1) + delta);
+    }, { passive: false });
+    document.getElementById('boxQuickDecBtn').addEventListener('click', () => {
+      syncBoxCountValue((parseInt(boxQuickCountInput.value, 10) || 1) - 1);
+    });
+    document.getElementById('boxQuickIncBtn').addEventListener('click', () => {
+      syncBoxCountValue((parseInt(boxQuickCountInput.value, 10) || 1) + 1);
     });
 
     const personSearchInput = document.getElementById('personSearchInput');
