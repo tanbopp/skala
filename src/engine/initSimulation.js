@@ -1647,6 +1647,49 @@ export function initSimulation() {
       });
     }
 
+    const exportSvgBtn = document.getElementById('exportSvgBtn');
+    if (exportSvgBtn) {
+      exportSvgBtn.addEventListener('click', () => {
+        const { l, w } = currentRoomDims;
+        const scale = 60;
+        const pad = 24;
+        const svgW = Math.round(l * scale + pad * 2);
+        const svgH = Math.round(w * scale + pad * 2);
+        const items = [];
+        if (currentMode === 'person') {
+          for (let i = 0; i < peopleMesh.count && i < personPositions.length; i++) {
+            const p = personPositions[i];
+            const cx = (pad + (p.x + l / 2) * scale).toFixed(1);
+            const cy = (pad + (p.z + w / 2) * scale).toFixed(1);
+            const grp = groupModeEnabled ? getPersonGroup(i) : null;
+            const fill = grp ? grp.color : '#1a1a1a';
+            items.push(`<circle cx="${cx}" cy="${cy}" r="7" fill="${fill}" />`);
+          }
+        } else {
+          const bw = (currentBoxDims.l * scale).toFixed(1);
+          const bh = (currentBoxDims.w * scale).toFixed(1);
+          for (let i = 0; i < boxMesh.count && i < personPositions.length; i++) {
+            const p = personPositions[i];
+            const x = (pad + (p.x + l / 2) * scale - (currentBoxDims.l * scale) / 2).toFixed(1);
+            const y = (pad + (p.z + w / 2) * scale - (currentBoxDims.w * scale) / 2).toFixed(1);
+            items.push(`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="#f3f4f6" stroke="#1a1a1a" stroke-width="1.2" />`);
+          }
+        }
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}">
+  <rect width="100%" height="100%" fill="#f9f9f8"/>
+  <rect x="${pad}" y="${pad}" width="${(l * scale).toFixed(1)}" height="${(w * scale).toFixed(1)}" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  ${items.join('\n  ')}
+</svg>`;
+        const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `skala-denah-${currentMode}-${new Date().toISOString().slice(0, 10)}.svg`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+        showToast('Denah SVG berhasil diunduh!');
+      });
+    }
+
     const copyJsonBtn = document.getElementById('copyJsonBtn');
     if (copyJsonBtn) {
       copyJsonBtn.addEventListener('click', () => {
