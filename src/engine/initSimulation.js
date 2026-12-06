@@ -2186,6 +2186,16 @@ export function initSimulation() {
     boxQuickCountInput.addEventListener('blur', () => syncBoxCountValue(boxQuickCountInput.value));
     boxCountInput.addEventListener('blur', () => syncBoxCountValue(boxCountInput.value));
 
+    const clampFloatOnBlur = (el, fallback, minVal, maxVal) => {
+      el.addEventListener('blur', () => {
+        el.value = parsePositiveFloat(el, fallback, minVal, maxVal);
+        updateSimulation(false);
+      });
+    };
+    clampFloatOnBlur(roomLengthInput, 6, 0.5, 100);
+    clampFloatOnBlur(roomWidthInput, 6, 0.5, 100);
+    clampFloatOnBlur(roomHeightInput, 3, 0.5, 50);
+
     const personSearchInput = document.getElementById('personSearchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     if (clearSearchBtn) {
