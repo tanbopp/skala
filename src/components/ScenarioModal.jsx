@@ -7,7 +7,7 @@ export default function ScenarioModal() {
           <button type="button" id="closeScenarioModalBtn" className="modal-close" aria-label="Tutup">✕</button>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-          <p style={{ fontSize: "0.82rem", color: "#525252", lineHeight: "1.45" }}>Simpan atau muat ulang seluruh pengaturan ruangan, kelompok warna, dan daftar nama.</p>
+          <p style={{ fontSize: "0.82rem", color: "#525252", lineHeight: "1.45" }}>Simpan, ekspor, atau muat ulang skenario.</p>
           <div className="scenario-actions">
             <button type="button" id="exportJsonBtn" className="action-btn">Export JSON</button>
             <button type="button" id="importJsonBtn" className="action-btn">Import JSON</button>
