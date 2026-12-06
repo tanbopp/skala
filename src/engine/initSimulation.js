@@ -2088,6 +2088,17 @@ export function initSimulation() {
       });
     });
 
+    document.querySelectorAll('.slot-clear-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slot = btn.dataset.slot;
+        try {
+          localStorage.removeItem(`skala_slot_${slot}`);
+          refreshSlotStatuses();
+          showToast(`Slot ${slot} dihapus`);
+        } catch (_) {}
+      });
+    });
+
     const exitZenBtn = document.getElementById('exitZenBtn');
     if (exitZenBtn) {
       exitZenBtn.addEventListener('click', () => {

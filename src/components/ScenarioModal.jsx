@@ -24,6 +24,7 @@ export default function ScenarioModal() {
               <div className="slot-btns">
                 <button type="button" className="room-preset-btn slot-save-btn" data-slot="1">Simpan</button>
                 <button type="button" className="room-preset-btn slot-load-btn" data-slot="1">Muat</button>
+                <button type="button" className="room-preset-btn slot-clear-btn" data-slot="1" title="Hapus Slot 1" aria-label="Hapus Slot 1">✕</button>
               </div>
             </div>
             <div className="slot-row">
@@ -31,6 +32,7 @@ export default function ScenarioModal() {
               <div className="slot-btns">
                 <button type="button" className="room-preset-btn slot-save-btn" data-slot="2">Simpan</button>
                 <button type="button" className="room-preset-btn slot-load-btn" data-slot="2">Muat</button>
+                <button type="button" className="room-preset-btn slot-clear-btn" data-slot="2" title="Hapus Slot 2" aria-label="Hapus Slot 2">✕</button>
               </div>
             </div>
           </div>
