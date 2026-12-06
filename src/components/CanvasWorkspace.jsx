@@ -60,6 +60,7 @@ export default function CanvasWorkspace() {
           <circle id="axisCenter" cx="0" cy="0" r="4.5" fill="#1a1a1a" stroke="#ffffff" strokeWidth="1.5"/>
         </svg>
       </div>
+      <button type="button" id="exitZenBtn" className="exit-zen-btn" title="Tampilkan UI (H)">Tampilkan UI (H)</button>
     </main>
   );
 }

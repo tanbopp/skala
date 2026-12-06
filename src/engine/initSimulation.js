@@ -1966,6 +1966,13 @@ export function initSimulation() {
       });
     });
 
+    const exitZenBtn = document.getElementById('exitZenBtn');
+    if (exitZenBtn) {
+      exitZenBtn.addEventListener('click', () => {
+        document.body.classList.remove('zen-mode');
+      });
+    }
+
     const helpModal = document.getElementById('helpModal');
     const helpBtn = document.getElementById('helpBtn');
     const closeHelpModalBtn = document.getElementById('closeHelpModalBtn');
@@ -2009,6 +2016,9 @@ export function initSimulation() {
         useMetersUnit = !useMetersUnit;
         updateSimulation(false);
         showToast(useMetersUnit ? 'Satuan statistik: Meter (m)' : 'Satuan statistik: Milimeter (mm)');
+      } else if (e.key === 'h' || e.key === 'H') {
+        const zen = document.body.classList.toggle('zen-mode');
+        showToast(zen ? 'Mode Presentasi aktif (tekan H untuk kembali)' : 'Tampilan UI aktif');
       } else if (e.key === '+' || e.key === '=' || e.key === '-') {
         const factor = e.key === '-' ? 1.15 : 0.85;
         const offset = camera.position.clone().sub(controls.target);
