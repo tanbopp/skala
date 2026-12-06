@@ -580,6 +580,8 @@
       border-color: #1a1a1a;
       border-width: 1.8px 2.2px 2px 1.6px;
       border-radius: 18px 10px 20px 12px / 11px 18px 10px 19px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      max-width: 90vw;
       opacity: 0;
       pointer-events: none;
       z-index: 50;
