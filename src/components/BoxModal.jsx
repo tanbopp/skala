@@ -34,7 +34,7 @@ export default function BoxModal() {
           <div className="modal-section-title">Tampilan &amp; Susunan</div>
           <div className="input-group">
             <label htmlFor="boxColorSelect">Warna</label>
-            <select id="boxColorSelect" defaultValue="white">
+            <select id="boxColorSelect" defaultValue="white" aria-label="Warna box">
               <option value="white">Putih Klasik</option>
               <option value="kraft">Kraft Kardus</option>
               <option value="blue">Biru Arsip</option>
