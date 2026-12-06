@@ -1159,7 +1159,12 @@ export function initSimulation() {
       if (typeof syncNamingModeBanner === 'function') syncNamingModeBanner();
     }
 
+    function closeAllModals() {
+      document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+    }
+
     function openPersonModal() {
+      closeAllModals();
       modalPeopleInput.value = peopleInput.value;
       personModal.classList.add('open');
     }
@@ -1169,6 +1174,7 @@ export function initSimulation() {
     }
 
     function openBoxModal() {
+      closeAllModals();
       boxModal.classList.add('open');
     }
 
@@ -1177,6 +1183,7 @@ export function initSimulation() {
     }
 
     function openRoomModal() {
+      closeAllModals();
       roomModal.classList.add('open');
     }
 
@@ -1905,7 +1912,10 @@ export function initSimulation() {
     const importJsonBtn = document.getElementById('importJsonBtn');
     const importJsonFile = document.getElementById('importJsonFile');
 
-    scenarioBtn.addEventListener('click', () => scenarioModal.classList.add('open'));
+    scenarioBtn.addEventListener('click', () => {
+      closeAllModals();
+      scenarioModal.classList.add('open');
+    });
     closeScenarioModalBtn.addEventListener('click', () => scenarioModal.classList.remove('open'));
     scenarioModal.addEventListener('click', (e) => {
       if (e.target === scenarioModal) scenarioModal.classList.remove('open');
@@ -2123,7 +2133,10 @@ export function initSimulation() {
     const helpModal = document.getElementById('helpModal');
     const helpBtn = document.getElementById('helpBtn');
     const closeHelpModalBtn = document.getElementById('closeHelpModalBtn');
-    helpBtn.addEventListener('click', () => helpModal.classList.add('open'));
+    helpBtn.addEventListener('click', () => {
+      closeAllModals();
+      helpModal.classList.add('open');
+    });
     closeHelpModalBtn.addEventListener('click', () => helpModal.classList.remove('open'));
     helpModal.addEventListener('click', (e) => {
       if (e.target === helpModal) helpModal.classList.remove('open');
