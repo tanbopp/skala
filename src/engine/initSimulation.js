@@ -88,7 +88,7 @@ export function initSimulation() {
     // INISIALISASI SCENE THREE.JS (RINGAN, ON-DEMAND RENDER)
     // =========================================================================
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xfafafa);
+    scene.background = new THREE.Color(0xf9f9f8);
 
     const camera = new THREE.PerspectiveCamera(
       42,
@@ -1517,7 +1517,7 @@ export function initSimulation() {
       out.width = srcCanvas.width;
       out.height = srcCanvas.height;
       const ctx = out.getContext('2d');
-      ctx.fillStyle = '#fafafa';
+      ctx.fillStyle = '#f9f9f8';
       ctx.fillRect(0, 0, out.width, out.height);
       ctx.drawImage(srcCanvas, 0, 0);
 
