@@ -608,11 +608,14 @@
     .height-tooltip {
       position: fixed;
       pointer-events: none;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #1a1a1a;
+      border-radius: 12px 8px 14px 9px / 9px 12px 8px 13px;
+      padding: 0.28rem 0.55rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
       color: #000000;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 0;
       white-space: nowrap;
       transform: translate(10px, -50%);
       opacity: 0;
