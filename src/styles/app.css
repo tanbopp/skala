@@ -15,7 +15,13 @@
     }
 
     button:focus-visible,
-    select:focus-visible {
+    select:focus-visible,
+    .sketch-toggle:focus-visible,
+    .modal-close:focus-visible,
+    .room-preset-btn:focus-visible,
+    .stepper-btn:focus-visible,
+    input[type="text"]:focus-visible,
+    input[type="number"]:focus-visible {
       outline: 2px dashed #1a1a1a;
       outline-offset: 2px;
     }
