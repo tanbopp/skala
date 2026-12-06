@@ -1559,10 +1559,20 @@ export function initSimulation() {
         personRandom: personRandomSelect.value,
         personFormation: personFormationSelect.value,
         personOrient: personOrientSelect.value,
+        boxL: boxLengthInput.value,
+        boxW: boxWidthInput.value,
+        boxH: boxHeightInput.value,
+        boxGap: boxGapInput.value,
+        boxCount: boxCountInput.value,
+        boxColor: boxColorSelect.value,
+        boxStack: boxStackEnabled,
+        refPerson: refPersonVisible,
         roomMode: roomModeSelect.value,
         roomL: roomLengthInput.value,
         roomW: roomWidthInput.value,
         roomH: roomHeightInput.value,
+        roomFloor: roomFloorSelect.value,
+        dimLabels: dimLabelsEnabled,
         gridVisible,
         archVisible,
         roomLineOpacity,
@@ -1585,10 +1595,36 @@ export function initSimulation() {
       if (data.personRandom) personRandomSelect.value = data.personRandom;
       if (data.personFormation) personFormationSelect.value = data.personFormation;
       if (data.personOrient) personOrientSelect.value = data.personOrient;
+      if (data.boxL) boxLengthInput.value = data.boxL;
+      if (data.boxW) boxWidthInput.value = data.boxW;
+      if (data.boxH) boxHeightInput.value = data.boxH;
+      if (data.boxGap !== undefined) boxGapInput.value = data.boxGap;
+      if (data.boxCount) {
+        boxCountInput.value = data.boxCount;
+        boxQuickCountInput.value = data.boxCount;
+      }
+      if (data.boxColor) boxColorSelect.value = data.boxColor;
+      if (typeof data.boxStack === 'boolean') {
+        boxStackEnabled = data.boxStack;
+        boxStackToggle.classList.toggle('active', boxStackEnabled);
+        boxStackToggle.setAttribute('aria-checked', String(boxStackEnabled));
+      }
+      if (typeof data.refPerson === 'boolean') {
+        refPersonVisible = data.refPerson;
+        refPersonToggle.classList.toggle('active', refPersonVisible);
+        refPersonToggle.setAttribute('aria-checked', String(refPersonVisible));
+      }
       if (data.roomMode) roomModeSelect.value = data.roomMode;
       if (data.roomL) roomLengthInput.value = data.roomL;
       if (data.roomW) roomWidthInput.value = data.roomW;
       if (data.roomH) roomHeightInput.value = data.roomH;
+      if (data.roomFloor) roomFloorSelect.value = data.roomFloor;
+      if (typeof data.dimLabels === 'boolean') {
+        dimLabelsEnabled = data.dimLabels;
+        dimLabelsToggle.classList.toggle('active', dimLabelsEnabled);
+        dimLabelsToggle.setAttribute('aria-checked', String(dimLabelsEnabled));
+        updateRoomDimLabels();
+      }
       if (typeof data.gridVisible === 'boolean') setGridVisible(data.gridVisible);
       if (typeof data.archVisible === 'boolean') setArchVisible(data.archVisible);
       if (typeof data.roomLineOpacity === 'number') setRoomLineOpacity(data.roomLineOpacity);
@@ -1610,7 +1646,7 @@ export function initSimulation() {
         personAssignments.clear();
         data.assignments.forEach(([k, v]) => personAssignments.set(k, v));
       }
-      [modeSelect, personRandomSelect, personFormationSelect, personOrientSelect, roomModeSelect, groupCountModeSelect].forEach((sel) => {
+      [modeSelect, personRandomSelect, personFormationSelect, personOrientSelect, boxColorSelect, roomModeSelect, roomFloorSelect, groupCountModeSelect].forEach((sel) => {
         sel.dispatchEvent(new Event('change'));
       });
     }
