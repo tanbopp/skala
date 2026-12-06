@@ -14,9 +14,9 @@ export default function HeaderControls() {
           <div id="personControls" className="sub-controls">
             <div className="input-group">
               <label htmlFor="peopleInput">Jumlah</label>
-              <button type="button" id="peopleDecBtn" className="stepper-btn" aria-label="Kurangi 1">−</button>
+              <button type="button" id="peopleDecBtn" className="stepper-btn" title="Kurangi 1" aria-label="Kurangi 1">−</button>
               <input type="number" id="peopleInput" defaultValue="25" min="1" max="2000" step="1" inputMode="numeric" style={{ width: "46px", textAlign: "center" }} />
-              <button type="button" id="peopleIncBtn" className="stepper-btn" aria-label="Tambah 1">+</button>
+              <button type="button" id="peopleIncBtn" className="stepper-btn" title="Tambah 1" aria-label="Tambah 1">+</button>
             </div>
             <button type="button" id="openPersonModalBtn" className="action-btn">Atur Orang</button>
           </div>
@@ -24,9 +24,9 @@ export default function HeaderControls() {
           <div id="boxControls" className="sub-controls hidden-group">
             <div className="input-group">
               <label htmlFor="boxQuickCountInput">Jumlah</label>
-              <button type="button" id="boxQuickDecBtn" className="stepper-btn" aria-label="Kurangi 1">−</button>
+              <button type="button" id="boxQuickDecBtn" className="stepper-btn" title="Kurangi 1" aria-label="Kurangi 1">−</button>
               <input type="number" id="boxQuickCountInput" defaultValue="10" min="1" max="2000" step="1" inputMode="numeric" style={{ width: "46px", textAlign: "center" }} />
-              <button type="button" id="boxQuickIncBtn" className="stepper-btn" aria-label="Tambah 1">+</button>
+              <button type="button" id="boxQuickIncBtn" className="stepper-btn" title="Tambah 1" aria-label="Tambah 1">+</button>
             </div>
             <button type="button" id="openBoxModalBtn" className="action-btn">Atur Box</button>
           </div>
