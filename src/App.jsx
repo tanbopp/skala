@@ -59,6 +59,7 @@ export default function App() {
         <button type="button" id="closePersonModalBtn" className="modal-close" aria-label="Tutup">✕</button>
       </div>
       <div className="modal-grid">
+        <div className="modal-section-title">Ukuran &amp; Formasi</div>
         <div className="input-group">
           <label htmlFor="modalPeopleInput">Jumlah</label>
           <input type="number" id="modalPeopleInput" defaultValue="25" min="1" max="2000" step="1" inputMode="numeric" />
@@ -106,6 +107,7 @@ export default function App() {
             <option value="random">Bervariasi</option>
           </select>
         </div>
+        <div className="modal-section-title">Interaksi &amp; Label</div>
         <div className="input-group full-row">
           <label htmlFor="namingModeToggle">Penamaan Orang (Klik di 3D)</label>
           <button type="button" id="namingModeToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Aktifkan penamaan orang">
@@ -122,6 +124,7 @@ export default function App() {
           <label htmlFor="personSearchInput">Cari Nama</label>
           <input type="text" id="personSearchInput" className="group-name-input" placeholder="Ketik untuk sorot..." />
         </div>
+        <div className="modal-section-title">Kelompok Warna</div>
         <div className="input-group full-row">
           <label htmlFor="groupModeToggle">Kelompok Warna (Maks. 6)</label>
           <button type="button" id="groupModeToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Aktifkan kelompok warna">

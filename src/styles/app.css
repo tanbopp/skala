@@ -436,6 +436,24 @@
       grid-column: 1 / -1;
     }
 
+    .modal-section-title {
+      grid-column: 1 / -1;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #737373;
+      padding-top: 0.35rem;
+      margin-top: 0.15rem;
+      border-top: 1px dashed #e5e5e5;
+    }
+
+    .modal-section-title:first-child {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
     .modal-footer {
       display: flex;
       justify-content: flex-end;
