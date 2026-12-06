@@ -20,6 +20,7 @@ export default function RoomModal() {
             <div className="room-presets">
               <button type="button" className="room-preset-btn" data-l="1.5" data-w="1.5" data-h="2.4">Lift 1,5×1,5 m</button>
               <button type="button" className="room-preset-btn" data-l="3" data-w="4" data-h="3">Kamar 3×4 m</button>
+              <button type="button" className="room-preset-btn" data-l="5" data-w="6" data-h="3">Studio 5×6 m</button>
               <button type="button" className="room-preset-btn" data-l="7" data-w="8" data-h="3.2">Kelas 7×8 m</button>
               <button type="button" className="room-preset-btn" data-l="12" data-w="15" data-h="4">Aula 12×15 m</button>
             </div>
