@@ -2200,6 +2200,9 @@ export function initSimulation() {
     clampFloatOnBlur(boxHeightInput, 100, 1, 5000);
     clampFloatOnBlur(boxGapInput, 8, 0, 2000);
     clampFloatOnBlur(personHeightInput, 158, 50, 260);
+    peopleInput.addEventListener('input', () => {
+      modalPeopleInput.value = peopleInput.value;
+    });
 
     const personSearchInput = document.getElementById('personSearchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
