@@ -1465,6 +1465,12 @@ export function initSimulation() {
       } else if (mode === 'x') {
         camAnimTargetPos.set(dist, h * 0.55, 0);
         if (!silent) showToast('Tampak Samping');
+      } else if (mode === 'back') {
+        camAnimTargetPos.set(0, h * 0.55, -dist);
+        if (!silent) showToast('Tampak Belakang');
+      } else if (mode === 'left') {
+        camAnimTargetPos.set(-dist, h * 0.55, 0);
+        if (!silent) showToast('Tampak Kiri');
       } else {
         camAnimTargetPos.set(dist * 0.72, dist * 0.62, dist * 0.85);
         if (!silent) showToast('Sudut Isometrik');
@@ -2037,6 +2043,10 @@ export function initSimulation() {
         setCameraPreset('z');
       } else if (e.key === '4') {
         setCameraPreset('x');
+      } else if (e.key === '5') {
+        setCameraPreset('back');
+      } else if (e.key === '6') {
+        setCameraPreset('left');
       } else if (e.key === 'g' || e.key === 'G') {
         setGridVisible(!gridVisible);
         saveStateToStorage();

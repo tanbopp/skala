@@ -13,6 +13,7 @@ export default function HelpModal() {
           <div className="shortcut-row"><span>Sudut Isometrik / Reset Kamera</span><span><span className="kbd-key">1</span> / <span className="kbd-key">R</span></span></div>
           <div className="shortcut-row"><span>Tampak Atas (Denah)</span><span className="kbd-key">2</span></div>
           <div className="shortcut-row"><span>Tampak Depan / Samping</span><span><span className="kbd-key">3</span> / <span className="kbd-key">4</span></span></div>
+          <div className="shortcut-row"><span>Tampak Belakang / Kiri</span><span><span className="kbd-key">5</span> / <span className="kbd-key">6</span></span></div>
           <div className="shortcut-row"><span>Tampilkan / Sembunyikan Grid</span><span className="kbd-key">G</span></div>
           <div className="shortcut-row"><span>Ganti Mode (Orang / Box)</span><span className="kbd-key">M</span></div>
           <div className="shortcut-row"><span>Layar Penuh</span><span className="kbd-key">F</span></div>
