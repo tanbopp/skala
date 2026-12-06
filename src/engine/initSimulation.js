@@ -2034,6 +2034,12 @@ export function initSimulation() {
 
     const toastBanner = document.getElementById('toastBanner');
     let toastTimer = null;
+    if (toastBanner) {
+      toastBanner.addEventListener('click', () => {
+        if (toastTimer) clearTimeout(toastTimer);
+        toastBanner.classList.remove('visible');
+      });
+    }
     function showToast(msg) {
       toastBanner.textContent = msg;
       toastBanner.classList.add('visible');
