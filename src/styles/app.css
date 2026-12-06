@@ -575,6 +575,13 @@
       font-variant-numeric: tabular-nums;
       pointer-events: auto;
       cursor: pointer;
+      padding: 0.15rem 0.65rem;
+      border-radius: 9999px;
+      transition: background-color 0.15s ease;
+    }
+
+    .stats-bar:hover {
+      background: rgba(0, 0, 0, 0.05);
     }
 
     .stats-bar span.sep {

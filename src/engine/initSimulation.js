@@ -1482,6 +1482,10 @@ export function initSimulation() {
     axisNodeY.addEventListener('click', () => setCameraPreset('y'));
     axisNodeZ.addEventListener('click', () => setCameraPreset('z'));
     axisCenter.addEventListener('click', () => setCameraPreset('iso'));
+    const resetCameraBtn = document.getElementById('resetCameraBtn');
+    if (resetCameraBtn) {
+      resetCameraBtn.addEventListener('click', () => setCameraPreset('iso'));
+    }
 
     document.getElementById('exportPngBtn').addEventListener('click', () => {
       renderer.render(scene, camera);
