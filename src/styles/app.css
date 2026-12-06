@@ -937,6 +937,23 @@
       border-bottom-color: #1a1a1a;
     }
 
+    .search-clear-btn {
+      background: transparent;
+      border: none;
+      color: #737373;
+      font-family: 'Playpen Sans', cursive, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.1rem 0.35rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .search-clear-btn:hover {
+      color: #1a1a1a;
+    }
+
     .group-count-input {
       width: 44px !important;
       flex: none !important;

@@ -2047,8 +2047,19 @@ export function initSimulation() {
     });
 
     const personSearchInput = document.getElementById('personSearchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', () => {
+        personSearchInput.value = '';
+        personSearchInput.dispatchEvent(new Event('input'));
+        personSearchInput.focus();
+      });
+    }
     personSearchInput.addEventListener('input', () => {
       const q = personSearchInput.value.trim().toLowerCase();
+      if (clearSearchBtn) {
+        clearSearchBtn.classList.toggle('hidden-group', q.length === 0);
+      }
       if (!q || currentMode !== 'person') {
         applyHighlightState(-1, false);
         requestRender();
