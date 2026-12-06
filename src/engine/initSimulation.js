@@ -1580,6 +1580,29 @@ export function initSimulation() {
       showToast('Gambar PNG berhasil diunduh!');
     });
 
+    const exportTxtBtn = document.getElementById('exportTxtBtn');
+    if (exportTxtBtn) {
+      exportTxtBtn.addEventListener('click', () => {
+        const statsText = statsBar.innerText.replace(/\s+/g, ' ').trim();
+        const { l, w, h } = currentRoomDims;
+        const lines = [
+          'SKALA — RINGKASAN SIMULASI RUANG 3D',
+          '===================================',
+          `Mode: ${currentMode === 'person' ? 'Orang' : 'Box'}`,
+          `Ruangan: ${l.toFixed(2)} x ${w.toFixed(2)} x ${h.toFixed(2)} m (Luas ${(l * w).toFixed(2)} m², Volume ${(l * w * h).toFixed(2)} m³)`,
+          `Statistik: ${statsText}`,
+          `Tanggal: ${new Date().toLocaleString('id-ID')}`
+        ];
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `skala-ringkasan-${new Date().toISOString().slice(0, 10)}.txt`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+        showToast('Ringkasan TXT berhasil diunduh!');
+      });
+    }
+
     const copyPngBtn = document.getElementById('copyPngBtn');
     if (copyPngBtn) {
       copyPngBtn.addEventListener('click', () => {
