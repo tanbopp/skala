@@ -2195,6 +2195,10 @@ export function initSimulation() {
     clampFloatOnBlur(roomLengthInput, 6, 0.5, 100);
     clampFloatOnBlur(roomWidthInput, 6, 0.5, 100);
     clampFloatOnBlur(roomHeightInput, 3, 0.5, 50);
+    clampFloatOnBlur(boxLengthInput, 100, 1, 5000);
+    clampFloatOnBlur(boxWidthInput, 100, 1, 5000);
+    clampFloatOnBlur(boxHeightInput, 100, 1, 5000);
+    clampFloatOnBlur(boxGapInput, 8, 0, 2000);
 
     const personSearchInput = document.getElementById('personSearchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
