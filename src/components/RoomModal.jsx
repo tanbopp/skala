@@ -23,6 +23,7 @@ export default function RoomModal() {
               <button type="button" className="room-preset-btn" data-l="5" data-w="6" data-h="3">Studio 5×6 m</button>
               <button type="button" className="room-preset-btn" data-l="7" data-w="8" data-h="3.2">Kelas 7×8 m</button>
               <button type="button" className="room-preset-btn" data-l="12" data-w="15" data-h="4">Aula 12×15 m</button>
+              <button type="button" className="room-preset-btn" data-l="20" data-w="30" data-h="6">Gudang 20×30 m</button>
             </div>
           </div>
           <div id="customRoomControls" className="full-row hidden-group" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.5rem" }}>
