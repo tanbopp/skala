@@ -1891,6 +1891,15 @@ export function initSimulation() {
         toggleFullscreen();
       } else if (e.key === 't' || e.key === 'T') {
         setAutoRotateEnabled(!controls.autoRotate, true);
+      } else if (e.key === '+' || e.key === '=' || e.key === '-') {
+        const factor = e.key === '-' ? 1.15 : 0.85;
+        const offset = camera.position.clone().sub(controls.target);
+        const nextDist = Math.max(controls.minDistance, Math.min(controls.maxDistance, offset.length() * factor));
+        offset.setLength(nextDist);
+        camAnimTargetLook.copy(controls.target);
+        camAnimTargetPos.copy(controls.target).add(offset);
+        camAnimActive = true;
+        requestRender();
       } else if (e.key === '?') {
         helpModal.classList.toggle('open');
       }
