@@ -2,8 +2,8 @@ export default function CanvasWorkspace() {
   return (
     <main id="canvas-container">
       <div id="personLabelsLayer" className="person-labels-layer"></div>
-      <div id="roomDimLabelL" className="person-head-label" style={{ display: "none", zIndex: "16" }}><span className="label-person-name" style={{ fontSize: "0.72rem", color: "#525252" }}></span></div>
-      <div id="roomDimLabelW" className="person-head-label" style={{ display: "none", zIndex: "16" }}><span className="label-person-name" style={{ fontSize: "0.72rem", color: "#525252" }}></span></div>
+      <div id="roomDimLabelL" className="person-head-label dim-label"><span className="label-person-name dim-label-text"></span></div>
+      <div id="roomDimLabelW" className="person-head-label dim-label"><span className="label-person-name dim-label-text"></span></div>
       <div id="heightTooltip" className="height-tooltip">1.580 mm</div>
       <div id="inlineNameBox" className="inline-name-box">
         <input type="text" id="inlineNameInput" placeholder="Ketik nama..." />

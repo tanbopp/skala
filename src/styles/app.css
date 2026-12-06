@@ -751,6 +751,16 @@
       opacity: 0.25;
     }
 
+    .dim-label {
+      display: none;
+      z-index: 16;
+    }
+
+    .dim-label-text {
+      font-size: 0.72rem;
+      color: #525252;
+    }
+
     .room-presets {
       display: flex;
       flex-wrap: wrap;
