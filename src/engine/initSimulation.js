@@ -1828,8 +1828,16 @@ export function initSimulation() {
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tag = e.target && e.target.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const anyModalOpen = document.querySelector('.modal-backdrop.open');
+      if (anyModalOpen) {
+        if (e.key === '?' && helpModal.classList.contains('open')) {
+          helpModal.classList.remove('open');
+        }
+        return;
+      }
       if (e.key === '1' || e.key === 'r' || e.key === 'R') {
         setCameraPreset('iso');
       } else if (e.key === '2') {
