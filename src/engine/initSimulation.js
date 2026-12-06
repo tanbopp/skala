@@ -865,6 +865,7 @@ export function initSimulation() {
     // =========================================================================
     const dummyObj = new THREE.Object3D();
 
+    let layoutSeed = 0;
     function distributePeople(count, roomL, roomW) {
       personPositions.length = 0;
       personHeights.length = 0;
@@ -884,7 +885,7 @@ export function initSimulation() {
       const cellD = usableW / rows;
 
       // Generator acak deterministik agar posisi natural namun stabil saat ukuran berubah
-      let seed = count * 9301 + 49297;
+      let seed = count * 9301 + 49297 + layoutSeed * 7919;
       function pseudoRandom() {
         seed = (seed * 16807) % 2147483647;
         return (seed - 1) / 2147483646;
@@ -1930,6 +1931,15 @@ export function initSimulation() {
     // =========================================================================
     // MANAJEMEN KELOMPOK WARNA (MAKS 6) & NAMA PER ORANG
     // =========================================================================
+    const reshuffleLayoutBtn = document.getElementById('reshuffleLayoutBtn');
+    if (reshuffleLayoutBtn) {
+      reshuffleLayoutBtn.addEventListener('click', () => {
+        layoutSeed += 1;
+        updateSimulation(false);
+        showToast('Posisi diacak ulang');
+      });
+    }
+
     document.getElementById('clearNamesBtn').addEventListener('click', () => {
       personAssignments.forEach((val, key) => {
         if (val && val.name) {
