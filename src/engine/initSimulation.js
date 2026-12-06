@@ -2155,6 +2155,9 @@ export function initSimulation() {
       }
       if (e.key === '1' || e.key === 'r' || e.key === 'R') {
         setCameraPreset('iso');
+      } else if (e.key === '0') {
+        fitCameraToRoom(currentRoomDims.l, currentRoomDims.w, currentRoomDims.h, false);
+        showToast('Kamera disesuaikan ke ruangan');
       } else if (e.key === '2') {
         setCameraPreset('y');
       } else if (e.key === '3') {
