@@ -665,6 +665,7 @@
       border: 1px solid rgba(26, 26, 26, 0.12);
       padding: 0.25rem 0.85rem;
       border-radius: 9999px;
+      user-select: none;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -693,6 +694,7 @@
     .scale-note {
       font-size: 0.72rem;
       color: #737373;
+      user-select: none;
     }
 
     /* Label Pengukuran Tinggi Saat Hover 1 Detik */
