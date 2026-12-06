@@ -60,6 +60,7 @@ export default function BoxModal() {
               <button type="button" className="room-preset-btn box-preset-btn" data-l="55" data-w="40" data-h="25">Koper 55×40×25</button>
               <button type="button" className="room-preset-btn box-preset-btn" data-l="120" data-w="100" data-h="15">Palet 120×100×15</button>
               <button type="button" className="room-preset-btn box-preset-btn" data-l="120" data-w="60" data-h="75">Meja 120×60×75</button>
+              <button type="button" className="room-preset-btn box-preset-btn" data-l="30" data-w="30" data-h="50">Drum 30×30×50</button>
               <button type="button" className="room-preset-btn box-preset-btn" data-l="100" data-w="100" data-h="100">Kubus 100×100×100</button>
             </div>
           </div>
