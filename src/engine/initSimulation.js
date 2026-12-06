@@ -1686,6 +1686,7 @@ export function initSimulation() {
         roomH: roomHeightInput.value,
         roomFloor: roomFloorSelect.value,
         floorShadow: floorShadowEnabled,
+        useMetersUnit,
         dimLabels: dimLabelsEnabled,
         gridVisible,
         archVisible,
@@ -1734,6 +1735,7 @@ export function initSimulation() {
       if (data.roomW) roomWidthInput.value = data.roomW;
       if (data.roomH) roomHeightInput.value = data.roomH;
       if (data.roomFloor) roomFloorSelect.value = data.roomFloor;
+      if (typeof data.useMetersUnit === 'boolean') useMetersUnit = data.useMetersUnit;
       if (typeof data.floorShadow === 'boolean') {
         floorShadowEnabled = data.floorShadow;
         if (floorShadowToggle) {
@@ -1912,6 +1914,7 @@ export function initSimulation() {
       roomOpacitySlider.value = '1';
       setRoomLineOpacity(1);
       roomFloorSelect.value = 'white';
+      useMetersUnit = true;
       floorShadowEnabled = false;
       if (floorShadowToggle) {
         floorShadowToggle.classList.remove('active');
