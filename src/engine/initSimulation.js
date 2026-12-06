@@ -2018,7 +2018,13 @@ export function initSimulation() {
     });
 
     statsBar.title = 'Klik untuk salin ringkasan';
-    statsBar.addEventListener('click', () => {
+    statsBar.addEventListener('click', (e) => {
+      if (e.shiftKey) {
+        useMetersUnit = !useMetersUnit;
+        updateSimulation(false);
+        showToast(useMetersUnit ? 'Satuan statistik: Meter (m)' : 'Satuan statistik: Milimeter (mm)');
+        return;
+      }
       const txt = statsBar.innerText.replace(/\s+/g, ' ').trim();
       if (txt && navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt);
