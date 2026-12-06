@@ -2556,6 +2556,7 @@ export function initSimulation() {
         const nameInput = document.createElement('input');
         nameInput.type = 'text';
         nameInput.className = 'group-name-input';
+        nameInput.maxLength = 24;
         nameInput.value = grp.name;
         nameInput.placeholder = `Kelompok ${idx + 1}`;
         nameInput.addEventListener('input', () => {
