@@ -557,7 +557,11 @@
       position: relative;
       overflow: hidden;
       touch-action: none;
-      cursor: default;
+      cursor: grab;
+    }
+
+    #canvas-container.is-orbiting {
+      cursor: grabbing;
     }
 
     /* Footer Info */

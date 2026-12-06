@@ -111,6 +111,8 @@ export function initSimulation() {
     controls.maxPolarAngle = Math.PI / 2 - 0.02; // Cegah kamera menembus ke bawah lantai
     controls.minDistance = 2;
     controls.maxDistance = 220;
+    controls.addEventListener('start', () => container.classList.add('is-orbiting'));
+    controls.addEventListener('end', () => container.classList.remove('is-orbiting'));
 
     // =========================================================================
     // TEKSTUR SILUET ORANG 2D DARI SVG
