@@ -678,9 +678,11 @@
     }
 
     .overload-badge {
-      padding: 0.05rem 0.45rem;
+      padding: 0.05rem 0.48rem;
+      margin-left: 0.15rem;
       font-size: 0.72rem;
       font-weight: 700;
+      letter-spacing: 0.02em;
       color: #b91c1c;
       background: #fee2e2;
       border: 1.5px solid #dc2626;
