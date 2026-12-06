@@ -2180,7 +2180,17 @@ export function initSimulation() {
       } else if (e.key === 'f' || e.key === 'F') {
         toggleFullscreen();
       } else if (e.key === 't' || e.key === 'T') {
-        setAutoRotateEnabled(!controls.autoRotate, true);
+        if (e.shiftKey) {
+          const speeds = [0.6, 1.2, 2.4];
+          const labels = ['Lambat', 'Normal', 'Cepat'];
+          const idx = speeds.findIndex((s) => Math.abs(controls.autoRotateSpeed - s) < 0.1);
+          const nextIdx = (idx + 1) % speeds.length;
+          controls.autoRotateSpeed = speeds[nextIdx];
+          if (!controls.autoRotate) setAutoRotateEnabled(true, false);
+          showToast(`Kecepatan putar: ${labels[nextIdx]}`);
+        } else {
+          setAutoRotateEnabled(!controls.autoRotate, true);
+        }
       } else if (e.key === 'u' || e.key === 'U') {
         useMetersUnit = !useMetersUnit;
         updateSimulation(false);
