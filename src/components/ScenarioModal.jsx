@@ -42,6 +42,14 @@ export default function ScenarioModal() {
                 <button type="button" className="room-preset-btn slot-clear-btn" data-slot="2" title="Hapus Slot 2" aria-label="Hapus Slot 2">✕</button>
               </div>
             </div>
+            <div className="slot-row">
+              <span>Slot Cepat 3 <span id="slotStatus3" className="slot-badge">Kosong</span></span>
+              <div className="slot-btns">
+                <button type="button" className="room-preset-btn slot-save-btn" data-slot="3">Simpan</button>
+                <button type="button" className="room-preset-btn slot-load-btn" data-slot="3">Muat</button>
+                <button type="button" className="room-preset-btn slot-clear-btn" data-slot="3" title="Hapus Slot 3" aria-label="Hapus Slot 3">✕</button>
+              </div>
+            </div>
           </div>
           <div id="lastSavedLabel" style={{ fontSize: "0.72rem", color: "#737373", textAlign: "right" }}>Tersimpan otomatis</div>
         </div>

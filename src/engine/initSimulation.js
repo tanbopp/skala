@@ -2111,7 +2111,7 @@ export function initSimulation() {
     });
 
     function refreshSlotStatuses() {
-      ['1', '2'].forEach((slot) => {
+      ['1', '2', '3'].forEach((slot) => {
         const badge = document.getElementById(`slotStatus${slot}`);
         if (!badge) return;
         let hasData = false;
