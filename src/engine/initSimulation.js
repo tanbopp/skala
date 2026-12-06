@@ -2166,6 +2166,23 @@ export function initSimulation() {
       });
     }
 
+    const fillSampleNamesBtn = document.getElementById('fillSampleNamesBtn');
+    if (fillSampleNamesBtn) {
+      fillSampleNamesBtn.addEventListener('click', () => {
+        const sampleNames = ['Budi', 'Siti', 'Andi', 'Dewi', 'Rudi', 'Rina', 'Agus', 'Maya', 'Dian', 'Fajar'];
+        const limit = Math.min(peopleMesh.count, sampleNames.length);
+        for (let i = 0; i < limit; i++) {
+          const cur = personAssignments.get(i) || { name: '', groupId: personGroups[0]?.id || 1 };
+          cur.name = sampleNames[i];
+          personAssignments.set(i, cur);
+        }
+        renderPersonLabels();
+        saveStateToStorage();
+        requestRender();
+        showToast(`${limit} contoh nama diisi`);
+      });
+    }
+
     document.getElementById('clearNamesBtn').addEventListener('click', () => {
       let clearedCount = 0;
       personAssignments.forEach((val, key) => {

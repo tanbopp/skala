@@ -107,8 +107,9 @@ export default function PersonModal() {
           </div>
         </div>
         <div className="modal-footer" style={{ justifyContent: "space-between" }}>
-          <div style={{ display: "flex", gap: "0.4rem" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
             <button type="button" id="clearNamesBtn" className="room-preset-btn" title="Hapus semua nama orang">Hapus Nama</button>
+            <button type="button" id="fillSampleNamesBtn" className="room-preset-btn" title="Isi contoh nama hingga 10 orang">Isi Contoh</button>
             <button type="button" id="reshuffleLayoutBtn" className="room-preset-btn" title="Acak ulang posisi orang">Acak Posisi</button>
           </div>
           <button type="button" id="savePersonModalBtn" className="action-btn">Selesai</button>
