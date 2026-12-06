@@ -1375,6 +1375,17 @@ export function initSimulation() {
       });
     });
 
+    const swapRoomDimsBtn = document.getElementById('swapRoomDimsBtn');
+    if (swapRoomDimsBtn) {
+      swapRoomDimsBtn.addEventListener('click', () => {
+        const tmp = roomLengthInput.value;
+        roomLengthInput.value = roomWidthInput.value;
+        roomWidthInput.value = tmp;
+        updateSimulation(false);
+        showToast('Panjang & Lebar ruangan ditukar');
+      });
+    }
+
     document.querySelectorAll('.box-preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         setActivePreset('.box-preset-btn', btn);
