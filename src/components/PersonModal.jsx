@@ -1,0 +1,108 @@
+export default function PersonModal() {
+  return (
+    <div id="personModal" className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="personModalTitle">
+      <div className="modal-card">
+        <div className="modal-header">
+          <span id="personModalTitle" className="modal-title">Pengaturan Orang</span>
+          <button type="button" id="closePersonModalBtn" className="modal-close" aria-label="Tutup">✕</button>
+        </div>
+        <div className="modal-grid">
+          <div className="modal-section-title">Ukuran &amp; Formasi</div>
+          <div className="input-group">
+            <label htmlFor="modalPeopleInput">Jumlah</label>
+            <input type="number" id="modalPeopleInput" defaultValue="25" min="1" max="2000" step="1" inputMode="numeric" />
+          </div>
+          <div className="input-group full-row" style={{ flexDirection: "column", alignItems: "flex-start", gap: "0.25rem" }}>
+            <label>Preset Jumlah</label>
+            <div className="room-presets">
+              <button type="button" className="room-preset-btn people-preset-btn" data-n="10">10</button>
+              <button type="button" className="room-preset-btn people-preset-btn" data-n="25">25</button>
+              <button type="button" className="room-preset-btn people-preset-btn" data-n="50">50</button>
+              <button type="button" className="room-preset-btn people-preset-btn" data-n="100">100</button>
+            </div>
+          </div>
+          <div className="input-group">
+            <label htmlFor="personHeightInput">Tinggi (cm)</label>
+            <input type="number" id="personHeightInput" defaultValue="158" min="50" max="260" step="1" inputMode="numeric" />
+          </div>
+          <div className="input-group full-row" style={{ flexDirection: "column", alignItems: "flex-start", gap: "0.25rem" }}>
+            <label>Preset Tinggi</label>
+            <div className="room-presets">
+              <button type="button" className="room-preset-btn height-preset-btn" data-h="120">Anak 120 cm</button>
+              <button type="button" className="room-preset-btn height-preset-btn" data-h="158">Dewasa 158 cm</button>
+              <button type="button" className="room-preset-btn height-preset-btn" data-h="175">Tinggi 175 cm</button>
+            </div>
+          </div>
+          <div className="input-group full-row">
+            <label htmlFor="personRandomSelect">Variasi Tinggi</label>
+            <select id="personRandomSelect" defaultValue="no">
+              <option value="no">Seragam (Tidak Acak)</option>
+              <option value="yes">Acak (±12 cm)</option>
+            </select>
+          </div>
+          <div className="input-group full-row">
+            <label htmlFor="personFormationSelect">Formasi</label>
+            <select id="personFormationSelect" defaultValue="natural">
+              <option value="natural">Acak Natural</option>
+              <option value="grid">Rapi (Grid)</option>
+              <option value="circle">Melingkar</option>
+            </select>
+          </div>
+          <div className="input-group full-row">
+            <label htmlFor="personOrientSelect">Arah Hadap</label>
+            <select id="personOrientSelect" defaultValue="front">
+              <option value="front">Menghadap Depan</option>
+              <option value="random">Bervariasi</option>
+            </select>
+          </div>
+          <div className="modal-section-title">Interaksi &amp; Label</div>
+          <div className="input-group full-row">
+            <label htmlFor="namingModeToggle">Penamaan Orang (Klik di 3D)</label>
+            <button type="button" id="namingModeToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Aktifkan penamaan orang">
+              <span className="sketch-toggle-knob"></span>
+            </button>
+          </div>
+          <div className="input-group full-row">
+            <label htmlFor="spacingRingsToggle">Lingkar Jarak (1 m)</label>
+            <button type="button" id="spacingRingsToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Tampilkan lingkar jarak aman 1 meter">
+              <span className="sketch-toggle-knob"></span>
+            </button>
+          </div>
+          <div className="input-group full-row">
+            <label htmlFor="personSearchInput">Cari Nama</label>
+            <input type="text" id="personSearchInput" className="group-name-input" placeholder="Ketik untuk sorot..." />
+            <button type="button" id="clearSearchBtn" className="search-clear-btn hidden-group" aria-label="Hapus pencarian" title="Hapus pencarian">✕</button>
+          </div>
+          <div className="modal-section-title">Kelompok Warna</div>
+          <div className="input-group full-row">
+            <label htmlFor="groupModeToggle">Kelompok Warna (Maks. 6)</label>
+            <button type="button" id="groupModeToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Aktifkan kelompok warna">
+              <span className="sketch-toggle-knob"></span>
+            </button>
+          </div>
+          <div id="groupSection" className="group-section hidden-group">
+            <div className="input-group full-row" style={{ marginBottom: "0.25rem" }}>
+              <label htmlFor="groupCountModeSelect">Mode Jumlah</label>
+              <select id="groupCountModeSelect" defaultValue="static">
+                <option value="static">Statis (Seimbang)</option>
+                <option value="group">Per Kelompok (Min. 1)</option>
+              </select>
+            </div>
+            <div className="group-section-header">
+              <label>Daftar Kelompok</label>
+              <div style={{ display: "flex", gap: "0.4rem" }}>
+                <button type="button" id="shuffleGroupColorsBtn" className="room-preset-btn" title="Acak warna kelompok">Acak Warna</button>
+                <button type="button" id="addGroupBtn" className="action-btn">+ Kelompok</button>
+              </div>
+            </div>
+            <div id="groupList" className="group-list"></div>
+          </div>
+        </div>
+        <div className="modal-footer" style={{ justifyContent: "space-between" }}>
+          <button type="button" id="clearNamesBtn" className="room-preset-btn" title="Hapus semua nama orang">Hapus Nama</button>
+          <button type="button" id="savePersonModalBtn" className="action-btn">Selesai</button>
+        </div>
+      </div>
+    </div>
+  );
+}

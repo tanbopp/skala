@@ -1,0 +1,80 @@
+export default function RoomModal() {
+  return (
+    <div id="roomModal" className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle">
+      <div className="modal-card">
+        <div className="modal-header">
+          <span id="roomModalTitle" className="modal-title">Pengaturan Ruangan</span>
+          <button type="button" id="closeRoomModalBtn" className="modal-close" aria-label="Tutup">✕</button>
+        </div>
+        <div className="modal-grid">
+          <div className="modal-section-title">Dimensi Ruangan</div>
+          <div className="input-group full-row">
+            <label htmlFor="roomModeSelect">Mode Ukuran</label>
+            <select id="roomModeSelect" defaultValue="auto">
+              <option value="auto">Otomatis</option>
+              <option value="custom">Kustom</option>
+            </select>
+          </div>
+          <div className="input-group full-row" style={{ flexDirection: "column", alignItems: "flex-start", gap: "0.25rem" }}>
+            <label>Preset Ruangan</label>
+            <div className="room-presets">
+              <button type="button" className="room-preset-btn" data-l="1.5" data-w="1.5" data-h="2.4">Lift 1,5×1,5 m</button>
+              <button type="button" className="room-preset-btn" data-l="3" data-w="4" data-h="3">Kamar 3×4 m</button>
+              <button type="button" className="room-preset-btn" data-l="7" data-w="8" data-h="3.2">Kelas 7×8 m</button>
+              <button type="button" className="room-preset-btn" data-l="12" data-w="15" data-h="4">Aula 12×15 m</button>
+            </div>
+          </div>
+          <div id="customRoomControls" className="full-row hidden-group" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.5rem" }}>
+            <div className="input-group">
+              <label htmlFor="roomLengthInput">P (m)</label>
+              <input type="number" id="roomLengthInput" defaultValue="6" min="0.5" max="100" step="0.1" inputMode="decimal" />
+            </div>
+            <div className="input-group">
+              <label htmlFor="roomWidthInput">L (m)</label>
+              <input type="number" id="roomWidthInput" defaultValue="6" min="0.5" max="100" step="0.1" inputMode="decimal" />
+            </div>
+            <div className="input-group">
+              <label htmlFor="roomHeightInput">T (m)</label>
+              <input type="number" id="roomHeightInput" defaultValue="3" min="0.5" max="50" step="0.1" inputMode="decimal" />
+            </div>
+          </div>
+          <div className="modal-section-title">Tampilan &amp; Visual</div>
+          <div className="input-group full-row">
+            <label htmlFor="gridVisibleToggle">Grid Lantai (1m / 5m)</label>
+            <button type="button" id="gridVisibleToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan grid lantai">
+              <span className="sketch-toggle-knob"></span>
+            </button>
+          </div>
+          <div className="input-group full-row">
+            <label htmlFor="archVisibleToggle">Pintu &amp; Jendela</label>
+            <button type="button" id="archVisibleToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan pintu dan jendela">
+              <span className="sketch-toggle-knob"></span>
+            </button>
+          </div>
+          <div className="input-group full-row">
+            <label htmlFor="roomOpacitySlider">Opasitas Garis</label>
+            <input type="range" id="roomOpacitySlider" min="0.2" max="1" step="0.05" defaultValue="1" style={{ width: "120px", accentColor: "#1a1a1a", cursor: "pointer" }} />
+          </div>
+          <div className="input-group full-row">
+            <label htmlFor="roomFloorSelect">Warna Lantai</label>
+            <select id="roomFloorSelect" defaultValue="white">
+              <option value="white">Putih</option>
+              <option value="cream">Krem Kertas</option>
+              <option value="gray">Abu Terang</option>
+            </select>
+          </div>
+          <div className="input-group full-row">
+            <label htmlFor="dimLabelsToggle">Label Ukuran Lantai</label>
+            <button type="button" id="dimLabelsToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Tampilkan label ukuran lantai">
+              <span className="sketch-toggle-knob"></span>
+            </button>
+          </div>
+          <div id="roomCapacitySummary" className="full-row" style={{ fontSize: "0.78rem", color: "#525252", borderTop: "1px solid #ececec", paddingTop: "0.5rem" }}></div>
+        </div>
+        <div className="modal-footer">
+          <button type="button" id="saveRoomModalBtn" className="action-btn">Selesai</button>
+        </div>
+      </div>
+    </div>
+  );
+}
