@@ -74,4 +74,10 @@ export function initCustomSelects() {
       instances.forEach((inst) => inst.classList.remove('open'));
     }
   });
+
+  document.querySelectorAll('.modal-card').forEach((card) => {
+    card.addEventListener('scroll', () => {
+      instances.forEach((inst) => inst.classList.remove('open'));
+    }, { passive: true });
+  });
 }
