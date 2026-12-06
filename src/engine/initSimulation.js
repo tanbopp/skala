@@ -2814,6 +2814,15 @@ export function initSimulation() {
     function renderPersonLabels() {
       personLabelsLayer.innerHTML = '';
       personLabelNodes.clear();
+      const namedBadge = document.getElementById('namedCountBadge');
+      if (namedBadge) {
+        let namedCount = 0;
+        personAssignments.forEach((v) => {
+          if (v && v.name && v.name.trim()) namedCount++;
+        });
+        namedBadge.textContent = `${namedCount} bernamakan`;
+        namedBadge.classList.toggle('filled', namedCount > 0);
+      }
       if (currentMode !== 'person') return;
 
       for (let i = 0; i < personPositions.length; i++) {

@@ -65,7 +65,10 @@ export default function PersonModal() {
               <option value="0.5">Padat (0,5 m²/org)</option>
             </select>
           </div>
-          <div className="modal-section-title">Interaksi &amp; Label</div>
+          <div className="modal-section-title" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span>Interaksi &amp; Label</span>
+            <span id="namedCountBadge" className="slot-badge">0 bernamakan</span>
+          </div>
           <div className="input-group full-row">
             <label htmlFor="namingModeToggle">Penamaan 3D</label>
             <button type="button" id="namingModeToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Aktifkan penamaan orang">
