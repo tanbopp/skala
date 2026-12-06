@@ -43,6 +43,7 @@ export default function ScenarioModal() {
               </div>
             </div>
           </div>
+          <div id="lastSavedLabel" style={{ fontSize: "0.72rem", color: "#737373", textAlign: "right" }}>Tersimpan otomatis</div>
         </div>
       </div>
     </div>

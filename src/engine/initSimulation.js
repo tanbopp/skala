@@ -1925,6 +1925,11 @@ export function initSimulation() {
       saveStorageTimer = setTimeout(() => {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStatePayload()));
+          const lastSavedEl = document.getElementById('lastSavedLabel');
+          if (lastSavedEl) {
+            const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            lastSavedEl.textContent = `Tersimpan otomatis · ${now}`;
+          }
         } catch (_) {}
       }, 250);
     }
