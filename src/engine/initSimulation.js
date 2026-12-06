@@ -1355,7 +1355,7 @@ export function initSimulation() {
         statsBar.innerHTML = `
           <span>${count.toLocaleString('id-ID')} box (${boxLCm.toLocaleString('id-ID')}×${boxWCm.toLocaleString('id-ID')}×${boxHCm.toLocaleString('id-ID')} cm)</span>
           <span class="sep">·</span>
-          <span>Ruang ${roomLText} × ${roomWText} × ${roomHText} m (${roomVolume.toLocaleString('id-ID', { maximumFractionDigits: 1 })} m³)</span>
+          <span>Ruang ${roomDimsText} (${roomVolume.toLocaleString('id-ID', { maximumFractionDigits: 1 })} m³)</span>
           <span class="sep">·</span>
           <span>${volRatio.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} % volume</span>
           ${isOverload ? '<span class="overload-badge">Overload</span>' : ''}
