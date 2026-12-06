@@ -507,10 +507,12 @@
     /* Pesan Peringatan Lembut */
     .notice-banner {
       font-size: 0.75rem;
+      font-weight: 600;
       color: #b45309;
       background: #fef3c7;
-      padding: 0.2rem 0.65rem;
-      border-radius: 9999px;
+      border: 1.5px solid #d97706;
+      padding: 0.2rem 0.75rem;
+      border-radius: 16px 9px 18px 10px / 10px 16px 9px 18px;
       display: none;
     }
 
