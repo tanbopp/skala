@@ -581,6 +581,10 @@
       background: #333333;
     }
 
+    .naming-exit-btn:active {
+      transform: translateY(1px);
+    }
+
     .toast-banner {
       position: fixed;
       top: 66px;
@@ -852,6 +856,10 @@
     .room-preset-btn:hover {
       background: #f5f5f5;
       transform: translateY(-1px);
+    }
+
+    .room-preset-btn:active {
+      transform: translateY(1px);
     }
 
     .room-preset-btn.active {
