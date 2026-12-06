@@ -2357,6 +2357,11 @@ export function initSimulation() {
           hoverMeasureToggle.click();
           showToast(hoverMeasureEnabled ? 'Tooltip tinggi 3D aktif' : 'Tooltip tinggi 3D mati');
         }
+      } else if (e.key === 'q' || e.key === 'Q') {
+        if (personLabelsLayer) {
+          const isHidden = personLabelsLayer.classList.toggle('hidden-group');
+          showToast(isHidden ? 'Label nama 3D disembunyikan' : 'Label nama 3D tampil');
+        }
       } else if (e.key === 'c' || e.key === 'C') {
         if (currentMode === 'person' && groupModeToggle) {
           groupModeToggle.click();
