@@ -6,7 +6,7 @@ export default function CanvasWorkspace() {
       <div id="roomDimLabelW" className="person-head-label dim-label"><span className="label-person-name dim-label-text"></span></div>
       <div id="heightTooltip" className="height-tooltip">1.580 mm</div>
       <div id="inlineNameBox" className="inline-name-box">
-        <input type="text" id="inlineNameInput" placeholder="Ketik nama..." />
+        <input type="text" id="inlineNameInput" placeholder="Ketik nama..." maxLength={40} />
       </div>
       <div className="canvas-help-action">
         <button type="button" id="helpBtn" className="action-btn icon-action-btn" title="Bantuan & Pintasan Keyboard (?)" aria-label="Bantuan">?</button>
