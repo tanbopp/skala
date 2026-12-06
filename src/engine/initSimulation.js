@@ -1359,18 +1359,22 @@ export function initSimulation() {
       });
     });
 
-    function setCameraPreset(mode) {
+    function setCameraPreset(mode, silent = false) {
       const { l, w, h } = currentRoomDims;
       const dist = Math.max(l, w, h) * 1.45;
       camAnimTargetLook.set(0, h * 0.35, 0);
       if (mode === 'y') {
         camAnimTargetPos.set(0, dist * 1.35, 0.01);
+        if (!silent) showToast('Tampak Atas');
       } else if (mode === 'z') {
         camAnimTargetPos.set(0, h * 0.55, dist);
+        if (!silent) showToast('Tampak Depan');
       } else if (mode === 'x') {
         camAnimTargetPos.set(dist, h * 0.55, 0);
+        if (!silent) showToast('Tampak Samping');
       } else {
         camAnimTargetPos.set(dist * 0.72, dist * 0.62, dist * 0.85);
+        if (!silent) showToast('Sudut Isometrik');
       }
       camAnimActive = true;
       requestRender();
