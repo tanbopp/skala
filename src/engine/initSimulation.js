@@ -1220,8 +1220,13 @@ export function initSimulation() {
         const openModal = e.target.closest('.modal-backdrop.open');
         if (openModal) {
           e.preventDefault();
-          updateSimulation(false);
-          openModal.classList.remove('open');
+          const saveBtn = openModal.querySelector('#savePersonModalBtn, #saveBoxModalBtn, #saveRoomModalBtn, #savePersonDetailBtn');
+          if (saveBtn) {
+            saveBtn.click();
+          } else {
+            updateSimulation(false);
+            openModal.classList.remove('open');
+          }
         }
       }
     });
@@ -2350,7 +2355,10 @@ export function initSimulation() {
       personGroupSelect.value = String(assign.groupId);
       personGroupSelect.dispatchEvent(new Event('change'));
       personDetailModal.classList.add('open');
-      setTimeout(() => personNameInput.focus(), 50);
+      setTimeout(() => {
+        personNameInput.focus();
+        personNameInput.select();
+      }, 50);
     }
 
     function closePersonDetailModal() {
