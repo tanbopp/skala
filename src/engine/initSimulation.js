@@ -99,6 +99,7 @@ export function initSimulation() {
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
+      alpha: true,
       powerPreference: 'low-power'
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1554,16 +1555,37 @@ export function initSimulation() {
       fullscreenBtn.addEventListener('click', toggleFullscreen);
     }
 
+    const transparentPngToggle = document.getElementById('transparentPngToggle');
+    let transparentPngEnabled = false;
+    if (transparentPngToggle) {
+      transparentPngToggle.addEventListener('click', () => {
+        transparentPngEnabled = !transparentPngEnabled;
+        transparentPngToggle.classList.toggle('active', transparentPngEnabled);
+        transparentPngToggle.setAttribute('aria-checked', String(transparentPngEnabled));
+      });
+    }
+
     function renderExportCanvas() {
+      const prevBg = scene.background;
+      if (transparentPngEnabled) {
+        scene.background = null;
+        renderer.setClearColor(0x000000, 0);
+      }
       renderer.render(scene, camera);
       const srcCanvas = renderer.domElement;
       const out = document.createElement('canvas');
       out.width = srcCanvas.width;
       out.height = srcCanvas.height;
       const ctx = out.getContext('2d');
-      ctx.fillStyle = '#f9f9f8';
-      ctx.fillRect(0, 0, out.width, out.height);
+      if (!transparentPngEnabled) {
+        ctx.fillStyle = '#f9f9f8';
+        ctx.fillRect(0, 0, out.width, out.height);
+      }
       ctx.drawImage(srcCanvas, 0, 0);
+      if (transparentPngEnabled) {
+        scene.background = prevBg;
+        renderer.render(scene, camera);
+      }
 
       if (currentMode === 'person') {
         const dpr = out.width / Math.max(1, srcCanvas.clientWidth);

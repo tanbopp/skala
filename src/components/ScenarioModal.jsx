@@ -19,6 +19,12 @@ export default function ScenarioModal() {
             <button type="button" id="resetAllBtn" className="room-preset-btn" style={{ color: "#b91c1c", borderColor: "#dc2626", gridColumn: "1 / -1" }}>Reset Default</button>
             <input type="file" id="importJsonFile" accept=".json,application/json" style={{ display: "none" }} />
           </div>
+          <div className="slot-row" style={{ paddingTop: "0.25rem" }}>
+            <label htmlFor="transparentPngToggle">PNG Latar Transparan</label>
+            <button type="button" id="transparentPngToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Ekspor PNG dengan latar transparan">
+              <span className="sketch-toggle-knob"></span>
+            </button>
+          </div>
           <div className="slot-section">
             <div className="slot-row">
               <span>Slot Cepat 1 <span id="slotStatus1" className="slot-badge">Kosong</span></span>
