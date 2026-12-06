@@ -1265,7 +1265,9 @@ export function initSimulation() {
       const roomCapEl = document.getElementById('roomCapacitySummary');
       if (roomCapEl) {
         const comfyCap = Math.max(1, Math.floor(floorArea * 2));
-        roomCapEl.textContent = `Luas: ${floorArea.toLocaleString('id-ID', { maximumFractionDigits: 2 })} m² · Volume: ${roomVolume.toLocaleString('id-ID', { maximumFractionDigits: 1 })} m³ · Kapasitas nyaman: ±${comfyCap.toLocaleString('id-ID')} orang`;
+        const areaStr = floorArea.toLocaleString('id-ID', { maximumFractionDigits: 2 });
+        const volStr = roomVolume.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+        roomCapEl.textContent = `Luas: ${areaStr} m² · Vol: ${volStr} m³ · Tinggi: ${roomHText} m · Nyaman: ±${comfyCap.toLocaleString('id-ID')} org`;
       }
 
       clearMeasurement(true);
