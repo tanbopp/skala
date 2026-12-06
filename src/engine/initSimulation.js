@@ -2807,6 +2807,10 @@ export function initSimulation() {
       clearMeasurement();
     });
 
+    renderer.domElement.addEventListener('dblclick', () => {
+      setCameraPreset('iso');
+    });
+
     // Inisialisasi awal saat halaman dimuat
     updateSimulation(true);
 
