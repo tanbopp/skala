@@ -15,8 +15,8 @@ export default function App() {
     <div className="controls-row">
       <div className="input-group">
         <label htmlFor="modeSelect">Objek</label>
-        <select id="modeSelect">
-          <option value="person" selected>Orang</option>
+        <select id="modeSelect" defaultValue="person">
+          <option value="person">Orang</option>
           <option value="box">Box</option>
         </select>
       </div>
@@ -25,7 +25,7 @@ export default function App() {
         <div className="input-group">
           <label htmlFor="peopleInput">Jumlah</label>
           <button type="button" id="peopleDecBtn" className="room-preset-btn" style={{ padding: "0.05rem 0.4rem" }} aria-label="Kurangi 1">−</button>
-          <input type="number" id="peopleInput" value="25" min="1" max="2000" step="1" inputmode="numeric" style={{ width: "46px", textAlign: "center" }} />
+          <input type="number" id="peopleInput" defaultValue="25" min="1" max="2000" step="1" inputMode="numeric" style={{ width: "46px", textAlign: "center" }} />
           <button type="button" id="peopleIncBtn" className="room-preset-btn" style={{ padding: "0.05rem 0.4rem" }} aria-label="Tambah 1">+</button>
         </div>
         <button type="button" id="openPersonModalBtn" className="action-btn">Atur Orang</button>
@@ -55,7 +55,7 @@ export default function App() {
       <div className="modal-grid">
         <div className="input-group">
           <label htmlFor="modalPeopleInput">Jumlah</label>
-          <input type="number" id="modalPeopleInput" value="25" min="1" max="2000" step="1" inputmode="numeric" />
+          <input type="number" id="modalPeopleInput" defaultValue="25" min="1" max="2000" step="1" inputMode="numeric" />
         </div>
         <div className="input-group full-row" style={{ flexDirection: "column", alignItems: "flex-start", gap: "0.25rem" }}>
           <label>Preset Jumlah</label>
@@ -68,7 +68,7 @@ export default function App() {
         </div>
         <div className="input-group">
           <label htmlFor="personHeightInput">Tinggi (cm)</label>
-          <input type="number" id="personHeightInput" value="158" min="50" max="260" step="1" inputmode="numeric" />
+          <input type="number" id="personHeightInput" defaultValue="158" min="50" max="260" step="1" inputMode="numeric" />
         </div>
         <div className="input-group full-row" style={{ flexDirection: "column", alignItems: "flex-start", gap: "0.25rem" }}>
           <label>Preset Tinggi</label>
@@ -80,23 +80,23 @@ export default function App() {
         </div>
         <div className="input-group full-row">
           <label htmlFor="personRandomSelect">Variasi Tinggi</label>
-          <select id="personRandomSelect">
-            <option value="no" selected>Seragam (Tidak Acak)</option>
+          <select id="personRandomSelect" defaultValue="no">
+            <option value="no">Seragam (Tidak Acak)</option>
             <option value="yes">Acak (±12 cm)</option>
           </select>
         </div>
         <div className="input-group full-row">
           <label htmlFor="personFormationSelect">Formasi</label>
-          <select id="personFormationSelect">
-            <option value="natural" selected>Acak Natural</option>
+          <select id="personFormationSelect" defaultValue="natural">
+            <option value="natural">Acak Natural</option>
             <option value="grid">Rapi (Grid)</option>
             <option value="circle">Melingkar</option>
           </select>
         </div>
         <div className="input-group full-row">
           <label htmlFor="personOrientSelect">Arah Hadap</label>
-          <select id="personOrientSelect">
-            <option value="front" selected>Menghadap Depan</option>
+          <select id="personOrientSelect" defaultValue="front">
+            <option value="front">Menghadap Depan</option>
             <option value="random">Bervariasi</option>
           </select>
         </div>
@@ -125,8 +125,8 @@ export default function App() {
         <div id="groupSection" className="group-section hidden-group">
           <div className="input-group full-row" style={{ marginBottom: "0.25rem" }}>
             <label htmlFor="groupCountModeSelect">Mode Jumlah</label>
-            <select id="groupCountModeSelect">
-              <option value="static" selected>Statis (Seimbang)</option>
+            <select id="groupCountModeSelect" defaultValue="static">
+              <option value="static">Statis (Seimbang)</option>
               <option value="group">Per Kelompok (Min. 1)</option>
             </select>
           </div>
@@ -180,28 +180,28 @@ export default function App() {
       <div className="modal-grid">
         <div className="input-group">
           <label htmlFor="boxLengthInput">P (cm)</label>
-          <input type="number" id="boxLengthInput" value="100" min="1" max="5000" step="1" inputmode="numeric" />
+          <input type="number" id="boxLengthInput" defaultValue="100" min="1" max="5000" step="1" inputMode="numeric" />
         </div>
         <div className="input-group">
           <label htmlFor="boxWidthInput">L (cm)</label>
-          <input type="number" id="boxWidthInput" value="100" min="1" max="5000" step="1" inputmode="numeric" />
+          <input type="number" id="boxWidthInput" defaultValue="100" min="1" max="5000" step="1" inputMode="numeric" />
         </div>
         <div className="input-group">
           <label htmlFor="boxHeightInput">T (cm)</label>
-          <input type="number" id="boxHeightInput" value="100" min="1" max="5000" step="1" inputmode="numeric" />
+          <input type="number" id="boxHeightInput" defaultValue="100" min="1" max="5000" step="1" inputMode="numeric" />
         </div>
         <div className="input-group">
           <label htmlFor="boxGapInput">Gap (cm)</label>
-          <input type="number" id="boxGapInput" value="8" min="0" max="2000" step="1" inputmode="numeric" />
+          <input type="number" id="boxGapInput" defaultValue="8" min="0" max="2000" step="1" inputMode="numeric" />
         </div>
         <div className="input-group">
           <label htmlFor="boxCountInput">Jumlah</label>
-          <input type="number" id="boxCountInput" value="10" min="1" max="2000" step="1" inputmode="numeric" />
+          <input type="number" id="boxCountInput" defaultValue="10" min="1" max="2000" step="1" inputMode="numeric" />
         </div>
         <div className="input-group">
           <label htmlFor="boxColorSelect">Warna</label>
-          <select id="boxColorSelect">
-            <option value="white" selected>Putih Klasik</option>
+          <select id="boxColorSelect" defaultValue="white">
+            <option value="white">Putih Klasik</option>
             <option value="kraft">Kraft Kardus</option>
             <option value="blue">Biru Arsip</option>
             <option value="gray">Abu Minimalis</option>
@@ -246,8 +246,8 @@ export default function App() {
       <div className="modal-grid">
         <div className="input-group full-row">
           <label htmlFor="roomModeSelect">Mode Ukuran</label>
-          <select id="roomModeSelect">
-            <option value="auto" selected>Otomatis</option>
+          <select id="roomModeSelect" defaultValue="auto">
+            <option value="auto">Otomatis</option>
             <option value="custom">Kustom</option>
           </select>
         </div>
@@ -263,15 +263,15 @@ export default function App() {
         <div id="customRoomControls" className="full-row hidden-group" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.5rem" }}>
           <div className="input-group">
             <label htmlFor="roomLengthInput">P (m)</label>
-            <input type="number" id="roomLengthInput" value="6" min="0.5" max="100" step="0.1" inputmode="decimal" />
+            <input type="number" id="roomLengthInput" defaultValue="6" min="0.5" max="100" step="0.1" inputMode="decimal" />
           </div>
           <div className="input-group">
             <label htmlFor="roomWidthInput">L (m)</label>
-            <input type="number" id="roomWidthInput" value="6" min="0.5" max="100" step="0.1" inputmode="decimal" />
+            <input type="number" id="roomWidthInput" defaultValue="6" min="0.5" max="100" step="0.1" inputMode="decimal" />
           </div>
           <div className="input-group">
             <label htmlFor="roomHeightInput">T (m)</label>
-            <input type="number" id="roomHeightInput" value="3" min="0.5" max="50" step="0.1" inputmode="decimal" />
+            <input type="number" id="roomHeightInput" defaultValue="3" min="0.5" max="50" step="0.1" inputMode="decimal" />
           </div>
         </div>
         <div className="input-group full-row">
@@ -288,11 +288,11 @@ export default function App() {
         </div>
         <div className="input-group full-row">
           <label htmlFor="roomOpacitySlider">Opasitas Garis</label>
-          <input type="range" id="roomOpacitySlider" min="0.2" max="1" step="0.05" value="1" style={{ width: "120px", accentColor: "#1a1a1a", cursor: "pointer" }} />
+          <input type="range" id="roomOpacitySlider" min="0.2" max="1" step="0.05" defaultValue="1" style={{ width: "120px", accentColor: "#1a1a1a", cursor: "pointer" }} />
         </div>
         <div className="input-group full-row">
           <label htmlFor="roomFloorSelect">Warna Lantai</label>
-          <select id="roomFloorSelect">
+          <select id="roomFloorSelect" defaultValue="white">
             <option value="white">Putih</option>
             <option value="cream">Krem Kertas</option>
             <option value="gray">Abu Terang</option>
