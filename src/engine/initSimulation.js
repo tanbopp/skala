@@ -2325,6 +2325,11 @@ export function initSimulation() {
           setNamingMode(!namingModeEnabled);
           showToast(namingModeEnabled ? 'Mode penamaan aktif' : 'Mode penamaan mati');
         }
+      } else if (e.key === 'b' || e.key === 'B') {
+        if (currentMode === 'box' && boxStackToggle) {
+          boxStackToggle.click();
+          showToast(boxStackEnabled ? 'Tumpuk box aktif' : 'Tumpuk box mati');
+        }
       } else if (e.key === 'c' || e.key === 'C') {
         if (currentMode === 'person' && groupModeToggle) {
           groupModeToggle.click();
