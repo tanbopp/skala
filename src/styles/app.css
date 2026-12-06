@@ -714,6 +714,11 @@
       transform: translateY(-1px);
     }
 
+    .room-preset-btn.active {
+      background: #1a1a1a;
+      color: #ffffff;
+    }
+
     .canvas-help-action {
       position: absolute;
       left: 14px;

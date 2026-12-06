@@ -1379,9 +1379,16 @@ export function initSimulation() {
     }
 
     // Preset Ruangan, Kontrol Kamera Cepat, Export PNG, & Simpan Otomatis
+    const setActivePreset = (groupSelector, activeBtn) => {
+      document.querySelectorAll(groupSelector).forEach((el) => {
+        el.classList.toggle('active', el === activeBtn);
+      });
+    };
+
     document.querySelectorAll('.people-preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (peopleInput.disabled) return;
+        setActivePreset('.people-preset-btn', btn);
         peopleInput.value = btn.dataset.n;
         modalPeopleInput.value = btn.dataset.n;
         updateSimulation(false);
@@ -1390,6 +1397,7 @@ export function initSimulation() {
 
     document.querySelectorAll('.height-preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
+        setActivePreset('.height-preset-btn', btn);
         personHeightInput.value = btn.dataset.h;
         personRandomSelect.value = 'no';
         personRandomSelect.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1397,8 +1405,9 @@ export function initSimulation() {
       });
     });
 
-    document.querySelectorAll('.room-preset-btn:not(.box-preset-btn):not(.height-preset-btn):not(.people-preset-btn)').forEach((btn) => {
+    document.querySelectorAll('.room-preset-btn[data-l]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        setActivePreset('.room-preset-btn[data-l]', btn);
         roomModeSelect.value = 'custom';
         roomModeSelect.dispatchEvent(new Event('change', { bubbles: true }));
         roomLengthInput.value = btn.dataset.l;
@@ -1410,6 +1419,7 @@ export function initSimulation() {
 
     document.querySelectorAll('.box-preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
+        setActivePreset('.box-preset-btn', btn);
         boxLengthInput.value = btn.dataset.l;
         boxWidthInput.value = btn.dataset.w;
         boxHeightInput.value = btn.dataset.h;

@@ -187,6 +187,7 @@ export default function App() {
         <button type="button" id="closeBoxModalBtn" className="modal-close" aria-label="Tutup">✕</button>
       </div>
       <div className="modal-grid">
+        <div className="modal-section-title">Dimensi &amp; Jumlah</div>
         <div className="input-group">
           <label htmlFor="boxLengthInput">P (cm)</label>
           <input type="number" id="boxLengthInput" defaultValue="100" min="1" max="5000" step="1" inputMode="numeric" />
@@ -207,6 +208,7 @@ export default function App() {
           <label htmlFor="boxCountInput">Jumlah</label>
           <input type="number" id="boxCountInput" defaultValue="10" min="1" max="2000" step="1" inputMode="numeric" />
         </div>
+        <div className="modal-section-title">Tampilan &amp; Susunan</div>
         <div className="input-group">
           <label htmlFor="boxColorSelect">Warna</label>
           <select id="boxColorSelect" defaultValue="white">
@@ -253,6 +255,7 @@ export default function App() {
         <button type="button" id="closeRoomModalBtn" className="modal-close" aria-label="Tutup">✕</button>
       </div>
       <div className="modal-grid">
+        <div className="modal-section-title">Dimensi Ruangan</div>
         <div className="input-group full-row">
           <label htmlFor="roomModeSelect">Mode Ukuran</label>
           <select id="roomModeSelect" defaultValue="auto">
@@ -283,6 +286,7 @@ export default function App() {
             <input type="number" id="roomHeightInput" defaultValue="3" min="0.5" max="50" step="0.1" inputMode="decimal" />
           </div>
         </div>
+        <div className="modal-section-title">Tampilan &amp; Visual</div>
         <div className="input-group full-row">
           <label htmlFor="gridVisibleToggle">Grid Lantai (1m / 5m)</label>
           <button type="button" id="gridVisibleToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan grid lantai">
