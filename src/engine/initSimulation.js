@@ -2253,6 +2253,11 @@ export function initSimulation() {
         saveStateToStorage();
         requestRender();
         showToast(dimLabelsEnabled ? 'Label ukuran lantai tampil' : 'Label ukuran lantai mati');
+      } else if (e.key === 'n' || e.key === 'N') {
+        if (currentMode === 'person') {
+          setNamingMode(!namingModeEnabled);
+          showToast(namingModeEnabled ? 'Mode penamaan aktif' : 'Mode penamaan mati');
+        }
       } else if (e.key === '+' || e.key === '=' || e.key === '-') {
         const factor = e.key === '-' ? 1.15 : 0.85;
         const offset = camera.position.clone().sub(controls.target);
