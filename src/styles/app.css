@@ -1009,6 +1009,13 @@
       align-items: center;
       gap: 0.45rem;
       justify-content: space-between;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px dashed #ececec;
+    }
+
+    .group-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
     }
 
     .group-name-input {
