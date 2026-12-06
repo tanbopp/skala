@@ -47,6 +47,10 @@ export default function App() {
     <div id="noticeBanner" className="notice-banner">
       Maksimal 2.000 item agar tetap ringan.
     </div>
+    <div id="namingModeBanner" className="naming-mode-banner">
+      <span>Mode Penamaan Aktif — Klik orang di 3D</span>
+      <button type="button" id="exitNamingModeBtn" className="naming-exit-btn">Selesai</button>
+    </div>
     <div id="groupLegendBar" className="group-legend-bar"></div>
   </header>
   <div id="toastBanner" className="toast-banner" role="status" aria-live="polite"></div>

@@ -1151,6 +1151,7 @@ export function initSimulation() {
 
       const isRandomHeight = personRandomSelect.value === 'yes';
       personHeightInput.disabled = isRandomHeight;
+      if (typeof syncNamingModeBanner === 'function') syncNamingModeBanner();
     }
 
     function openPersonModal() {
@@ -1813,6 +1814,7 @@ export function initSimulation() {
       namingModeEnabled = false;
       namingModeToggle.classList.remove('active');
       namingModeToggle.setAttribute('aria-checked', 'false');
+      syncNamingModeBanner();
       groupModeEnabled = false;
       groupModeToggle.classList.remove('active');
       groupModeToggle.setAttribute('aria-checked', 'false');
@@ -2139,12 +2141,28 @@ export function initSimulation() {
     });
 
     const namingModeToggle = document.getElementById('namingModeToggle');
+    const namingModeBanner = document.getElementById('namingModeBanner');
+    const exitNamingModeBtn = document.getElementById('exitNamingModeBtn');
     let namingModeEnabled = false;
-    namingModeToggle.addEventListener('click', () => {
-      namingModeEnabled = !namingModeEnabled;
+    function syncNamingModeBanner() {
+      if (!namingModeBanner) return;
+      namingModeBanner.classList.toggle('visible', namingModeEnabled && modeSelect.value === 'person');
+    }
+    const setNamingMode = (enabled) => {
+      namingModeEnabled = enabled;
       namingModeToggle.classList.toggle('active', namingModeEnabled);
       namingModeToggle.setAttribute('aria-checked', String(namingModeEnabled));
+      syncNamingModeBanner();
+    };
+    namingModeToggle.addEventListener('click', () => {
+      setNamingMode(!namingModeEnabled);
     });
+    if (exitNamingModeBtn) {
+      exitNamingModeBtn.addEventListener('click', () => {
+        setNamingMode(false);
+        showToast('Mode penamaan dimatikan');
+      });
+    }
     const personDetailModal = document.getElementById('personDetailModal');
     const personDetailTitle = document.getElementById('personDetailTitle');
     const personNameInput = document.getElementById('personNameInput');
