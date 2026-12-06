@@ -29,6 +29,7 @@ export default function HelpModal() {
           <div className="shortcut-row"><span>Kelompok Warna</span><span className="kbd-key">C</span></div>
           <div className="shortcut-row"><span>Acak Ulang Posisi Orang</span><span className="kbd-key">Space</span></div>
           <div className="shortcut-row"><span>Buka Skenario</span><span className="kbd-key">K</span></div>
+          <div className="shortcut-row"><span>Pengaturan Objek / Ruangan</span><span><span className="kbd-key">P</span> / <span className="kbd-key">O</span></span></div>
           <div className="shortcut-row"><span>Tutup Modal</span><span className="kbd-key">Esc</span></div>
         </div>
         <div style={{ borderTop: "1.5px dashed #d4d4d4", paddingTop: "0.8rem", marginTop: "0.2rem", fontSize: "0.78rem", color: "#525252", textAlign: "center" }}>

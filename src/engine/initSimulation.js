@@ -2225,6 +2225,11 @@ export function initSimulation() {
       } else if (e.key === 'k' || e.key === 'K') {
         closeAllModals();
         scenarioModal.classList.add('open');
+      } else if (e.key === 'p' || e.key === 'P') {
+        if (currentMode === 'person') openPersonModal();
+        else openBoxModal();
+      } else if (e.key === 'o' || e.key === 'O') {
+        openRoomModal();
       } else if (e.key === 't' || e.key === 'T') {
         if (e.shiftKey) {
           const speeds = [0.6, 1.2, 2.4];
