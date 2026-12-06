@@ -2160,6 +2160,11 @@ export function initSimulation() {
         setSpacingRingsEnabled(!spacingRingsEnabled);
         saveStateToStorage();
         showToast(spacingRingsEnabled ? 'Lingkar jarak 1 m aktif' : 'Lingkar jarak 1 m mati');
+      } else if (e.key === 'd' || e.key === 'D') {
+        setArchVisible(!archVisible);
+        saveStateToStorage();
+        requestRender();
+        showToast(archVisible ? 'Pintu & jendela tampil' : 'Pintu & jendela disembunyikan');
       } else if (e.key === '+' || e.key === '=' || e.key === '-') {
         const factor = e.key === '-' ? 1.15 : 0.85;
         const offset = camera.position.clone().sub(controls.target);
