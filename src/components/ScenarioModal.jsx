@@ -10,6 +10,7 @@ export default function ScenarioModal() {
           <p style={{ fontSize: "0.82rem", color: "#525252", lineHeight: "1.45" }}>Simpan, ekspor, atau muat ulang skenario.</p>
           <div className="scenario-actions">
             <button type="button" id="exportJsonBtn" className="action-btn">Export JSON</button>
+            <button type="button" id="copyJsonBtn" className="action-btn">Salin JSON</button>
             <button type="button" id="importJsonBtn" className="action-btn">Import JSON</button>
             <button type="button" id="shareLinkBtn" className="action-btn">Salin Link</button>
             <button type="button" id="copyPngBtn" className="action-btn">Salin Gambar</button>

@@ -1647,6 +1647,16 @@ export function initSimulation() {
       });
     }
 
+    const copyJsonBtn = document.getElementById('copyJsonBtn');
+    if (copyJsonBtn) {
+      copyJsonBtn.addEventListener('click', () => {
+        const jsonStr = JSON.stringify(buildStatePayload(), null, 2);
+        navigator.clipboard?.writeText(jsonStr)
+          .then(() => showToast('JSON skenario disalin!'))
+          .catch(() => showToast('Gagal menyalin JSON'));
+      });
+    }
+
     const copyMdBtn = document.getElementById('copyMdBtn');
     if (copyMdBtn) {
       copyMdBtn.addEventListener('click', () => {
