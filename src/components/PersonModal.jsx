@@ -21,6 +21,7 @@ export default function PersonModal() {
               <button type="button" className="room-preset-btn people-preset-btn" data-n="100">100</button>
               <button type="button" className="room-preset-btn people-preset-btn" data-n="200">200</button>
               <button type="button" className="room-preset-btn people-preset-btn" data-n="500">500</button>
+              <button type="button" className="room-preset-btn people-preset-btn" data-n="1000">1.000</button>
             </div>
           </div>
           <div className="input-group">
