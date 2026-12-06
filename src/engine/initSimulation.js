@@ -1768,6 +1768,7 @@ export function initSimulation() {
       personHeightInput.value = '158';
       personRandomSelect.value = 'no';
       personFormationSelect.value = 'natural';
+      personOrientSelect.value = 'front';
       roomModeSelect.value = 'auto';
       roomLengthInput.value = '6';
       roomWidthInput.value = '6';
@@ -1777,6 +1778,22 @@ export function initSimulation() {
       boxHeightInput.value = '100';
       boxGapInput.value = '8';
       boxCountInput.value = '10';
+      boxColorSelect.value = 'white';
+      boxStackEnabled = true;
+      boxStackToggle.classList.add('active');
+      boxStackToggle.setAttribute('aria-checked', 'true');
+      refPersonVisible = true;
+      refPersonToggle.classList.add('active');
+      refPersonToggle.setAttribute('aria-checked', 'true');
+      roomOpacitySlider.value = '1';
+      setRoomLineOpacity(1);
+      roomFloorSelect.value = 'white';
+      dimLabelsEnabled = false;
+      dimLabelsToggle.classList.remove('active');
+      dimLabelsToggle.setAttribute('aria-checked', 'false');
+      updateRoomDimLabels();
+      personSearchInput.value = '';
+      personSearchInput.dispatchEvent(new Event('input'));
       setGridVisible(true);
       setArchVisible(true);
       setSpacingRingsEnabled(false);
@@ -1793,11 +1810,12 @@ export function initSimulation() {
       nextGroupId = 2;
       personAssignments.clear();
       renderGroupList();
-      [modeSelect, personRandomSelect, personFormationSelect, personOrientSelect, roomModeSelect, groupCountModeSelect].forEach((sel) => {
+      [modeSelect, personRandomSelect, personFormationSelect, personOrientSelect, boxColorSelect, roomModeSelect, roomFloorSelect, groupCountModeSelect].forEach((sel) => {
         sel.dispatchEvent(new Event('change'));
       });
       updateSimulation(true);
       scenarioModal.classList.remove('open');
+      showToast('Pengaturan direset ke default');
     });
 
     const helpModal = document.getElementById('helpModal');
