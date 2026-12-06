@@ -2735,4 +2735,13 @@ export function initSimulation() {
 
     // Inisialisasi awal saat halaman dimuat
     updateSimulation(true);
+
+    try {
+      if (!localStorage.getItem('skala_seen_hint_v1')) {
+        localStorage.setItem('skala_seen_hint_v1', '1');
+        setTimeout(() => {
+          showToast('Geser untuk putar 3D · Tekan ? untuk pintasan');
+        }, 900);
+      }
+    } catch (_) {}
 }
