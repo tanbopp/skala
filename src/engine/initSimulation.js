@@ -1396,6 +1396,17 @@ export function initSimulation() {
       });
     });
 
+    const swapBoxDimsBtn = document.getElementById('swapBoxDimsBtn');
+    if (swapBoxDimsBtn) {
+      swapBoxDimsBtn.addEventListener('click', () => {
+        const tmp = boxLengthInput.value;
+        boxLengthInput.value = boxWidthInput.value;
+        boxWidthInput.value = tmp;
+        updateSimulation(false);
+        showToast('Box diputar 90° (P↔L)');
+      });
+    }
+
     function setCameraPreset(mode, silent = false) {
       const { l, w, h } = currentRoomDims;
       const dist = Math.max(l, w, h) * 1.45;

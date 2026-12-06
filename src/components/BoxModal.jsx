@@ -28,6 +28,9 @@ export default function BoxModal() {
             <label htmlFor="boxCountInput">Jumlah</label>
             <input type="number" id="boxCountInput" defaultValue="10" min="1" max="2000" step="1" inputMode="numeric" />
           </div>
+          <div className="input-group" style={{ justifyContent: "flex-end", borderBottom: "none" }}>
+            <button type="button" id="swapBoxDimsBtn" className="room-preset-btn" title="Putar box 90° (Tukar P dan L)">Putar P↔L</button>
+          </div>
           <div className="modal-section-title">Tampilan &amp; Susunan</div>
           <div className="input-group">
             <label htmlFor="boxColorSelect">Warna</label>
