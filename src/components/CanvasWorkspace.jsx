@@ -41,7 +41,7 @@ export default function CanvasWorkspace() {
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
         </button>
-        <svg id="axisGizmo" className="axis-gizmo" viewBox="-32 -32 64 64" title="Klik sumbu X/Y/Z atau tengah (Isometrik)">
+        <svg id="axisGizmo" className="axis-gizmo" viewBox="-32 -32 64 64" role="img" aria-label="Navigasi sudut kamera 3D" title="Klik sumbu X/Y/Z atau tengah (Isometrik)">
           <line id="axisLineX" x1="0" y1="0" x2="20" y2="0" stroke="#dc2626" strokeWidth="2.2" strokeLinecap="round"/>
           <line id="axisLineY" x1="0" y1="0" x2="0" y2="-20" stroke="#16a34a" strokeWidth="2.2" strokeLinecap="round"/>
           <line id="axisLineZ" x1="0" y1="0" x2="-14" y2="14" stroke="#2563eb" strokeWidth="2.2" strokeLinecap="round"/>
