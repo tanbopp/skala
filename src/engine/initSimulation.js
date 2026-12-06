@@ -2258,6 +2258,11 @@ export function initSimulation() {
           setNamingMode(!namingModeEnabled);
           showToast(namingModeEnabled ? 'Mode penamaan aktif' : 'Mode penamaan mati');
         }
+      } else if (e.key === 'c' || e.key === 'C') {
+        if (currentMode === 'person' && groupModeToggle) {
+          groupModeToggle.click();
+          showToast(groupModeEnabled ? 'Kelompok warna aktif' : 'Kelompok warna mati');
+        }
       } else if (e.key === '+' || e.key === '=' || e.key === '-') {
         const factor = e.key === '-' ? 1.15 : 0.85;
         const offset = camera.position.clone().sub(controls.target);
