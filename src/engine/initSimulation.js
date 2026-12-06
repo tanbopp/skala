@@ -1509,9 +1509,10 @@ export function initSimulation() {
       }
 
       const link = document.createElement('a');
-      link.download = 'simulasi-ruang.png';
+      link.download = `skala-${currentMode}-${new Date().toISOString().slice(0, 10)}.png`;
       link.href = out.toDataURL('image/png');
       link.click();
+      showToast('Gambar PNG berhasil diunduh!');
     });
 
     const gridVisibleToggle = document.getElementById('gridVisibleToggle');
