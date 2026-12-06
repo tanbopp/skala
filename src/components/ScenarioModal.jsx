@@ -16,6 +16,22 @@ export default function ScenarioModal() {
             <button type="button" id="resetAllBtn" className="room-preset-btn" style={{ color: "#b91c1c", borderColor: "#dc2626", gridColumn: "1 / -1" }}>Reset Default</button>
             <input type="file" id="importJsonFile" accept=".json,application/json" style={{ display: "none" }} />
           </div>
+          <div className="slot-section">
+            <div className="slot-row">
+              <span>Slot Cepat 1</span>
+              <div className="slot-btns">
+                <button type="button" className="room-preset-btn slot-save-btn" data-slot="1">Simpan</button>
+                <button type="button" className="room-preset-btn slot-load-btn" data-slot="1">Muat</button>
+              </div>
+            </div>
+            <div className="slot-row">
+              <span>Slot Cepat 2</span>
+              <div className="slot-btns">
+                <button type="button" className="room-preset-btn slot-save-btn" data-slot="2">Simpan</button>
+                <button type="button" className="room-preset-btn slot-load-btn" data-slot="2">Muat</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

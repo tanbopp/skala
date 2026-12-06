@@ -1934,6 +1934,38 @@ export function initSimulation() {
       showToast('Pengaturan direset ke default');
     });
 
+    document.querySelectorAll('.slot-save-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slot = btn.dataset.slot;
+        try {
+          localStorage.setItem(`skala_slot_${slot}`, JSON.stringify(buildStatePayload()));
+          showToast(`Disimpan ke Slot ${slot}`);
+        } catch (_) {
+          showToast('Gagal menyimpan slot');
+        }
+      });
+    });
+
+    document.querySelectorAll('.slot-load-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slot = btn.dataset.slot;
+        try {
+          const raw = localStorage.getItem(`skala_slot_${slot}`);
+          if (!raw) {
+            showToast(`Slot ${slot} masih kosong`);
+            return;
+          }
+          applyStatePayload(JSON.parse(raw));
+          updateSimulation(true);
+          saveStateToStorage();
+          scenarioModal.classList.remove('open');
+          showToast(`Slot ${slot} dimuat`);
+        } catch (_) {
+          showToast(`Slot ${slot} tidak valid`);
+        }
+      });
+    });
+
     const helpModal = document.getElementById('helpModal');
     const helpBtn = document.getElementById('helpBtn');
     const closeHelpModalBtn = document.getElementById('closeHelpModalBtn');

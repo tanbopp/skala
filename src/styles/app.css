@@ -480,6 +480,28 @@
       gap: 0.6rem;
     }
 
+    .slot-section {
+      border-top: 1px dashed #e5e5e5;
+      padding-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .slot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #404040;
+    }
+
+    .slot-btns {
+      display: flex;
+      gap: 0.35rem;
+    }
+
     /* Pesan Peringatan Lembut */
     .notice-banner {
       font-size: 0.75rem;
