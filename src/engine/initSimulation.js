@@ -2341,9 +2341,13 @@ export function initSimulation() {
         const zen = document.body.classList.toggle('zen-mode');
         showToast(zen ? 'Mode Presentasi aktif (tekan H untuk kembali)' : 'Tampilan UI aktif');
       } else if (e.key === 's' || e.key === 'S') {
-        setSpacingRingsEnabled(!spacingRingsEnabled);
-        saveStateToStorage();
-        showToast(spacingRingsEnabled ? 'Lingkar jarak 1 m aktif' : 'Lingkar jarak 1 m mati');
+        if (e.shiftKey) {
+          document.getElementById('shareLinkBtn')?.click();
+        } else {
+          setSpacingRingsEnabled(!spacingRingsEnabled);
+          saveStateToStorage();
+          showToast(spacingRingsEnabled ? 'Lingkar jarak 1 m aktif' : 'Lingkar jarak 1 m mati');
+        }
       } else if (e.key === 'd' || e.key === 'D') {
         if (e.shiftKey && currentMode === 'person' && densityPresetSelect) {
           const vals = ['2.0', '1.0', '0.5'];
