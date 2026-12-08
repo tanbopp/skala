@@ -2483,6 +2483,19 @@ export function initSimulation() {
           const next = Math.max(1, Math.min(MAKS_ORANG, (parseInt(boxCountInput.value, 10) || 1) + delta));
           syncBoxCountValue(next);
         }
+      } else if (e.key === ',' || e.key === '.') {
+        const delta = e.key === '.' ? 1 : -1;
+        if (currentMode === 'person') {
+          if (!peopleInput.disabled) {
+            const next = Math.max(1, Math.min(MAKS_ORANG, (parseInt(peopleInput.value, 10) || 1) + delta));
+            peopleInput.value = next;
+            modalPeopleInput.value = next;
+            updateSimulation(false);
+          }
+        } else {
+          const next = Math.max(1, Math.min(MAKS_ORANG, (parseInt(boxCountInput.value, 10) || 1) + delta));
+          syncBoxCountValue(next);
+        }
       } else if (e.key === '?') {
         helpModal.classList.toggle('open');
       }
