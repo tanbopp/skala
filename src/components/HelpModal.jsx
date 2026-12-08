@@ -35,6 +35,7 @@ export default function HelpModal() {
           <div className="shortcut-row"><span>Bayangan Lantai</span><span className="kbd-key">W</span></div>
           <div className="shortcut-row"><span>Tooltip Tinggi 3D</span><span className="kbd-key">I</span></div>
           <div className="shortcut-row"><span>Sembunyikan Label Nama</span><span className="kbd-key">Q</span></div>
+          <div className="shortcut-row"><span>Ruangan Otomatis / Kustom</span><span className="kbd-key">A</span></div>
           <div className="shortcut-row"><span>Putar Kamera</span><span className="kbd-key">Panah</span></div>
           <div className="shortcut-row"><span>Tutup Modal</span><span className="kbd-key">Esc</span></div>
         </div>

@@ -2387,6 +2387,10 @@ export function initSimulation() {
           const isHidden = personLabelsLayer.classList.toggle('hidden-group');
           showToast(isHidden ? 'Label nama 3D disembunyikan' : 'Label nama 3D tampil');
         }
+      } else if (e.key === 'a' || e.key === 'A') {
+        roomModeSelect.value = roomModeSelect.value === 'auto' ? 'custom' : 'auto';
+        roomModeSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        showToast(roomModeSelect.value === 'auto' ? 'Ukuran ruangan: Otomatis' : 'Ukuran ruangan: Kustom');
       } else if (e.key === 'c' || e.key === 'C') {
         if (currentMode === 'person' && groupModeToggle) {
           groupModeToggle.click();
