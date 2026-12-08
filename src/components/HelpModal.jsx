@@ -41,6 +41,7 @@ export default function HelpModal() {
           <div className="shortcut-row"><span>Ganti Formasi Orang</span><span className="kbd-key">Y</span></div>
           <div className="shortcut-row"><span>Variasi Tinggi Orang</span><span className="kbd-key">Z</span></div>
           <div className="shortcut-row"><span>Arah Hadap Orang</span><span className="kbd-key">J</span></div>
+          <div className="shortcut-row"><span>Kurangi / Tambah 5 Item</span><span><span className="kbd-key">[</span> / <span className="kbd-key">]</span></span></div>
           <div className="shortcut-row"><span>Putar Kamera</span><span className="kbd-key">Panah</span></div>
           <div className="shortcut-row"><span>Tutup Modal</span><span className="kbd-key">Esc</span></div>
         </div>
