@@ -9,16 +9,16 @@ export default function ScenarioModal() {
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
           <p style={{ fontSize: "0.82rem", color: "#525252", lineHeight: "1.45" }}>Simpan, ekspor, atau muat ulang skenario.</p>
           <div className="scenario-actions">
-            <button type="button" id="exportJsonBtn" className="action-btn">Export JSON</button>
-            <button type="button" id="copyJsonBtn" className="action-btn">Salin JSON</button>
-            <button type="button" id="importJsonBtn" className="action-btn">Import JSON</button>
-            <button type="button" id="shareLinkBtn" className="action-btn">Salin Link</button>
-            <button type="button" id="copyPngBtn" className="action-btn">Salin Gambar</button>
-            <button type="button" id="exportTxtBtn" className="action-btn">Unduh Ringkasan</button>
-            <button type="button" id="copyMdBtn" className="action-btn">Salin Markdown</button>
-            <button type="button" id="exportCsvBtn" className="action-btn">Export CSV</button>
-            <button type="button" id="exportSvgBtn" className="action-btn">Export SVG</button>
-            <button type="button" id="resetAllBtn" className="room-preset-btn" style={{ color: "#b91c1c", borderColor: "#dc2626", gridColumn: "1 / -1" }}>Reset Default</button>
+            <button type="button" id="exportJsonBtn" className="action-btn" aria-label="Ekspor skenario ke file JSON">Export JSON</button>
+            <button type="button" id="copyJsonBtn" className="action-btn" aria-label="Salin JSON skenario ke clipboard">Salin JSON</button>
+            <button type="button" id="importJsonBtn" className="action-btn" aria-label="Impor skenario dari file JSON">Import JSON</button>
+            <button type="button" id="shareLinkBtn" className="action-btn" aria-label="Salin tautan skenario">Salin Link</button>
+            <button type="button" id="copyPngBtn" className="action-btn" aria-label="Salin tangkapan layar 3D PNG">Salin Gambar</button>
+            <button type="button" id="exportTxtBtn" className="action-btn" aria-label="Unduh ringkasan teks">Unduh Ringkasan</button>
+            <button type="button" id="copyMdBtn" className="action-btn" aria-label="Salin ringkasan Markdown">Salin Markdown</button>
+            <button type="button" id="exportCsvBtn" className="action-btn" aria-label="Ekspor daftar orang ke CSV">Export CSV</button>
+            <button type="button" id="exportSvgBtn" className="action-btn" aria-label="Ekspor denah 2D ke SVG">Export SVG</button>
+            <button type="button" id="resetAllBtn" className="room-preset-btn" aria-label="Reset semua pengaturan ke default" style={{ color: "#b91c1c", borderColor: "#dc2626", gridColumn: "1 / -1" }}>Reset Default</button>
             <input type="file" id="importJsonFile" accept=".json,application/json" style={{ display: "none" }} />
           </div>
           <div className="slot-row" style={{ paddingTop: "0.25rem" }}>
