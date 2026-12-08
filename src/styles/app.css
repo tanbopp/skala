@@ -1132,6 +1132,7 @@
       border: none;
       border-bottom: 1.5px solid #d4d4d4;
       outline: none;
+      transition: border-color 0.15s ease;
     }
 
     .group-name-input:focus {
