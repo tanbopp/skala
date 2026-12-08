@@ -539,6 +539,7 @@
       background: #f3f4f6;
       color: #737373;
       margin-left: 0.3rem;
+      font-variant-numeric: tabular-nums;
       user-select: none;
     }
 
@@ -553,6 +554,7 @@
       justify-content: flex-end;
       gap: 0.35rem;
       font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
       color: #737373;
     }
 
@@ -734,6 +736,7 @@
 
     .scale-note {
       font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
       color: #737373;
       user-select: none;
     }
