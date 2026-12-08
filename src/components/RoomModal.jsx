@@ -47,13 +47,13 @@ export default function RoomModal() {
           <div className="modal-section-title">Tampilan &amp; Visual</div>
           <div className="input-group full-row">
             <label htmlFor="gridVisibleToggle">Grid Lantai</label>
-            <button type="button" id="gridVisibleToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan grid lantai">
+            <button type="button" id="gridVisibleToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan grid lantai" title="Tampilkan grid lantai (G)">
               <span className="sketch-toggle-knob"></span>
             </button>
           </div>
           <div className="input-group full-row">
             <label htmlFor="archVisibleToggle">Pintu &amp; Jendela</label>
-            <button type="button" id="archVisibleToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan pintu dan jendela">
+            <button type="button" id="archVisibleToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan pintu dan jendela" title="Tampilkan pintu dan jendela (D)">
               <span className="sketch-toggle-knob"></span>
             </button>
           </div>
@@ -71,7 +71,7 @@ export default function RoomModal() {
           </div>
           <div className="input-group full-row">
             <label htmlFor="dimLabelsToggle">Label Ukuran Lantai</label>
-            <button type="button" id="dimLabelsToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Tampilkan label ukuran lantai">
+            <button type="button" id="dimLabelsToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Tampilkan label ukuran lantai" title="Tampilkan label ukuran lantai (L)">
               <span className="sketch-toggle-knob"></span>
             </button>
           </div>
