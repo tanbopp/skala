@@ -31,6 +31,7 @@ export default function PersonModal() {
           <div className="input-group full-row" style={{ flexDirection: "column", alignItems: "flex-start", gap: "0.25rem" }}>
             <label>Preset Tinggi</label>
             <div className="room-presets">
+              <button type="button" className="room-preset-btn height-preset-btn" data-h="95">Balita 95 cm</button>
               <button type="button" className="room-preset-btn height-preset-btn" data-h="120">Anak 120 cm</button>
               <button type="button" className="room-preset-btn height-preset-btn" data-h="158">Dewasa 158 cm</button>
               <button type="button" className="room-preset-btn height-preset-btn" data-h="175">Tinggi 175 cm</button>
