@@ -853,6 +853,7 @@
       pointer-events: none;
       overflow: hidden;
       z-index: 15;
+      transition: opacity 0.2s ease;
     }
 
     .person-head-label {
