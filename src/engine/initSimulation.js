@@ -2029,6 +2029,7 @@ export function initSimulation() {
 
     scenarioBtn.addEventListener('click', () => {
       closeAllModals();
+      if (typeof refreshSlotStatuses === 'function') refreshSlotStatuses();
       scenarioModal.classList.add('open');
     });
     closeScenarioModalBtn.addEventListener('click', () => scenarioModal.classList.remove('open'));
@@ -2320,6 +2321,7 @@ export function initSimulation() {
         toggleFullscreen();
       } else if (e.key === 'k' || e.key === 'K') {
         closeAllModals();
+        if (typeof refreshSlotStatuses === 'function') refreshSlotStatuses();
         scenarioModal.classList.add('open');
       } else if (e.key === 'p' || e.key === 'P') {
         if (currentMode === 'person') openPersonModal();
