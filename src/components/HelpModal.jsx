@@ -39,6 +39,7 @@ export default function HelpModal() {
           <div className="shortcut-row"><span>Ganti Warna Lantai</span><span className="kbd-key">E</span></div>
           <div className="shortcut-row"><span>Ganti Warna Box</span><span className="kbd-key">X</span></div>
           <div className="shortcut-row"><span>Ganti Formasi Orang</span><span className="kbd-key">Y</span></div>
+          <div className="shortcut-row"><span>Variasi Tinggi Orang</span><span className="kbd-key">Z</span></div>
           <div className="shortcut-row"><span>Putar Kamera</span><span className="kbd-key">Panah</span></div>
           <div className="shortcut-row"><span>Tutup Modal</span><span className="kbd-key">Esc</span></div>
         </div>

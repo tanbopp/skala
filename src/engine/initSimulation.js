@@ -2416,6 +2416,12 @@ export function initSimulation() {
           personFormationSelect.dispatchEvent(new Event('change', { bubbles: true }));
           showToast(`Formasi: ${labels[nextIdx]}`);
         }
+      } else if (e.key === 'z' || e.key === 'Z') {
+        if (currentMode === 'person') {
+          personRandomSelect.value = personRandomSelect.value === 'no' ? 'yes' : 'no';
+          personRandomSelect.dispatchEvent(new Event('change', { bubbles: true }));
+          showToast(personRandomSelect.value === 'yes' ? 'Tinggi: Acak (±12 cm)' : 'Tinggi: Seragam');
+        }
       } else if (e.key === 'c' || e.key === 'C') {
         if (currentMode === 'person' && groupModeToggle) {
           groupModeToggle.click();
