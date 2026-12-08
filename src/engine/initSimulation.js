@@ -2422,6 +2422,12 @@ export function initSimulation() {
           personRandomSelect.dispatchEvent(new Event('change', { bubbles: true }));
           showToast(personRandomSelect.value === 'yes' ? 'Tinggi: Acak (±12 cm)' : 'Tinggi: Seragam');
         }
+      } else if (e.key === 'j' || e.key === 'J') {
+        if (currentMode === 'person') {
+          personOrientSelect.value = personOrientSelect.value === 'front' ? 'random' : 'front';
+          personOrientSelect.dispatchEvent(new Event('change', { bubbles: true }));
+          showToast(personOrientSelect.value === 'front' ? 'Arah hadap: Depan' : 'Arah hadap: Bervariasi');
+        }
       } else if (e.key === 'c' || e.key === 'C') {
         if (currentMode === 'person' && groupModeToggle) {
           groupModeToggle.click();
