@@ -77,13 +77,13 @@ export default function RoomModal() {
           </div>
           <div className="input-group full-row">
             <label htmlFor="autoRotateToggle">Putar Otomatis</label>
-            <button type="button" id="autoRotateToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Putar kamera otomatis">
+            <button type="button" id="autoRotateToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Putar kamera otomatis" title="Putar kamera otomatis (T)">
               <span className="sketch-toggle-knob"></span>
             </button>
           </div>
           <div className="input-group full-row">
             <label htmlFor="floorShadowToggle">Bayangan Lantai</label>
-            <button type="button" id="floorShadowToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Tampilkan bayangan lembut di bawah lantai">
+            <button type="button" id="floorShadowToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Tampilkan bayangan lembut di bawah lantai" title="Bayangan lembut di bawah lantai (W)">
               <span className="sketch-toggle-knob"></span>
             </button>
           </div>
