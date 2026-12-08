@@ -31,24 +31,24 @@ export default function ScenarioModal() {
             <div className="slot-row">
               <span>Slot Cepat 1 <span id="slotStatus1" className="slot-badge">Kosong</span></span>
               <div className="slot-btns">
-                <button type="button" className="room-preset-btn slot-save-btn" data-slot="1">Simpan</button>
-                <button type="button" className="room-preset-btn slot-load-btn" data-slot="1">Muat</button>
+                <button type="button" className="room-preset-btn slot-save-btn" data-slot="1" title="Simpan ke Slot 1">Simpan</button>
+                <button type="button" className="room-preset-btn slot-load-btn" data-slot="1" title="Muat dari Slot 1">Muat</button>
                 <button type="button" className="room-preset-btn slot-clear-btn" data-slot="1" title="Hapus Slot 1" aria-label="Hapus Slot 1">✕</button>
               </div>
             </div>
             <div className="slot-row">
               <span>Slot Cepat 2 <span id="slotStatus2" className="slot-badge">Kosong</span></span>
               <div className="slot-btns">
-                <button type="button" className="room-preset-btn slot-save-btn" data-slot="2">Simpan</button>
-                <button type="button" className="room-preset-btn slot-load-btn" data-slot="2">Muat</button>
+                <button type="button" className="room-preset-btn slot-save-btn" data-slot="2" title="Simpan ke Slot 2">Simpan</button>
+                <button type="button" className="room-preset-btn slot-load-btn" data-slot="2" title="Muat dari Slot 2">Muat</button>
                 <button type="button" className="room-preset-btn slot-clear-btn" data-slot="2" title="Hapus Slot 2" aria-label="Hapus Slot 2">✕</button>
               </div>
             </div>
             <div className="slot-row">
               <span>Slot Cepat 3 <span id="slotStatus3" className="slot-badge">Kosong</span></span>
               <div className="slot-btns">
-                <button type="button" className="room-preset-btn slot-save-btn" data-slot="3">Simpan</button>
-                <button type="button" className="room-preset-btn slot-load-btn" data-slot="3">Muat</button>
+                <button type="button" className="room-preset-btn slot-save-btn" data-slot="3" title="Simpan ke Slot 3">Simpan</button>
+                <button type="button" className="room-preset-btn slot-load-btn" data-slot="3" title="Muat dari Slot 3">Muat</button>
                 <button type="button" className="room-preset-btn slot-clear-btn" data-slot="3" title="Hapus Slot 3" aria-label="Hapus Slot 3">✕</button>
               </div>
             </div>
