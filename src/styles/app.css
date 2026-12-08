@@ -534,6 +534,10 @@
       gap: 0.35rem;
     }
 
+    .slot-clear-btn {
+      padding: 0.15rem 0.45rem;
+    }
+
     .slot-badge {
       font-size: 0.68rem;
       font-weight: 700;
