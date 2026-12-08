@@ -303,6 +303,7 @@
       font-weight: 700;
       letter-spacing: -0.01em;
       color: #000000;
+      cursor: default;
     }
 
     .modal-close {
@@ -486,6 +487,7 @@
       padding-top: 0.35rem;
       margin-top: 0.15rem;
       border-top: 1px dashed #e5e5e5;
+      cursor: default;
     }
 
     .modal-section-title:first-child {
@@ -501,6 +503,7 @@
       margin-top: 0.15rem;
       padding-top: 0.75rem;
       border-top: 1px dashed #e5e5e5;
+      cursor: default;
     }
 
     .scenario-actions {
