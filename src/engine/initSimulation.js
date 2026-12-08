@@ -616,13 +616,6 @@ export function initSimulation() {
         hoverMeasureToggle.classList.toggle('active', hoverMeasureEnabled);
         hoverMeasureToggle.setAttribute('aria-checked', String(hoverMeasureEnabled));
         if (!hoverMeasureEnabled) clearMeasurement(true);
-      }
-      if (typeof data.transparentPng === 'boolean') {
-        transparentPngEnabled = data.transparentPng;
-        if (transparentPngToggle) {
-          transparentPngToggle.classList.toggle('active', transparentPngEnabled);
-          transparentPngToggle.setAttribute('aria-checked', String(transparentPngEnabled));
-        }
       });
     }
 
