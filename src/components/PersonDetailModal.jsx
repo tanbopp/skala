@@ -9,7 +9,7 @@ export default function PersonDetailModal() {
         <div className="modal-grid">
           <div className="input-group full-row">
             <label htmlFor="personNameInput">Nama</label>
-            <input type="text" id="personNameInput" className="group-name-input" placeholder="Opsional (mis. Budi)" maxLength={40} />
+            <input type="text" id="personNameInput" className="group-name-input" placeholder="Opsional (mis. Budi)" maxLength={40} autoComplete="off" />
           </div>
           <div className="input-group full-row">
             <label htmlFor="personGroupSelect">Kelompok</label>

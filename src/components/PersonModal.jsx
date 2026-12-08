@@ -90,7 +90,7 @@ export default function PersonModal() {
           </div>
           <div className="input-group full-row">
             <label htmlFor="personSearchInput">Cari Nama</label>
-            <input type="text" id="personSearchInput" className="group-name-input" placeholder="Ketik untuk sorot..." aria-label="Cari nama orang" />
+            <input type="text" id="personSearchInput" className="group-name-input" placeholder="Ketik untuk sorot..." aria-label="Cari nama orang" autoComplete="off" />
             <button type="button" id="clearSearchBtn" className="search-clear-btn hidden-group" aria-label="Hapus pencarian" title="Hapus pencarian">✕</button>
           </div>
           <div className="modal-section-title">Kelompok Warna</div>
