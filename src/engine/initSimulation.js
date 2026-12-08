@@ -2345,10 +2345,19 @@ export function initSimulation() {
         saveStateToStorage();
         showToast(spacingRingsEnabled ? 'Lingkar jarak 1 m aktif' : 'Lingkar jarak 1 m mati');
       } else if (e.key === 'd' || e.key === 'D') {
-        setArchVisible(!archVisible);
-        saveStateToStorage();
-        requestRender();
-        showToast(archVisible ? 'Pintu & jendela tampil' : 'Pintu & jendela disembunyikan');
+        if (e.shiftKey && currentMode === 'person' && densityPresetSelect) {
+          const vals = ['2.0', '1.0', '0.5'];
+          const labels = ['Longgar (2 m²)', 'Normal (1 m²)', 'Padat (0,5 m²)'];
+          const nextIdx = (vals.indexOf(densityPresetSelect.value) + 1) % vals.length;
+          densityPresetSelect.value = vals[nextIdx];
+          densityPresetSelect.dispatchEvent(new Event('change', { bubbles: true }));
+          showToast(`Kepadatan: ${labels[nextIdx]}`);
+        } else {
+          setArchVisible(!archVisible);
+          saveStateToStorage();
+          requestRender();
+          showToast(archVisible ? 'Pintu & jendela tampil' : 'Pintu & jendela disembunyikan');
+        }
       } else if (e.key === 'l' || e.key === 'L') {
         dimLabelsEnabled = !dimLabelsEnabled;
         dimLabelsToggle.classList.toggle('active', dimLabelsEnabled);
