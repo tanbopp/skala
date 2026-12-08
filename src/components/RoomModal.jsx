@@ -41,7 +41,7 @@ export default function RoomModal() {
               <input type="number" id="roomHeightInput" defaultValue="3" min="0.5" max="50" step="0.1" inputMode="decimal" />
             </div>
             <div style={{ gridColumn: "1 / -1", display: "flex", justifyContent: "flex-end" }}>
-              <button type="button" id="swapRoomDimsBtn" className="room-preset-btn" title="Tukar Panjang dan Lebar ruangan">Tukar P↔L</button>
+              <button type="button" id="swapRoomDimsBtn" className="room-preset-btn" title="Tukar Panjang dan Lebar ruangan" aria-label="Tukar Panjang dan Lebar ruangan">Tukar P↔L</button>
             </div>
           </div>
           <div className="modal-section-title">Tampilan &amp; Visual</div>
