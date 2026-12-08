@@ -2152,6 +2152,7 @@ export function initSimulation() {
       useMetersUnit = true;
       setAutoRotateEnabled(false);
       layoutSeed = 0;
+      document.querySelectorAll('.room-preset-btn.active').forEach((el) => el.classList.remove('active'));
       floorShadowEnabled = false;
       if (floorShadowToggle) {
         floorShadowToggle.classList.remove('active');
