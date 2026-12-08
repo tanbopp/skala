@@ -27,7 +27,7 @@ export default function RoomModal() {
               <button type="button" className="room-preset-btn" data-l="20" data-w="30" data-h="6">Gudang 20×30 m</button>
             </div>
           </div>
-          <div id="customRoomControls" className="full-row hidden-group" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.5rem" }}>
+          <div id="customRoomControls" className="full-row hidden-group" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.65rem" }}>
             <div className="input-group">
               <label htmlFor="roomLengthInput">P (m)</label>
               <input type="number" id="roomLengthInput" defaultValue="6" min="0.5" max="100" step="0.1" inputMode="decimal" />
