@@ -2391,6 +2391,13 @@ export function initSimulation() {
         roomModeSelect.value = roomModeSelect.value === 'auto' ? 'custom' : 'auto';
         roomModeSelect.dispatchEvent(new Event('change', { bubbles: true }));
         showToast(roomModeSelect.value === 'auto' ? 'Ukuran ruangan: Otomatis' : 'Ukuran ruangan: Kustom');
+      } else if (e.key === 'e' || e.key === 'E') {
+        const floors = ['white', 'cream', 'gray'];
+        const labels = ['Putih', 'Krem Kertas', 'Abu Terang'];
+        const nextIdx = (floors.indexOf(roomFloorSelect.value) + 1) % floors.length;
+        roomFloorSelect.value = floors[nextIdx];
+        roomFloorSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        showToast(`Lantai: ${labels[nextIdx]}`);
       } else if (e.key === 'c' || e.key === 'C') {
         if (currentMode === 'person' && groupModeToggle) {
           groupModeToggle.click();
