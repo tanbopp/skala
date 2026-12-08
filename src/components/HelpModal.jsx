@@ -4,7 +4,7 @@ export default function HelpModal() {
       <div className="modal-card modal-card-sm">
         <div className="modal-header">
           <span id="helpModalTitle" className="modal-title">Pintasan &amp; Bantuan</span>
-          <button type="button" id="closeHelpModalBtn" className="modal-close" aria-label="Tutup">✕</button>
+          <button type="button" id="closeHelpModalBtn" className="modal-close" aria-label="Tutup" title="Tutup (Esc)">✕</button>
         </div>
         <div style={{ fontSize: "0.78rem", color: "#525252", textAlign: "center", paddingBottom: "0.25rem" }}>
           Seret: Putar · Scroll: Zoom · Klik kanan: Geser

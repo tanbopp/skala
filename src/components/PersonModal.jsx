@@ -4,7 +4,7 @@ export default function PersonModal() {
       <div className="modal-card">
         <div className="modal-header">
           <span id="personModalTitle" className="modal-title">Pengaturan Orang</span>
-          <button type="button" id="closePersonModalBtn" className="modal-close" aria-label="Tutup">✕</button>
+          <button type="button" id="closePersonModalBtn" className="modal-close" aria-label="Tutup" title="Tutup (Esc)">✕</button>
         </div>
         <div className="modal-grid">
           <div className="modal-section-title">Ukuran &amp; Formasi</div>

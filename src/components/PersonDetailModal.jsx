@@ -4,7 +4,7 @@ export default function PersonDetailModal() {
       <div className="modal-card modal-card-sm">
         <div className="modal-header">
           <span id="personDetailTitle" className="modal-title">Orang #1</span>
-          <button type="button" id="closePersonDetailBtn" className="modal-close" aria-label="Tutup">✕</button>
+          <button type="button" id="closePersonDetailBtn" className="modal-close" aria-label="Tutup" title="Tutup (Esc)">✕</button>
         </div>
         <div className="modal-grid">
           <div className="input-group full-row">

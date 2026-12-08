@@ -4,7 +4,7 @@ export default function RoomModal() {
       <div className="modal-card">
         <div className="modal-header">
           <span id="roomModalTitle" className="modal-title">Pengaturan Ruangan</span>
-          <button type="button" id="closeRoomModalBtn" className="modal-close" aria-label="Tutup">✕</button>
+          <button type="button" id="closeRoomModalBtn" className="modal-close" aria-label="Tutup" title="Tutup (Esc)">✕</button>
         </div>
         <div className="modal-grid">
           <div className="modal-section-title">Dimensi Ruangan</div>

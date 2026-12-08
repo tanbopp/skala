@@ -4,7 +4,7 @@ export default function BoxModal() {
       <div className="modal-card">
         <div className="modal-header">
           <span id="boxModalTitle" className="modal-title">Pengaturan Box</span>
-          <button type="button" id="closeBoxModalBtn" className="modal-close" aria-label="Tutup">✕</button>
+          <button type="button" id="closeBoxModalBtn" className="modal-close" aria-label="Tutup" title="Tutup (Esc)">✕</button>
         </div>
         <div className="modal-grid">
           <div className="modal-section-title">Dimensi &amp; Jumlah</div>

@@ -4,7 +4,7 @@ export default function ScenarioModal() {
       <div className="modal-card modal-card-sm">
         <div className="modal-header">
           <span id="scenarioModalTitle" className="modal-title">Skenario</span>
-          <button type="button" id="closeScenarioModalBtn" className="modal-close" aria-label="Tutup">✕</button>
+          <button type="button" id="closeScenarioModalBtn" className="modal-close" aria-label="Tutup" title="Tutup (Esc)">✕</button>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
           <p style={{ fontSize: "0.82rem", color: "#525252", lineHeight: "1.45" }}>Simpan, ekspor, atau muat ulang skenario.</p>
