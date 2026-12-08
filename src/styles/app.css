@@ -1241,6 +1241,7 @@
       font-weight: 700;
       cursor: pointer;
       padding: 0.1rem 0.3rem;
+      transition: color 0.15s ease, transform 0.12s ease;
     }
 
     .group-delete-btn:hover {
