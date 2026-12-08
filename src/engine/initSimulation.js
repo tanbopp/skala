@@ -2398,6 +2398,15 @@ export function initSimulation() {
         roomFloorSelect.value = floors[nextIdx];
         roomFloorSelect.dispatchEvent(new Event('change', { bubbles: true }));
         showToast(`Lantai: ${labels[nextIdx]}`);
+      } else if (e.key === 'x' || e.key === 'X') {
+        if (currentMode === 'box') {
+          const colors = ['white', 'kraft', 'blue', 'gray'];
+          const labels = ['Putih Klasik', 'Kraft Kardus', 'Biru Arsip', 'Abu Minimalis'];
+          const nextIdx = (colors.indexOf(boxColorSelect.value) + 1) % colors.length;
+          boxColorSelect.value = colors[nextIdx];
+          boxColorSelect.dispatchEvent(new Event('change', { bubbles: true }));
+          showToast(`Warna box: ${labels[nextIdx]}`);
+        }
       } else if (e.key === 'c' || e.key === 'C') {
         if (currentMode === 'person' && groupModeToggle) {
           groupModeToggle.click();
