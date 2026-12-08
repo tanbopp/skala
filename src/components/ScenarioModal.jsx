@@ -23,7 +23,7 @@ export default function ScenarioModal() {
           </div>
           <div className="slot-row" style={{ paddingTop: "0.25rem" }}>
             <label htmlFor="transparentPngToggle">PNG Latar Transparan</label>
-            <button type="button" id="transparentPngToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Ekspor PNG dengan latar transparan">
+            <button type="button" id="transparentPngToggle" className="sketch-toggle" role="switch" aria-checked="false" aria-label="Ekspor PNG dengan latar transparan" title="Ekspor PNG latar transparan">
               <span className="sketch-toggle-knob"></span>
             </button>
           </div>
