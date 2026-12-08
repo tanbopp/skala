@@ -616,6 +616,13 @@ export function initSimulation() {
         hoverMeasureToggle.classList.toggle('active', hoverMeasureEnabled);
         hoverMeasureToggle.setAttribute('aria-checked', String(hoverMeasureEnabled));
         if (!hoverMeasureEnabled) clearMeasurement(true);
+      }
+      if (typeof data.transparentPng === 'boolean') {
+        transparentPngEnabled = data.transparentPng;
+        if (transparentPngToggle) {
+          transparentPngToggle.classList.toggle('active', transparentPngEnabled);
+          transparentPngToggle.setAttribute('aria-checked', String(transparentPngEnabled));
+        }
       });
     }
 
@@ -1880,6 +1887,7 @@ export function initSimulation() {
         roomLineOpacity,
         spacingRingsEnabled,
         hoverMeasure: hoverMeasureEnabled,
+        transparentPng: transparentPngEnabled,
         groupModeEnabled,
         groupCountMode: groupCountModeSelect.value,
         personGroups,
@@ -1949,6 +1957,13 @@ export function initSimulation() {
           hoverMeasureToggle.setAttribute('aria-checked', String(hoverMeasureEnabled));
         }
         if (!hoverMeasureEnabled) clearMeasurement(true);
+      }
+      if (typeof data.transparentPng === 'boolean') {
+        transparentPngEnabled = data.transparentPng;
+        if (transparentPngToggle) {
+          transparentPngToggle.classList.toggle('active', transparentPngEnabled);
+          transparentPngToggle.setAttribute('aria-checked', String(transparentPngEnabled));
+        }
       }
       if (typeof data.groupModeEnabled === 'boolean') {
         groupModeEnabled = data.groupModeEnabled;
@@ -2152,6 +2167,11 @@ export function initSimulation() {
       if (hoverMeasureToggle) {
         hoverMeasureToggle.classList.add('active');
         hoverMeasureToggle.setAttribute('aria-checked', 'true');
+      }
+      transparentPngEnabled = false;
+      if (transparentPngToggle) {
+        transparentPngToggle.classList.remove('active');
+        transparentPngToggle.setAttribute('aria-checked', 'false');
       }
       namingModeEnabled = false;
       namingModeToggle.classList.remove('active');
