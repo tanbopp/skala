@@ -2286,7 +2286,7 @@ export function initSimulation() {
         return;
       }
       if (e.repeat && e.key !== '+' && e.key !== '=' && e.key !== '-' && !e.key.startsWith('Arrow')) return;
-      if (e.key === '1' || e.key === 'r' || e.key === 'R') {
+      if (e.key === '1' || e.key === 'r' || e.key === 'R' || e.key === 'Home') {
         setCameraPreset('iso');
       } else if (e.key === '0') {
         fitCameraToRoom(currentRoomDims.l, currentRoomDims.w, currentRoomDims.h, false);
