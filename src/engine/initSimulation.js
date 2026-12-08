@@ -2826,6 +2826,7 @@ export function initSimulation() {
           delBtn.className = 'group-delete-btn';
           delBtn.textContent = '✕';
           delBtn.title = 'Hapus kelompok';
+          delBtn.setAttribute('aria-label', 'Hapus kelompok');
           delBtn.addEventListener('click', () => {
             const removedId = grp.id;
             personGroups.splice(idx, 1);
