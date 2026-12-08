@@ -2199,6 +2199,8 @@ export function initSimulation() {
         if (sel) sel.dispatchEvent(new Event('change'));
       });
       updateSimulation(true);
+      const lastSavedEl = document.getElementById('lastSavedLabel');
+      if (lastSavedEl) lastSavedEl.textContent = 'Tersimpan otomatis';
       scenarioModal.classList.remove('open');
       showToast('Pengaturan direset ke default');
     });
