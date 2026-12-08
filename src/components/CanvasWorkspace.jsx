@@ -1,6 +1,6 @@
 export default function CanvasWorkspace() {
   return (
-    <main id="canvas-container">
+    <main id="canvas-container" aria-label="Kanvas simulasi 3D">
       <div id="personLabelsLayer" className="person-labels-layer"></div>
       <div id="roomDimLabelL" className="person-head-label dim-label"><span className="label-person-name dim-label-text"></span></div>
       <div id="roomDimLabelW" className="person-head-label dim-label"><span className="label-person-name dim-label-text"></span></div>
