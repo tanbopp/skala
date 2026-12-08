@@ -1888,6 +1888,7 @@ export function initSimulation() {
         spacingRingsEnabled,
         hoverMeasure: hoverMeasureEnabled,
         transparentPng: transparentPngEnabled,
+        personLabelsHidden: personLabelsLayer ? personLabelsLayer.classList.contains('hidden-group') : false,
         groupModeEnabled,
         groupCountMode: groupCountModeSelect.value,
         personGroups,
@@ -1964,6 +1965,9 @@ export function initSimulation() {
           transparentPngToggle.classList.toggle('active', transparentPngEnabled);
           transparentPngToggle.setAttribute('aria-checked', String(transparentPngEnabled));
         }
+      }
+      if (typeof data.personLabelsHidden === 'boolean' && personLabelsLayer) {
+        personLabelsLayer.classList.toggle('hidden-group', data.personLabelsHidden);
       }
       if (typeof data.groupModeEnabled === 'boolean') {
         groupModeEnabled = data.groupModeEnabled;
@@ -2172,6 +2176,9 @@ export function initSimulation() {
       if (transparentPngToggle) {
         transparentPngToggle.classList.remove('active');
         transparentPngToggle.setAttribute('aria-checked', 'false');
+      }
+      if (personLabelsLayer) {
+        personLabelsLayer.classList.remove('hidden-group');
       }
       namingModeEnabled = false;
       namingModeToggle.classList.remove('active');
