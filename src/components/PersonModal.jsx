@@ -84,7 +84,7 @@ export default function PersonModal() {
           </div>
           <div className="input-group full-row">
             <label htmlFor="hoverMeasureToggle">Tooltip Tinggi 3D</label>
-            <button type="button" id="hoverMeasureToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan tooltip tinggi saat hover">
+            <button type="button" id="hoverMeasureToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan tooltip tinggi saat hover" title="Tooltip tinggi saat hover (I)">
               <span className="sketch-toggle-knob"></span>
             </button>
           </div>
