@@ -43,13 +43,13 @@ export default function BoxModal() {
           </div>
           <div className="input-group full-row">
             <label htmlFor="boxStackToggle">Tumpuk ke Atas</label>
-            <button type="button" id="boxStackToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tumpuk box ke atas">
+            <button type="button" id="boxStackToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tumpuk box ke atas" title="Tumpuk box ke atas (B)">
               <span className="sketch-toggle-knob"></span>
             </button>
           </div>
           <div className="input-group full-row">
             <label htmlFor="refPersonToggle">Orang Pembanding</label>
-            <button type="button" id="refPersonToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan orang pembanding">
+            <button type="button" id="refPersonToggle" className="sketch-toggle active" role="switch" aria-checked="true" aria-label="Tampilkan orang pembanding" title="Tampilkan orang pembanding (V)">
               <span className="sketch-toggle-knob"></span>
             </button>
           </div>
