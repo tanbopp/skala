@@ -87,7 +87,7 @@ export default function RoomModal() {
               <span className="sketch-toggle-knob"></span>
             </button>
           </div>
-          <div id="roomCapacitySummary" className="full-row" aria-live="polite" style={{ fontSize: "0.78rem", color: "#525252", borderTop: "1px solid #ececec", paddingTop: "0.5rem" }}></div>
+          <div id="roomCapacitySummary" className="full-row" aria-live="polite" style={{ fontSize: "0.78rem", lineHeight: "1.4", color: "#525252", borderTop: "1px solid #ececec", paddingTop: "0.5rem" }}></div>
         </div>
         <div className="modal-footer">
           <button type="button" id="saveRoomModalBtn" className="action-btn">Selesai</button>
