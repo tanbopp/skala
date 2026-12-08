@@ -2407,6 +2407,15 @@ export function initSimulation() {
           boxColorSelect.dispatchEvent(new Event('change', { bubbles: true }));
           showToast(`Warna box: ${labels[nextIdx]}`);
         }
+      } else if (e.key === 'y' || e.key === 'Y') {
+        if (currentMode === 'person') {
+          const forms = ['natural', 'grid', 'circle'];
+          const labels = ['Acak Natural', 'Rapi (Grid)', 'Melingkar'];
+          const nextIdx = (forms.indexOf(personFormationSelect.value) + 1) % forms.length;
+          personFormationSelect.value = forms[nextIdx];
+          personFormationSelect.dispatchEvent(new Event('change', { bubbles: true }));
+          showToast(`Formasi: ${labels[nextIdx]}`);
+        }
       } else if (e.key === 'c' || e.key === 'C') {
         if (currentMode === 'person' && groupModeToggle) {
           groupModeToggle.click();
