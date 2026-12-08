@@ -2317,8 +2317,12 @@ export function initSimulation() {
         if (typeof refreshSlotStatuses === 'function') refreshSlotStatuses();
         scenarioModal.classList.add('open');
       } else if (e.key === 'p' || e.key === 'P') {
-        if (currentMode === 'person') openPersonModal();
-        else openBoxModal();
+        if (e.shiftKey) {
+          document.getElementById('exportPngBtn')?.click();
+        } else {
+          if (currentMode === 'person') openPersonModal();
+          else openBoxModal();
+        }
       } else if (e.key === 'o' || e.key === 'O') {
         openRoomModal();
       } else if (e.key === 't' || e.key === 'T') {
